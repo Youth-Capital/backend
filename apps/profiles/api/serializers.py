@@ -53,11 +53,18 @@ class StudentProfileSerializer(serializers.ModelSerializer):
             "onboarding_completed_at",
             "diagnostics_completed_at",
             "is_high_potential",
+            "orientation_status",
+            "orientation",
+            "orientation_completed_at",
         ]
         read_only_fields = [
             "id",
             "youth_id",
             "profile_completion",
+            # Written only by the survey's own endpoint, which validates it.
+            "orientation_status",
+            "orientation",
+            "orientation_completed_at",
             "onboarding_completed_at",
             "diagnostics_completed_at",
             # Set by the platform, never by the user — otherwise anyone could

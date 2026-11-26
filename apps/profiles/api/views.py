@@ -142,6 +142,55 @@ class OnboardingView(APIView):
         return Response(StudentProfileSerializer(profile).data)
 
 
+class OrientationView(APIView):
+    """The orientation survey a learner answers right after registering.
+
+    GET returns the bank, the answers so far and the saved position. PATCH
+    records one step — `{"answers": {question: value}, "position": n}` — and
+    is called on every Back and Continue, which is what lets a refreshed tab
+    or a fresh sign-in reopen on the same question.
+    """
+
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def _state(self, request, survey):
+        from ..orientation_service import describe
+
+        return Response(describe(survey, request.user.student_profile))
+
+    @extend_schema(responses={200: dict})
+    def get(self, request):
+        from ..orientation_service import get_or_start
+
+        return self._state(request, get_or_start(request.user))
+
+    @extend_schema(request=dict, responses={200: dict})
+    def patch(self, request):
+        from ..orientation_service import save_step
+
+        answers = request.data.get("answers") or {}
+        if not isinstance(answers, dict):
+            raise DomainError("answers must be an object.", code="invalid_answers")
+        survey = save_step(
+            request.user, answers=answers, position=request.data.get("position")
+        )
+        return self._state(request, survey)
+
+
+class OrientationCompleteView(APIView):
+    """Finish the survey: analyse the answers and store the reading."""
+
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    @extend_schema(request=None, responses={200: dict})
+    def post(self, request):
+        from ..orientation_service import complete, describe
+
+        survey = complete(request.user)
+        request.user.student_profile.refresh_from_db()
+        return Response(describe(survey, request.user.student_profile))
+
+
 @extend_schema(tags=["profile"])
 class MySkillsViewSet(viewsets.ModelViewSet):
     """The caller's own skills. Never anybody else's."""

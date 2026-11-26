@@ -494,13 +494,13 @@ NEW_DEVICE_EMAIL = {
     "uz": {
         "subject": "hisobingizga yangi qurilmadan kirildi",
         "greeting": "Assalomu alaykum!",
-        "lead": "Hisobingizga biz ilgari ko'rmagan qurilmadan kirildi:",
+        "lead": "Hisobingizga biz ilgari körmagan qurilmadan kirildi:",
         "device": "Qurilma",
         "ip": "IP manzil",
         "when": "Vaqt",
         "unknown": "aniqlanmadi",
-        "ok": "Agar bu siz bo'lsangiz, hech narsa qilish shart emas.",
-        "not_ok": "Agar bu siz bo'lmasangiz, darhol parolni o'zgartiring:",
+        "ok": "Agar bu siz bölsangiz, heç narsa qiliş şart emas.",
+        "not_ok": "Agar bu siz bölmasangiz, darhol parolni özgartiring:",
     },
     "ru": {
         "subject": "вход с нового устройства",

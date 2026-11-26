@@ -32,7 +32,7 @@ PLANS = [
         "sort_order": 0,
         "name": _text("Bepul", "Бесплатный", "Free"),
         "description": _text(
-            "Profil, kasb tanlash va asosiy tahlil.",
+            "Profil, kasb tanlaş va asosiy tahlil.",
             "Профиль, выбор профессии и базовый анализ.",
             "Profile, career selection and basic analysis.",
         ),
@@ -43,8 +43,8 @@ PLANS = [
             Feature.CV_EXPORT: 1,
         },
         "highlights": [
-            _text("Profil va kasb tanlash", "Профиль и выбор профессии", "Profile and career selection"),
-            _text("3 ta kursga yozilish", "3 курса", "3 course enrolments"),
+            _text("Profil va kasb tanlaş", "Профиль и выбор профессии", "Profile and career selection"),
+            _text("3 ta kursga yoziliş", "3 курса", "3 course enrolments"),
             _text("Oyiga 5 ta ariza", "5 откликов в месяц", "5 applications per month"),
             _text("Asosiy CV", "Базовое резюме", "Basic CV"),
         ],
@@ -58,7 +58,7 @@ PLANS = [
         "sort_order": 1,
         "name": _text("Premium", "Премиум", "Premium"),
         "description": _text(
-            "AI yordamchi, chuqur tahlil va cheksiz arizalar.",
+            "AI yordamçi, çuqur tahlil va çeksiz arizalar.",
             "AI-ассистент, глубокий анализ и безлимитные отклики.",
             "AI assistant, deep analysis and unlimited applications.",
         ),
@@ -73,10 +73,10 @@ PLANS = [
             Feature.CV_ANALYSIS: 20,
         },
         "highlights": [
-            _text("AI karyera yordamchisi", "AI-ассистент по карьере", "AI career assistant"),
-            _text("Chuqur ko'nikma tahlili", "Подробный анализ разрыва навыков", "Advanced skill gap analysis"),
-            _text("Shaxsiy karyera yo'li", "Персональный карьерный путь", "Personalised career path"),
-            _text("Cheksiz kurs va ariza", "Безлимит курсов и откликов", "Unlimited courses and applications"),
+            _text("AI karyera yordamçisi", "AI-ассистент по карьере", "AI career assistant"),
+            _text("Çuqur könikma tahlili", "Подробный анализ разрыва навыков", "Advanced skill gap analysis"),
+            _text("Şaxsiy karyera yöli", "Персональный карьерный путь", "Personalised career path"),
+            _text("Çeksiz kurs va ariza", "Безлимит курсов и откликов", "Unlimited courses and applications"),
             _text("CV ni AI tahlili", "AI-анализ резюме", "AI CV analysis"),
         ],
     },
@@ -91,7 +91,7 @@ PLANS = [
         "sort_order": 0,
         "name": _text("Bepul", "Бесплатный", "Free"),
         "description": _text(
-            "Kompaniya profili va bitta ochiq vakansiya.",
+            "Kompaniya profili va bitta oçiq vakansiya.",
             "Профиль компании и одна открытая вакансия.",
             "Company profile and one open vacancy.",
         ),
@@ -116,7 +116,7 @@ PLANS = [
         "sort_order": 1,
         "name": _text("Pro", "Pro", "Pro"),
         "description": _text(
-            "To'liq qidiruv, AI moslashuv va nomzod tahlili.",
+            "Töliq qidiruv, AI moslaşuv va nomzod tahlili.",
             "Полный поиск, AI-подбор и аналитика кандидатов.",
             "Full search, AI matching and candidate analytics.",
         ),
@@ -132,7 +132,7 @@ PLANS = [
             _text("10 ta faol vakansiya", "10 активных вакансий", "10 active vacancies"),
             _text("Oyiga 100 ta qidiruv", "100 поисков в месяц", "100 searches per month"),
             _text("Nomzod tahlili", "Аналитика кандидатов", "Candidate analytics"),
-            _text("Test va kurs yaratish", "Создание тестов и курсов", "Create tests and courses"),
+            _text("Test va kurs yaratiş", "Создание тестов и курсов", "Create tests and courses"),
             _text("14 kun bepul sinov", "14 дней бесплатно", "14-day free trial"),
         ],
     },
@@ -145,7 +145,7 @@ PLANS = [
         "sort_order": 2,
         "name": _text("Enterprise", "Enterprise", "Enterprise"),
         "description": _text(
-            "Cheksiz limitlar, talant zaxirasi va maxsus imkoniyatlar.",
+            "Çeksiz limitlar, talant zaxirasi va maxsus imkoniyatlar.",
             "Безлимитные лимиты, кадровый резерв и особые возможности.",
             "Unlimited quotas, talent pipeline and custom capabilities.",
         ),
@@ -159,7 +159,7 @@ PLANS = [
             Feature.TALENT_PIPELINE: None,
         },
         "highlights": [
-            _text("Cheksiz vakansiya va qidiruv", "Безлимит вакансий и поиска", "Unlimited vacancies and search"),
+            _text("Çeksiz vakansiya va qidiruv", "Безлимит вакансий и поиска", "Unlimited vacancies and search"),
             _text("Talant zaxirasi", "Кадровый резерв", "Talent pipeline"),
             _text("Maxsus kurslar", "Индивидуальные курсы", "Custom courses"),
             _text("Kengaytirilgan tahlil", "Расширенная аналитика", "Advanced analytics"),

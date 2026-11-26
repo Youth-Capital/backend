@@ -116,6 +116,9 @@ class UserSerializer(serializers.ModelSerializer):
                 "avatar": profile.avatar.url if profile.avatar else None,
                 "profile_completion": profile.profile_completion,
                 "onboarding_completed": profile.onboarding_completed_at is not None,
+                # Sends a freshly registered learner to the orientation survey,
+                # and stops sending them once it is finished.
+                "orientation_pending": profile.orientation_status == "PENDING",
                 "target_profession_id": str(profile.target_profession_id)
                 if profile.target_profession_id
                 else None,

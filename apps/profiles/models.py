@@ -41,6 +41,12 @@ class Gender(models.TextChoices):
     UNDISCLOSED = "UNDISCLOSED", _("Prefer not to say")
 
 
+class OrientationStatus(models.TextChoices):
+    NOT_REQUIRED = "NOT_REQUIRED", _("Not required")
+    PENDING = "PENDING", _("Pending")
+    COMPLETED = "COMPLETED", _("Completed")
+
+
 class StudentProfile(BaseModel):
     """The learner profile — TZ §6 "Youth ID"."""
 
@@ -103,6 +109,24 @@ class StudentProfile(BaseModel):
     languages = models.JSONField(default=list, blank=True)
 
     profile_completion = models.PositiveSmallIntegerField(default=0)
+
+    #: Where this learner stands with the orientation survey. New profiles
+    #: start PENDING, which is what sends a fresh account to the survey.
+    #: Accounts that existed before the survey did were migrated to
+    #: NOT_REQUIRED: they were never asked, and stopping them at the door on
+    #: their next sign-in would be a surprise nobody signed up for.
+    orientation_status = models.CharField(
+        max_length=16,
+        choices=OrientationStatus.choices,
+        default=OrientationStatus.PENDING,
+    )
+    #: The survey's reading — interests, thinking style, motivation, learning
+    #: format, goal, directions. See apps/profiles/orientation.py for the shape
+    #: and the rules. Kept here so recommendations read the profile, not a
+    #: questionnaire table.
+    orientation = models.JSONField(default=dict, blank=True)
+    orientation_completed_at = models.DateTimeField(null=True, blank=True)
+
     onboarding_completed_at = models.DateTimeField(null=True, blank=True)
     diagnostics_completed_at = models.DateTimeField(null=True, blank=True)
 
@@ -354,3 +378,32 @@ class Education(BaseModel):
     class Meta:
         db_table = "profiles_education"
         ordering = ["-is_current", "-start_date"]
+
+
+class OrientationSurvey(BaseModel):
+    """The learner's answers to the orientation survey, as given.
+
+    Separate from the reading on the profile for the same reason the intake
+    interview keeps its answers apart: the rules in orientation.py can change
+    and be re-applied without asking anybody anything twice.
+
+    `position` is the question the person is looking at. It is saved with every
+    step, so a refresh, a second device or a sign-out and back lands on the
+    same question instead of the first one.
+    """
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="orientation_survey",
+    )
+    #: {question_id: "CODE" | ["CODE", ...]}
+    answers = models.JSONField(default=dict, blank=True)
+    position = models.PositiveSmallIntegerField(default=0)
+    completed_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "profiles_orientation_survey"
+
+    def __str__(self) -> str:
+        return f"orientation:{self.user_id}"

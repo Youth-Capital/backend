@@ -31,9 +31,9 @@ COPY = {
     ),
     "uz": (
         "Email manzilingizni tasdiqlang",
-        "Tasdiqlash kodingiz:\n\n{code}\n\n"
-        "Kod 10 daqiqa amal qiladi. Uni hech kimga bermang.\n"
-        "Agar kodni siz so'ramagan bo'lsangiz, bu xatga e'tibor bermang.",
+        'Tasdiqlaş kodingiz:\n\n{code}\n\n'
+        'Kod 10 daqiqa amal qiladi. Uni heç kimga bermang.\n'
+        "Agar kodni siz söramagan bölsangiz, bu xatga e'tibor bermang.",
     ),
     "ru": (
         "Подтвердите email",

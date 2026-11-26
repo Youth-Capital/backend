@@ -83,15 +83,15 @@ LINE = 4.8
 LABELS: dict[str, dict[str, str]] = {
     "uz": {
         "document": "Rezyume",
-        "summary": "Qisqacha ma’lumot",
+        "summary": "Qisqaça ma’lumot",
         "education": "Ta’lim",
-        "skills": "Ko‘nikmalar",
-        "experience": "Ish tajribasi",
+        "skills": "Könikmalar",
+        "experience": "Iş tajribasi",
         "projects": "Loyihalar",
         "courses": "Kurslar",
         "certificates": "Sertifikatlar",
         "languages": "Tillar",
-        "present": "hozirgacha",
+        "present": "hozirgaça",
         "verified": "tasdiqlangan",
         "youth_id": "Youth ID",
         "page": "{current}-bet, jami {total}",
@@ -143,10 +143,10 @@ LANGUAGE_LEVELS: dict[str, dict[str, str]] = {
         "native": "ona tili",
         "c2": "mukammal",
         "c1": "erkin",
-        "b2": "o‘rtadan yuqori",
-        "b1": "o‘rta",
-        "a2": "boshlang‘ich",
-        "a1": "boshlovchi",
+        "b2": "örtadan yuqori",
+        "b1": "örta",
+        "a2": "boşlanğiç",
+        "a1": "boşlovçi",
     },
     "ru": {
         "native": "родной",
@@ -171,7 +171,7 @@ LANGUAGE_LEVELS: dict[str, dict[str, str]] = {
 #: The three the platform itself speaks, named in each of them. Anything else
 #: is printed as the code gave it, which is better than guessing wrongly.
 LANGUAGE_NAMES: dict[str, dict[str, str]] = {
-    "uz": {"uz": "O‘zbek", "ru": "Rus", "en": "Ingliz"},
+    "uz": {"uz": "Özbek", "ru": "Rus", "en": "Ingliz"},
     "ru": {"uz": "Узбекский", "ru": "Русский", "en": "Английский"},
     "en": {"uz": "Uzbek", "ru": "Russian", "en": "English"},
 }

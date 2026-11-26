@@ -133,7 +133,7 @@ STUDENTS = [
         ("python", 55, EvidenceSource.COURSE), ("statistics", 60, EvidenceSource.TEST),
         ("english", 74, EvidenceSource.SELF), ("power-bi", 35, EvidenceSource.SELF),
     ], [("INTERNSHIP", "Data Intern", "PayNur Fintech", 8, ["sql", "excel"])]),
-    ("bekzod@demo.uz", "Bekzod", "Ergashev", "TAS", EducationStatus.UNIVERSITY, "software-developer", [
+    ("bekzod@demo.uz", "Bekzod", "Ergaşev", "TAS", EducationStatus.UNIVERSITY, "software-developer", [
         ("python", 84, EvidenceSource.TEST), ("sql", 68, EvidenceSource.TEST),
         ("git", 72, EvidenceSource.COURSE), ("rest-api", 66, EvidenceSource.COURSE),
         ("django", 61, EvidenceSource.COURSE), ("english", 58, EvidenceSource.SELF),
@@ -152,7 +152,7 @@ STUDENTS = [
         ("figma", 66, EvidenceSource.COURSE), ("ui-design", 58, EvidenceSource.SELF),
         ("communication", 70, EvidenceSource.COURSE),
     ], [("COMPETITION", "Regional design contest", "Yoshlar Ittifoqi", 1, ["ui-design"])]),
-    ("gulnora@demo.uz", "Gulnora", "Tashkentova", "AND", EducationStatus.GRADUATE, "accountant", [
+    ("gulnora@demo.uz", "Gulnora", "Taşkentova", "AND", EducationStatus.GRADUATE, "accountant", [
         ("accounting", 74, EvidenceSource.TEST), ("excel", 69, EvidenceSource.TEST),
         ("financial-literacy", 71, EvidenceSource.COURSE),
     ], [("WORK", "Assistant accountant", "Local retail", 18, ["accounting", "excel"])]),
@@ -183,7 +183,7 @@ STUDENTS = [
         ("python", 62, EvidenceSource.TEST), ("git", 49, EvidenceSource.SELF),
         ("sql", 51, EvidenceSource.COURSE),
     ], [("FREELANCE", "Automation scripts", "Self-employed", 7, ["python"])]),
-    ("oybek@demo.uz", "Oybek", "Yo'ldoshev", "AND", EducationStatus.COLLEGE, "data-analyst", [
+    ("oybek@demo.uz", "Oybek", "Yöldoşev", "AND", EducationStatus.COLLEGE, "data-analyst", [
         ("excel", 71, EvidenceSource.TEST), ("sql", 58, EvidenceSource.COURSE),
         ("power-bi", 62, EvidenceSource.COURSE), ("statistics", 45, EvidenceSource.SELF),
     ], [("INTERNSHIP", "Reporting intern", "Regional bank", 5, ["excel", "power-bi"])]),
@@ -502,6 +502,9 @@ class Command(BaseCommand):
                     "open_to_work": True,
                     "languages": [{"code": "uz", "level": "native"}, {"code": "ru", "level": "B2"}],
                     "onboarding_completed_at": timezone.now(),
+                    # Demo accounts show a finished journey; the orientation
+                    # survey is not part of what they demonstrate.
+                    "orientation_status": "NOT_REQUIRED",
                     "diagnostics_completed_at": timezone.now(),
                 },
             )
@@ -564,10 +567,10 @@ class Command(BaseCommand):
             defaults={
                 "headline": headline,
                 "summary": (
-                    f"{first_name}. {headline} yo'nalishida rivojlanyapman: "
-                    "kurslarni tugatdim, ko'nikmalarni testlar bilan "
+                    f"{first_name}. {headline} yönalişida rivojlanyapman: "
+                    "kurslarni tugatdim, könikmalarni testlar bilan "
                     "tasdiqladim va amaliy tajriba to'pladim. Jamoada ishlash "
-                    "va yangi vositalarni tez o'rganish men uchun oson."
+                    "va yangi vositalarni tez örganiş men uçun oson."
                 ),
                 "target_profession": profession,
                 "is_primary": True,

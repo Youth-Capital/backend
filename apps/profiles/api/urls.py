@@ -6,6 +6,8 @@ from .views import (
     MyProfileView,
     MySkillsViewSet,
     OnboardingView,
+    OrientationCompleteView,
+    OrientationView,
     PublicProfileView,
     StudentDashboardView,
 )
@@ -19,6 +21,12 @@ router.register("education", MyEducationViewSet, basename="my-education")
 urlpatterns = [
     path("profile/", MyProfileView.as_view(), name="my-profile"),
     path("onboarding/", OnboardingView.as_view(), name="onboarding"),
+    path("orientation/", OrientationView.as_view(), name="orientation"),
+    path(
+        "orientation/complete/",
+        OrientationCompleteView.as_view(),
+        name="orientation-complete",
+    ),
     path("dashboard/", StudentDashboardView.as_view(), name="student-dashboard"),
     path("users/<uuid:user_id>/", PublicProfileView.as_view(), name="public-profile"),
     path("", include(router.urls)),

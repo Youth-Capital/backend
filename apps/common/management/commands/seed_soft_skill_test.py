@@ -40,14 +40,14 @@ from apps.taxonomy.models import Skill
 #: so a trilingual assessment is three tests carrying the same scenarios —
 #: matching how every other test on the platform is authored.
 TITLES = {
-    "uz": "Yumshoq ko'nikmalar baholovchisi",
+    "uz": "Yumşoq könikmalar baholovçisi",
     "ru": "Оценка гибких навыков",
     "en": "Soft skills assessment",
 }
 
 DESCRIPTIONS = {
-    "uz": "Vaziyatga asoslangan baholash. To'g'ri javob yo'q — har bir variant "
-    "real harakat, faqat ular turli darajada ko'nikmani ko'rsatadi.",
+    "uz": "Vaziyatga asoslangan baholaş. Töğri javob yöq — har bir variant "
+    "real harakat, faqat ular turli darajada könikmani körsatadi.",
     "ru": "Ситуационная оценка. Правильного ответа нет — каждый вариант это "
     "реальное действие, они лишь по-разному раскрывают компетенцию.",
     "en": "A situational assessment. There is no right answer — every option "
@@ -60,7 +60,7 @@ SCENARIOS: list[dict] = [
     {
         "skill": "communication",
         "text": {
-            "uz": "Loyiha bo'yicha muhim ma'lumotni noto'g'ri tushunib, "
+            "uz": "Loyiha böyiça muhim ma'lumotni notöğri tuşunib, "
             "jamoaga xato yetkazdingiz. Buni ertasi kuni bildingiz. Nima "
             "qilasiz?",
             "ru": "Вы неверно поняли важную информацию по проекту и передали "
@@ -72,8 +72,8 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Darhol jamoaga xabar beraman, xatoni tushuntiraman "
-                    "va to'g'ri ma'lumotni yuboraman.",
+                    "uz": "Darhol jamoaga xabar beraman, xatoni tuşuntiraman "
+                    "va töğri ma'lumotni yuboraman.",
                     "ru": "Сразу сообщаю команде, объясняю ошибку и присылаю "
                     "верную информацию.",
                     "en": "Tell the team at once, explain the error and send "
@@ -83,7 +83,7 @@ SCENARIOS: list[dict] = [
             (
                 60,
                 {
-                    "uz": "Avval rahbarim bilan maslahatlashaman, keyin "
+                    "uz": "Avval rahbarim bilan maslahatlaşaman, keyin "
                     "jamoaga aytaman.",
                     "ru": "Сначала советуюсь с руководителем, потом говорю "
                     "команде.",
@@ -93,7 +93,7 @@ SCENARIOS: list[dict] = [
             (
                 30,
                 {
-                    "uz": "Keyingi yig'ilishda mavzu ochilganda aytaman.",
+                    "uz": "Keyingi yiğilişda mavzu oçilganda aytaman.",
                     "ru": "Скажу на следующей встрече, когда зайдёт речь.",
                     "en": "Mention it at the next meeting if it comes up.",
                 },
@@ -101,8 +101,8 @@ SCENARIOS: list[dict] = [
             (
                 0,
                 {
-                    "uz": "Hech kim sezmagan bo'lsa, o'zim jimgina "
-                    "to'g'rilayman.",
+                    "uz": "Heç kim sezmagan bölsa, özim jimgina "
+                    "töğrilayman.",
                     "ru": "Если никто не заметил, тихо исправлю сам.",
                     "en": "If nobody noticed, quietly fix it myself.",
                 },
@@ -112,8 +112,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "communication",
         "text": {
-            "uz": "Mijoz sizga texnik bo'lmagan tilda tushuntirish kerak "
-            "bo'lgan savol berdi. Javobingiz murakkab. Qanday yo'l tutasiz?",
+            "uz": "Mijoz sizga texnik bölmagan tilda tuşuntiriş kerak "
+            "bölgan savol berdi. Javobingiz murakkab. Qanday yöl tutasiz?",
             "ru": "Клиент задал вопрос, ответ на который сложен и требует "
             "объяснения без технических терминов. Как поступите?",
             "en": "A client asks something whose answer is technical and needs "
@@ -123,8 +123,8 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Oddiy misol orqali tushuntiraman va tushunganini "
-                    "tekshirish uchun savol beraman.",
+                    "uz": "Oddiy misol orqali tuşuntiraman va tuşunganini "
+                    "tekşiriş uçun savol beraman.",
                     "ru": "Объясняю на простом примере и проверяю вопросом, "
                     "понял ли он.",
                     "en": "Explain with a simple example, then check "
@@ -134,8 +134,8 @@ SCENARIOS: list[dict] = [
             (
                 65,
                 {
-                    "uz": "Qisqa va sodda javob beraman, savollari bo'lsa "
-                    "so'rashini aytaman.",
+                    "uz": "Qisqa va sodda javob beraman, savollari bölsa "
+                    "söraşini aytaman.",
                     "ru": "Отвечаю коротко и просто, предлагаю задать вопросы.",
                     "en": "Answer briefly and simply, invite questions.",
                 },
@@ -143,8 +143,8 @@ SCENARIOS: list[dict] = [
             (
                 35,
                 {
-                    "uz": "To'liq texnik javobni yozib yuboraman — hammasi "
-                    "aniq bo'lsin.",
+                    "uz": "Töliq texnik javobni yozib yuboraman — hammasi "
+                    "aniq bölsin.",
                     "ru": "Пишу полный технический ответ — пусть будет точно.",
                     "en": "Send the full technical answer so nothing is lost.",
                 },
@@ -152,8 +152,8 @@ SCENARIOS: list[dict] = [
             (
                 15,
                 {
-                    "uz": "Bu savolni tushuntira oladigan hamkasbimga "
-                    "yo'naltiraman.",
+                    "uz": "Bu savolni tuşuntira oladigan hamkasbimga "
+                    "yönaltiraman.",
                     "ru": "Переадресую коллеге, который умеет объяснять.",
                     "en": "Pass it to a colleague who is better at explaining.",
                 },
@@ -163,8 +163,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "teamwork",
         "text": {
-            "uz": "Guruh loyihasida bir a'zo o'z qismini bajarmayapti va "
-            "topshirish muddati yaqin. Nima qilasiz?",
+            "uz": "Guruh loyihasida bir a'zo öz qismini bajarmayapti va "
+            "topşiriş muddati yaqin. Nima qilasiz?",
             "ru": "В групповом проекте один участник не делает свою часть, а "
             "срок близко. Ваши действия?",
             "en": "In a group project one member is not doing their part and "
@@ -174,8 +174,8 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "U bilan shaxsan gaplashaman: sabab nima, qanday "
-                    "yordam kerak — keyin rejani moslashtiramiz.",
+                    "uz": "U bilan şaxsan gaplaşaman: sabab nima, qanday "
+                    "yordam kerak — keyin rejani moslaştiramiz.",
                     "ru": "Говорю с ним лично: в чём причина, чем помочь — и "
                     "корректируем план.",
                     "en": "Talk to them privately: what is blocking them, what "
@@ -185,7 +185,7 @@ SCENARIOS: list[dict] = [
             (
                 55,
                 {
-                    "uz": "Jamoa chatida umumiy holatni ko'taraman, ismini "
+                    "uz": "Jamoa çatida umumiy holatni kötaraman, ismini "
                     "aytmayman.",
                     "ru": "Поднимаю вопрос в общем чате, не называя имени.",
                     "en": "Raise it in the group chat without naming them.",
@@ -194,7 +194,7 @@ SCENARIOS: list[dict] = [
             (
                 40,
                 {
-                    "uz": "O'qituvchiga yoki rahbarga aytaman.",
+                    "uz": "Öqituvçiga yoki rahbarga aytaman.",
                     "ru": "Сообщаю преподавателю или руководителю.",
                     "en": "Tell the teacher or the manager.",
                 },
@@ -202,7 +202,7 @@ SCENARIOS: list[dict] = [
             (
                 20,
                 {
-                    "uz": "Uning qismini o'zim bajaraman, muddat muhimroq.",
+                    "uz": "Uning qismini özim bajaraman, muddat muhimroq.",
                     "ru": "Делаю его часть сам — срок важнее.",
                     "en": "Do their part myself; the deadline matters more.",
                 },
@@ -212,8 +212,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "teamwork",
         "text": {
-            "uz": "Jamoa sizning taklifingizni rad etib, boshqa yo'lni "
-            "tanladi. Siz baribir o'z variantingizni to'g'ri deb bilasiz.",
+            "uz": "Jamoa sizning taklifingizni rad etib, boşqa yölni "
+            "tanladi. Siz baribir öz variantingizni töğri deb bilasiz.",
             "ru": "Команда отклонила ваше предложение и выбрала другой путь. "
             "Вы по-прежнему считаете свой вариант верным.",
             "en": "The team rejected your proposal and chose another route. "
@@ -223,9 +223,9 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Qarorni qo'llab-quvvatlab ishlayman, lekin "
-                    "xavflarni yozib qo'yaman va kelishilgan nuqtada qayta "
-                    "ko'rib chiqishni taklif qilaman.",
+                    "uz": "Qarorni qöllab-quvvatlab işlayman, lekin "
+                    "xavflarni yozib qöyaman va kelişilgan nuqtada qayta "
+                    "körib çiqişni taklif qilaman.",
                     "ru": "Работаю по общему решению, но фиксирую риски и "
                     "предлагаю вернуться к вопросу в оговорённой точке.",
                     "en": "Back the decision and work on it, but write down "
@@ -235,7 +235,7 @@ SCENARIOS: list[dict] = [
             (
                 70,
                 {
-                    "uz": "Qarorni qabul qilaman va boshqa gapirmayman.",
+                    "uz": "Qarorni qabul qilaman va boşqa gapirmayman.",
                     "ru": "Принимаю решение и больше не возвращаюсь к теме.",
                     "en": "Accept the decision and let it go.",
                 },
@@ -243,7 +243,7 @@ SCENARIOS: list[dict] = [
             (
                 30,
                 {
-                    "uz": "Ishlayman, lekin bu men aytgan yo'l emasligini "
+                    "uz": "Işlayman, lekin bu men aytgan yöl emasligini "
                     "eslatib turaman.",
                     "ru": "Работаю, но напоминаю, что предлагал иначе.",
                     "en": "Work on it, but keep reminding them I proposed "
@@ -253,7 +253,7 @@ SCENARIOS: list[dict] = [
             (
                 10,
                 {
-                    "uz": "O'z variantimni yon tarafda davom ettiraman.",
+                    "uz": "Öz variantimni yon tarafda davom ettiraman.",
                     "ru": "Продолжаю делать по-своему параллельно.",
                     "en": "Carry on with my own version on the side.",
                 },
@@ -263,8 +263,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "leadership",
         "text": {
-            "uz": "Sizga birinchi marta kichik guruhga rahbarlik topshirildi. "
-            "Birinchi qadamingiz?",
+            "uz": "Sizga birinçi marta kiçik guruhga rahbarlik topşirildi. "
+            "Birinçi qadamingiz?",
             "ru": "Вам впервые поручили руководить небольшой группой. Первый "
             "шаг?",
             "en": "You are put in charge of a small group for the first time. "
@@ -274,8 +274,8 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Har biri bilan gaplashib, kim nimani yaxshi "
-                    "biladi va nimani xohlaydi — shunga qarab rollarni "
+                    "uz": "Har biri bilan gaplaşib, kim nimani yaxşi "
+                    "biladi va nimani xohlaydi — şunga qarab rollarni "
                     "taqsimlayman.",
                     "ru": "Говорю с каждым: кто что умеет и чего хочет — и "
                     "распределяю роли по этому.",
@@ -294,7 +294,7 @@ SCENARIOS: list[dict] = [
             (
                 40,
                 {
-                    "uz": "Jamoa o'zi taqsimlab olsin, men natijani "
+                    "uz": "Jamoa özi taqsimlab olsin, men natijani "
                     "kuzataman.",
                     "ru": "Пусть команда распределит сама, я слежу за "
                     "результатом.",
@@ -304,7 +304,7 @@ SCENARIOS: list[dict] = [
             (
                 20,
                 {
-                    "uz": "Eng muhim qismlarni o'zim bajaraman, qolganini "
+                    "uz": "Eng muhim qismlarni özim bajaraman, qolganini "
                     "beraman.",
                     "ru": "Самое важное делаю сам, остальное отдаю.",
                     "en": "Do the important parts myself and delegate the rest.",
@@ -315,8 +315,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "leadership",
         "text": {
-            "uz": "Sizning jamoangiz xato qildi va natija yomon chiqdi. "
-            "Rahbaringiz sabab so'rayapti.",
+            "uz": "Sizning jamoangiz xato qildi va natija yomon çiqdi. "
+            "Rahbaringiz sabab sörayapti.",
             "ru": "Ваша команда ошиблась, результат плохой. Руководитель "
             "спрашивает, почему.",
             "en": "Your team made a mistake and the result was poor. Your "
@@ -327,7 +327,7 @@ SCENARIOS: list[dict] = [
                 100,
                 {
                     "uz": "Javobgarlikni jamoa nomidan olaman, sababni "
-                    "tushuntiraman va tuzatish rejasini aytaman.",
+                    "tuşuntiraman va tuzatiş rejasini aytaman.",
                     "ru": "Беру ответственность за команду, объясняю причину и "
                     "предлагаю план исправления.",
                     "en": "Take responsibility for the team, explain the cause "
@@ -337,7 +337,7 @@ SCENARIOS: list[dict] = [
             (
                 55,
                 {
-                    "uz": "Nima bo'lganini xolis tushuntiraman, kim nima "
+                    "uz": "Nima bölganini xolis tuşuntiraman, kim nima "
                     "qilgani bilan.",
                     "ru": "Объясняю объективно, что произошло и кто что делал.",
                     "en": "Explain neutrally what happened and who did what.",
@@ -346,7 +346,7 @@ SCENARIOS: list[dict] = [
             (
                 25,
                 {
-                    "uz": "Xato qilgan odam o'zi tushuntirsin deyman.",
+                    "uz": "Xato qilgan odam özi tuşuntirsin deyman.",
                     "ru": "Прошу объяснить того, кто ошибся.",
                     "en": "Ask the person who erred to explain it themselves.",
                 },
@@ -354,7 +354,7 @@ SCENARIOS: list[dict] = [
             (
                 10,
                 {
-                    "uz": "Sharoit va muddat aybdor ekanini aytaman.",
+                    "uz": "Şaroit va muddat aybdor ekanini aytaman.",
                     "ru": "Говорю, что виноваты обстоятельства и сроки.",
                     "en": "Say the circumstances and the deadline were to "
                     "blame.",
@@ -365,8 +365,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "time-management",
         "text": {
-            "uz": "Bir kunda uchta ish bor: imtihonga tayyorgarlik, "
-            "amaliyotdagi topshiriq va do'stingizga va'da qilgan yordam. "
+            "uz": "Bir kunda uçta iş bor: imtihonga tayyorgarlik, "
+            "amaliyotdagi topşiriq va döstingizga va'da qilgan yordam. "
             "Hammasi ulgurmaydi.",
             "ru": "На один день три дела: подготовка к экзамену, задача на "
             "стажировке и обещанная помощь другу. Всё не успеть.",
@@ -378,7 +378,7 @@ SCENARIOS: list[dict] = [
                 100,
                 {
                     "uz": "Muddat va oqibatiga qarab tartiblayman, "
-                    "do'stimga oldindan aytib, boshqa vaqtga ko'chiraman.",
+                    "döstimga oldindan aytib, boşqa vaqtga köçiraman.",
                     "ru": "Расставляю по срокам и последствиям, другу заранее "
                     "переношу на другое время.",
                     "en": "Rank by deadline and consequence, and tell my "
@@ -388,7 +388,7 @@ SCENARIOS: list[dict] = [
             (
                 65,
                 {
-                    "uz": "Eng qiyinidan boshlab, qancha ulgursam shuncha "
+                    "uz": "Eng qiyinidan boşlab, qança ulgursam şunça "
                     "qilaman.",
                     "ru": "Начинаю с самого сложного и делаю сколько успею.",
                     "en": "Start with the hardest and do as much as I can.",
@@ -397,7 +397,7 @@ SCENARIOS: list[dict] = [
             (
                 35,
                 {
-                    "uz": "Uchalasiga ham ozroqdan vaqt ajrataman.",
+                    "uz": "Uçalasiga ham ozroqdan vaqt ajrataman.",
                     "ru": "Выделяю на все три понемногу.",
                     "en": "Give each of the three a little time.",
                 },
@@ -405,8 +405,8 @@ SCENARIOS: list[dict] = [
             (
                 15,
                 {
-                    "uz": "Kechqurun ko'rib chiqaman, hozir birinchisidan "
-                    "boshlayman.",
+                    "uz": "Keçqurun körib çiqaman, hozir birinçisidan "
+                    "boşlayman.",
                     "ru": "Разберусь вечером, сейчас начну с первого.",
                     "en": "Sort it out in the evening; start with the first "
                     "for now.",
@@ -417,8 +417,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "time-management",
         "text": {
-            "uz": "Topshiriqni muddatida ulgurmasligingiz ikki kun oldin "
-            "ma'lum bo'ldi.",
+            "uz": "Topşiriqni muddatida ulgurmasligingiz ikki kun oldin "
+            "ma'lum böldi.",
             "ru": "За два дня до срока стало ясно, что вы не успеваете.",
             "en": "Two days before the deadline it is clear you will not "
             "finish in time.",
@@ -438,7 +438,7 @@ SCENARIOS: list[dict] = [
             (
                 55,
                 {
-                    "uz": "Tunlab ishlab, sifatidan biroz yon berib "
+                    "uz": "Tunlab işlab, sifatidan biroz yon berib "
                     "ulguraman.",
                     "ru": "Работаю ночами и успеваю, пожертвовав качеством.",
                     "en": "Work nights and make it, at some cost to quality.",
@@ -447,7 +447,7 @@ SCENARIOS: list[dict] = [
             (
                 35,
                 {
-                    "uz": "Yordam so'rayman, kimdir qismini olsin.",
+                    "uz": "Yordam sörayman, kimdir qismini olsin.",
                     "ru": "Прошу помощи, чтобы кто-то взял часть.",
                     "en": "Ask for help so someone takes part of it.",
                 },
@@ -455,7 +455,7 @@ SCENARIOS: list[dict] = [
             (
                 10,
                 {
-                    "uz": "Muddat kuni tushuntiraman — balki ulguraman.",
+                    "uz": "Muddat kuni tuşuntiraman — balki ulguraman.",
                     "ru": "Объясню в день срока — вдруг успею.",
                     "en": "Explain on the day; I might still make it.",
                 },
@@ -466,7 +466,7 @@ SCENARIOS: list[dict] = [
         "skill": "critical-thinking",
         "text": {
             "uz": "Telegramda \"bu kasb 3 oyda 2000$ beradi\" degan post "
-            "ko'rdingiz va u sizga qiziq.",
+            "kördingiz va u sizga qiziq.",
             "ru": "В Telegram вы увидели пост «эта профессия даёт 2000$ через "
             "3 месяца», и она вам интересна.",
             "en": "You see a Telegram post claiming \"this job pays $2000 "
@@ -476,8 +476,8 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Manbani va real vakansiyalardagi maoshni "
-                    "tekshiraman, shu sohada ishlayotgan odamdan so'rayman.",
+                    "uz": "Manbani va real vakansiyalardagi maoşni "
+                    "tekşiraman, şu sohada işlayotgan odamdan sörayman.",
                     "ru": "Проверяю источник и зарплаты в реальных вакансиях, "
                     "спрашиваю у работающего в этой сфере.",
                     "en": "Check the source and real vacancy salaries, and ask "
@@ -487,7 +487,7 @@ SCENARIOS: list[dict] = [
             (
                 65,
                 {
-                    "uz": "Boshqa bir necha manbadan o'qib chiqaman.",
+                    "uz": "Boşqa bir neça manbadan öqib çiqaman.",
                     "ru": "Читаю ещё несколько источников.",
                     "en": "Read a few other sources.",
                 },
@@ -503,7 +503,7 @@ SCENARIOS: list[dict] = [
             (
                 10,
                 {
-                    "uz": "Ko'pchilik shunday deyayotgan ekan, ishonaman.",
+                    "uz": "Köpçilik şunday deyayotgan ekan, işonaman.",
                     "ru": "Раз многие так говорят, верю.",
                     "en": "Plenty of people say it, so I believe it.",
                 },
@@ -513,8 +513,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "critical-thinking",
         "text": {
-            "uz": "Hisobotdagi raqam kutilganidan ikki barobar yaxshi "
-            "chiqdi. Uni bugun yuborish kerak.",
+            "uz": "Hisobotdagi raqam kutilganidan ikki barobar yaxşi "
+            "çiqdi. Uni bugun yuboriş kerak.",
             "ru": "Показатель в отчёте вдвое лучше ожидаемого. Отчёт нужно "
             "отправить сегодня.",
             "en": "A figure in the report is twice as good as expected. The "
@@ -525,7 +525,7 @@ SCENARIOS: list[dict] = [
                 100,
                 {
                     "uz": "Hisob-kitobni va ma'lumot manbasini qayta "
-                    "tekshiraman — yaxshi natija ham xato bo'lishi mumkin.",
+                    "tekşiraman — yaxşi natija ham xato bölişi mumkin.",
                     "ru": "Перепроверяю расчёт и источник данных — хороший "
                     "результат тоже бывает ошибкой.",
                     "en": "Re-check the calculation and the data source — a "
@@ -535,7 +535,7 @@ SCENARIOS: list[dict] = [
             (
                 70,
                 {
-                    "uz": "Yuboraman, lekin izohda \"tekshirilishi kerak\" "
+                    "uz": 'Yuboraman, lekin izohda "tekşirilişi kerak" '
                     "deb belgilayman.",
                     "ru": "Отправляю, но помечаю: «требует проверки».",
                     "en": "Send it, flagged as needing verification.",
@@ -544,7 +544,7 @@ SCENARIOS: list[dict] = [
             (
                 35,
                 {
-                    "uz": "Hamkasbimdan bir ko'rib berishini so'rayman.",
+                    "uz": "Hamkasbimdan bir körib berişini sörayman.",
                     "ru": "Прошу коллегу взглянуть.",
                     "en": "Ask a colleague to glance at it.",
                 },
@@ -552,7 +552,7 @@ SCENARIOS: list[dict] = [
             (
                 10,
                 {
-                    "uz": "Yaxshi natija — yuboraman.",
+                    "uz": "Yaxşi natija — yuboraman.",
                     "ru": "Хороший результат — отправляю.",
                     "en": "Good result — I send it.",
                 },
@@ -562,7 +562,7 @@ SCENARIOS: list[dict] = [
     {
         "skill": "problem-solving",
         "text": {
-            "uz": "Ishingiz to'xtadi: kerakli dastur ishlamayapti va siz "
+            "uz": "Işingiz töxtadi: kerakli dastur işlamayapti va siz "
             "sababini bilmaysiz.",
             "ru": "Работа встала: нужная программа не работает, причину вы не "
             "знаете.",
@@ -573,9 +573,9 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Xatoni aniq yozib olaman, o'zim 20-30 daqiqa "
-                    "qidiraman, keyin nima sinaganimni ko'rsatib yordam "
-                    "so'rayman.",
+                    "uz": "Xatoni aniq yozib olaman, özim 20-30 daqiqa "
+                    "qidiraman, keyin nima sinaganimni körsatib yordam "
+                    "sörayman.",
                     "ru": "Фиксирую ошибку, ищу сам 20–30 минут, потом прошу "
                     "помощи, показав, что уже пробовал.",
                     "en": "Write the error down, try for 20-30 minutes, then "
@@ -585,7 +585,7 @@ SCENARIOS: list[dict] = [
             (
                 60,
                 {
-                    "uz": "Yechim topilguncha o'zim qidiraveraman.",
+                    "uz": "Yeçim topilgunça özim qidiraveraman.",
                     "ru": "Ищу сам, пока не найду решение.",
                     "en": "Keep searching on my own until I solve it.",
                 },
@@ -593,7 +593,7 @@ SCENARIOS: list[dict] = [
             (
                 40,
                 {
-                    "uz": "Darhol biladigan odamdan so'rayman — vaqt ketmasin.",
+                    "uz": "Darhol biladigan odamdan sörayman — vaqt ketmasin.",
                     "ru": "Сразу спрашиваю у знающего — чтобы не терять время.",
                     "en": "Ask someone who knows straight away, to save time.",
                 },
@@ -601,7 +601,7 @@ SCENARIOS: list[dict] = [
             (
                 20,
                 {
-                    "uz": "Boshqa ishga o'taman, keyinroq qaytaman.",
+                    "uz": "Boşqa işga ötaman, keyinroq qaytaman.",
                     "ru": "Переключаюсь на другое, вернусь позже.",
                     "en": "Switch to something else and come back later.",
                 },
@@ -611,7 +611,7 @@ SCENARIOS: list[dict] = [
     {
         "skill": "problem-solving",
         "text": {
-            "uz": "Bir muammo har hafta takrorlanyapti va har safar qo'lda "
+            "uz": "Bir muammo har hafta takrorlanyapti va har safar qölda "
             "tuzatilyapti.",
             "ru": "Одна и та же проблема повторяется каждую неделю и каждый "
             "раз чинится вручную.",
@@ -622,7 +622,7 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Sababini topib, takrorlanmasligi uchun yechim "
+                    "uz": "Sababini topib, takrorlanmasligi uçun yeçim "
                     "taklif qilaman.",
                     "ru": "Нахожу причину и предлагаю решение, чтобы не "
                     "повторялось.",
@@ -633,7 +633,7 @@ SCENARIOS: list[dict] = [
             (
                 60,
                 {
-                    "uz": "Tuzatish yo'riqnomasini yozib, jamoaga beraman.",
+                    "uz": "Tuzatiş yöriqnomasini yozib, jamoaga beraman.",
                     "ru": "Пишу инструкцию по починке и отдаю команде.",
                     "en": "Write the fix up as instructions for the team.",
                 },
@@ -641,7 +641,7 @@ SCENARIOS: list[dict] = [
             (
                 30,
                 {
-                    "uz": "Rahbarga aytaman, qaror u chiqarsin.",
+                    "uz": "Rahbarga aytaman, qaror u çiqarsin.",
                     "ru": "Сообщаю руководителю, пусть решает он.",
                     "en": "Tell the manager and let them decide.",
                 },
@@ -659,7 +659,7 @@ SCENARIOS: list[dict] = [
     {
         "skill": "presentation",
         "text": {
-            "uz": "Ertaga loyihangizni 10 daqiqada tanishmagan auditoriyaga "
+            "uz": "Ertaga loyihangizni 10 daqiqada tanişmagan auditoriyaga "
             "taqdim qilasiz.",
             "ru": "Завтра вы за 10 минут представляете проект незнакомой "
             "аудитории.",
@@ -671,7 +671,7 @@ SCENARIOS: list[dict] = [
                 100,
                 {
                     "uz": "Asosiy xabarni bitta jumlaga qisqartiraman, "
-                    "vaqtini o'lchab mashq qilaman.",
+                    "vaqtini ölçab maşq qilaman.",
                     "ru": "Свожу главную мысль к одной фразе и репетирую с "
                     "таймером.",
                     "en": "Reduce the message to one sentence and rehearse "
@@ -681,7 +681,7 @@ SCENARIOS: list[dict] = [
             (
                 55,
                 {
-                    "uz": "Slaydlarni chiroyli va batafsil qilaman.",
+                    "uz": "Slaydlarni çiroyli va batafsil qilaman.",
                     "ru": "Делаю слайды красивыми и подробными.",
                     "en": "Make the slides detailed and good-looking.",
                 },
@@ -689,7 +689,7 @@ SCENARIOS: list[dict] = [
             (
                 35,
                 {
-                    "uz": "Matnni yozib olib, o'qib beraman.",
+                    "uz": "Matnni yozib olib, öqib beraman.",
                     "ru": "Пишу текст и читаю его.",
                     "en": "Write the talk out and read it.",
                 },
@@ -697,7 +697,7 @@ SCENARIOS: list[dict] = [
             (
                 20,
                 {
-                    "uz": "Mavzuni yaxshi bilaman — joyida gapiraveraman.",
+                    "uz": "Mavzuni yaxşi bilaman — joyida gapiraveraman.",
                     "ru": "Тему знаю хорошо — расскажу по ходу.",
                     "en": "I know the topic — I will speak off the cuff.",
                 },
@@ -707,7 +707,7 @@ SCENARIOS: list[dict] = [
     {
         "skill": "presentation",
         "text": {
-            "uz": "Taqdimot o'rtasida javobini bilmaydigan savol berishdi.",
+            "uz": "Taqdimot örtasida javobini bilmaydigan savol berişdi.",
             "ru": "В середине выступления вам задали вопрос, ответа на который "
             "вы не знаете.",
             "en": "Mid-presentation you are asked something you do not know "
@@ -728,7 +728,7 @@ SCENARIOS: list[dict] = [
             (
                 60,
                 {
-                    "uz": "Bilganimni aytib, qolganini keyin aniqlashtiraman.",
+                    "uz": "Bilganimni aytib, qolganini keyin aniqlaştiraman.",
                     "ru": "Говорю, что знаю, остальное уточню позже.",
                     "en": "Say what I do know and promise the rest later.",
                 },
@@ -744,7 +744,7 @@ SCENARIOS: list[dict] = [
             (
                 5,
                 {
-                    "uz": "Taxminiy javob beraman — ishonchli eshitilsin.",
+                    "uz": "Taxminiy javob beraman — işonçli eşitilsin.",
                     "ru": "Отвечаю предположением — чтобы звучало уверенно.",
                     "en": "Give a guess so it sounds confident.",
                 },
@@ -754,7 +754,7 @@ SCENARIOS: list[dict] = [
     {
         "skill": "adaptability",
         "text": {
-            "uz": "Loyiha yarmida talab o'zgardi: qilgan ishingizning katta "
+            "uz": "Loyiha yarmida talab özgardi: qilgan işingizning katta "
             "qismi endi kerak emas.",
             "ru": "На середине проекта требования изменились: большая часть "
             "сделанного больше не нужна.",
@@ -765,8 +765,8 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Nima saqlanib qolishini aniqlab, yangi talabga "
-                    "moslashaman va rejani qayta tuzaman.",
+                    "uz": "Nima saqlanib qolişini aniqlab, yangi talabga "
+                    "moslaşaman va rejani qayta tuzaman.",
                     "ru": "Разбираю, что можно переиспользовать, подстраиваюсь "
                     "и переписываю план.",
                     "en": "Work out what can be reused, adapt, and rewrite the "
@@ -776,7 +776,7 @@ SCENARIOS: list[dict] = [
             (
                 55,
                 {
-                    "uz": "Yangi talab bo'yicha noldan boshlayman.",
+                    "uz": "Yangi talab böyiça noldan boşlayman.",
                     "ru": "Начинаю заново по новым требованиям.",
                     "en": "Start again to the new requirements.",
                 },
@@ -784,7 +784,7 @@ SCENARIOS: list[dict] = [
             (
                 30,
                 {
-                    "uz": "O'zgarish sababini so'rab, qaroni qayta ko'rishni "
+                    "uz": "Özgariş sababini sörab, qaroni qayta körişni "
                     "taklif qilaman.",
                     "ru": "Спрашиваю причину и предлагаю пересмотреть решение.",
                     "en": "Ask why, and suggest revisiting the decision.",
@@ -793,7 +793,7 @@ SCENARIOS: list[dict] = [
             (
                 10,
                 {
-                    "uz": "Boshlagan ishimni tugatib, keyin o'zgartiraman.",
+                    "uz": "Boşlagan işimni tugatib, keyin özgartiraman.",
                     "ru": "Доделываю начатое, потом переделываю.",
                     "en": "Finish what I started, then redo it.",
                 },
@@ -803,8 +803,8 @@ SCENARIOS: list[dict] = [
     {
         "skill": "adaptability",
         "text": {
-            "uz": "Yangi vositani (dastur, uslub) o'rganishingiz kerak, lekin "
-            "eski usulingiz ham ishlayapti.",
+            "uz": "Yangi vositani (dastur, uslub) örganişingiz kerak, lekin "
+            "eski usulingiz ham işlayapti.",
             "ru": "Нужно освоить новый инструмент, хотя старый способ у вас "
             "работает.",
             "en": "You need to learn a new tool, though your old way still "
@@ -814,7 +814,7 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Kichik vazifada sinab ko'raman va farqini o'zim "
+                    "uz": "Kiçik vazifada sinab köraman va farqini özim "
                     "baholayman.",
                     "ru": "Пробую на маленькой задаче и сам оцениваю разницу.",
                     "en": "Try it on a small task and judge the difference "
@@ -824,7 +824,7 @@ SCENARIOS: list[dict] = [
             (
                 70,
                 {
-                    "uz": "Qo'llanmani o'qib chiqib, keyin qo'llayman.",
+                    "uz": "Qöllanmani öqib çiqib, keyin qöllayman.",
                     "ru": "Читаю документацию, потом применяю.",
                     "en": "Read the documentation, then use it.",
                 },
@@ -832,7 +832,7 @@ SCENARIOS: list[dict] = [
             (
                 35,
                 {
-                    "uz": "Jamoa o'tgandan keyin men ham o'taman.",
+                    "uz": "Jamoa ötgandan keyin men ham ötaman.",
                     "ru": "Перейду, когда перейдёт команда.",
                     "en": "Switch when the team switches.",
                 },
@@ -840,7 +840,7 @@ SCENARIOS: list[dict] = [
             (
                 15,
                 {
-                    "uz": "Eski usulim natija beryapti — o'zgartirmayman.",
+                    "uz": "Eski usulim natija beryapti — özgartirmayman.",
                     "ru": "Старый способ даёт результат — не меняю.",
                     "en": "My old way delivers — I keep it.",
                 },
@@ -850,7 +850,7 @@ SCENARIOS: list[dict] = [
     {
         "skill": "emotional-intelligence",
         "text": {
-            "uz": "Hamkasbingiz ishingizni jamoa oldida keskin tanqid qildi.",
+            "uz": "Hamkasbingiz işingizni jamoa oldida keskin tanqid qildi.",
             "ru": "Коллега резко раскритиковал вашу работу при команде.",
             "en": "A colleague criticised your work sharply in front of the "
             "team.",
@@ -860,7 +860,7 @@ SCENARIOS: list[dict] = [
                 100,
                 {
                     "uz": "Hozir mazmuniga javob beraman, keyin alohida "
-                    "gaplashib, ohangini muhokama qilaman.",
+                    "gaplaşib, ohangini muhokama qilaman.",
                     "ru": "Сейчас отвечаю по сути, потом наедине обсуждаю тон.",
                     "en": "Answer the substance now, and discuss the tone with "
                     "them privately afterwards.",
@@ -877,7 +877,7 @@ SCENARIOS: list[dict] = [
             (
                 30,
                 {
-                    "uz": "Jim bo'laman, keyin o'ylab ko'raman.",
+                    "uz": "Jim bölaman, keyin öylab köraman.",
                     "ru": "Молчу, потом обдумываю.",
                     "en": "Say nothing and think about it later.",
                 },
@@ -885,7 +885,7 @@ SCENARIOS: list[dict] = [
             (
                 10,
                 {
-                    "uz": "Xuddi shunday keskin javob qaytaraman.",
+                    "uz": "Xuddi şunday keskin javob qaytaraman.",
                     "ru": "Отвечаю так же резко.",
                     "en": "Answer just as sharply.",
                 },
@@ -896,7 +896,7 @@ SCENARIOS: list[dict] = [
         "skill": "emotional-intelligence",
         "text": {
             "uz": "Odatda faol hamkasbingiz bir haftadan beri jim va "
-            "charchagan ko'rinadi.",
+            "çarçagan körinadi.",
             "ru": "Обычно активный коллега уже неделю молчалив и выглядит "
             "уставшим.",
             "en": "A normally engaged colleague has been quiet and tired for a "
@@ -906,7 +906,7 @@ SCENARIOS: list[dict] = [
             (
                 100,
                 {
-                    "uz": "Alohida, bosim o'tkazmasdan holini so'rayman.",
+                    "uz": "Alohida, bosim ötkazmasdan holini sörayman.",
                     "ru": "Спрашиваю наедине, как он, без давления.",
                     "en": "Ask how they are, privately and without pressing.",
                 },
@@ -914,7 +914,7 @@ SCENARIOS: list[dict] = [
             (
                 55,
                 {
-                    "uz": "Ish yukini yengillashtirishni taklif qilaman.",
+                    "uz": "Iş yukini yengillaştirişni taklif qilaman.",
                     "ru": "Предлагаю снять часть нагрузки.",
                     "en": "Offer to take some of their load.",
                 },
@@ -922,7 +922,7 @@ SCENARIOS: list[dict] = [
             (
                 30,
                 {
-                    "uz": "Rahbarga aytaman, u ko'rib chiqsin.",
+                    "uz": "Rahbarga aytaman, u körib çiqsin.",
                     "ru": "Сообщаю руководителю, пусть разберётся.",
                     "en": "Mention it to the manager to look into.",
                 },
@@ -930,7 +930,7 @@ SCENARIOS: list[dict] = [
             (
                 10,
                 {
-                    "uz": "Shaxsiy ishi — aralashmayman.",
+                    "uz": "Şaxsiy işi — aralaşmayman.",
                     "ru": "Это личное — не вмешиваюсь.",
                     "en": "It is personal — I stay out of it.",
                 },
