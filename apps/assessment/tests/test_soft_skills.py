@@ -26,7 +26,7 @@ def soft_category(db, taxonomy):
         slug="soft", name_uz="Yumshoq", is_soft_skill=True
     )
     teamwork = Skill.objects.create(
-        slug="teamwork", name_uz="Jamoada ishlash", category=soft
+        slug="teamwork", name_uz="Jamoada işlaş", category=soft
     )
     communication = Skill.objects.create(
         slug="communication", name_uz="Kommunikatsiya", category=soft

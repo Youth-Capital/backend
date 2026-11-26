@@ -43,7 +43,7 @@ def student(django_user_model):
 def _answer_all(session, skill=None, *, knows="YES", profession=None):
     """Walk the interview the way a client would, one question at a time."""
     answers = {
-        "about": "Men dasturlashni o'rganyapman.",
+        "about": "Men dasturlaşni örganyapman.",
         "education_status": "UNIVERSITY",
         "institution": "TATU",
         "field_of_study": "Computer science",
@@ -165,7 +165,7 @@ def test_completion_writes_the_profile(student, skill, categories):
     assert profile.education_status == EducationStatus.UNIVERSITY
     assert profile.institution == "TATU"
     assert profile.target_profession_id == profession.id
-    assert profile.bio.startswith("Men dasturlashni")
+    assert profile.bio.startswith("Men dasturlaşni")
     assert {c.slug for c in profile.interests.all()} == {"data", "programming"}
 
 

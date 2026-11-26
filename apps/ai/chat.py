@@ -23,6 +23,7 @@ from dataclasses import dataclass, field
 from typing import Any, Callable
 
 from apps.common.enums import Role
+from apps.common.uzbek import fold
 
 
 # --------------------------------------------------------------------------
@@ -73,20 +74,25 @@ class Answer:
 # Keywords in all three languages. Deliberately shallow: a wrong guess costs a
 # "did you mean" reply, whereas a clever classifier that silently answers the
 # wrong question costs trust.
+#
+# The Uzbek ones are written in the reformed alphabet and compared folded
+# (see apps.common.uzbek), which is why each appears once rather than once
+# per spelling. The pair "ko'nikma"/"konikma" that used to sit here was
+# that list started by hand; folding finishes it.
 # --------------------------------------------------------------------------
 KEYWORDS: dict[str, tuple[str, ...]] = {
     Intent.MATCH_EXPLAIN: (
-        "моснад", "moslash", "match", "процент", "foiz", "совпаден", "подход",
+        "моснад", "moslaş", "match", "процент", "foiz", "совпаден", "подход",
         "почему такой балл", "why this score", "ball qayerdan",
     ),
     Intent.SKILL_EXPLAIN: (
-        "навык", "ko'nikma", "konikma", "skill", "уровень", "daraja", "level",
+        "навык", "könikma", "skill", "уровень", "daraja", "level",
         "подтвержд", "tasdiq", "verified", "откуда", "qayerdan",
     ),
     Intent.CAPITAL_EXPLAIN: ("капитал", "kapital", "capital", "индекс", "indeks", "index"),
     Intent.KNOWLEDGE_EXPLAIN: ("знан", "bilim", "knowledge", "тест", "test", "балл знан"),
     Intent.GAP: (
-        "не хватает", "yetishmayapti", "yetishmaydi", "missing", "gap", "разрыв",
+        "не хватает", "yetişmayapti", "yetişmaydi", "missing", "gap", "разрыв",
         "чего не", "nima kerak", "what do i need",
     ),
     # Verifying is the platform's whole middle step — learn, prove, get hired —
@@ -95,7 +101,7 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
         "проверить знания", "проверить свои знания", "подтвердить навык",
         "подтвердить знания", "сдать тест", "пройти тест", "где тест",
         "как подтвердить", "доказать",
-        "bilimni tekshirish", "tasdiqlash", "test topshirish",
+        "bilimni tekşiriş", "tasdiqlaş", "test topşiriş",
         "verify my skills", "prove my skills", "take a test",
     ),
     Intent.NEXT_STEP: (
@@ -116,11 +122,11 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     Intent.PROFESSIONS: (
         "какие профессии", "какие специальности", "кем можно стать",
         "профессии есть", "список профессий", "что можно изучать",
-        "qanday kasblar", "kasblar ro'yxati", "what professions", "which careers",
+        "qanday kasblar", "kasblar röyxati", "what professions", "which careers",
     ),
     Intent.COURSES: (
         "какие курсы", "курсы есть", "список курсов", "чему можно научиться",
-        "qanday kurslar", "kurslar ro'yxati", "what courses", "which courses",
+        "qanday kurslar", "kurslar röyxati", "what courses", "which courses",
     ),
     Intent.HELP: ("помощь", "yordam", "help", "что ты умеешь", "nima qila olasan", "what can you"),
 }
@@ -154,7 +160,9 @@ STEM = 5
 
 
 def _tokens(text: str) -> list[str]:
-    return [t for t in re.split(r"[^\w'-]+", text.lower()) if t]
+    # Folded first, so a keyword matches whichever alphabet the question
+    # was typed in. Both sides come through here, keyword and text alike.
+    return [t for t in re.split(r"[^\w'-]+", fold(text).lower()) if t]
 
 
 def _phrase_matches(phrase_tokens: list[str], text_tokens: list[str]) -> bool:

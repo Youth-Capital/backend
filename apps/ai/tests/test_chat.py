@@ -55,6 +55,19 @@ def _client(user):
         ("откуда взялся уровень навыка", Intent.SKILL_EXPLAIN),
         ("как считается индекс капитала", Intent.CAPITAL_EXPLAIN),
         ("что ты умеешь", Intent.HELP),
+        # Uzbek, asked in the reformed alphabet and in the spellings that
+        # preceded it. One keyword is stored per phrase and the comparison
+        # is folded, so neither has to be listed twice in the classifier.
+        ("könikma darajasi qayerdan", Intent.SKILL_EXPLAIN),
+        ("ko'nikma darajasi qayerdan", Intent.SKILL_EXPLAIN),
+        ("konikma darajasi qayerdan", Intent.SKILL_EXPLAIN),
+        ("qanday kasblar bor", Intent.PROFESSIONS),
+        ("kasblar röyxatini köraman", Intent.PROFESSIONS),
+        ("kasblar ro'yxatini ko'raman", Intent.PROFESSIONS),
+        ("bilimni tekşiriş qanday böladi", Intent.VERIFY),
+        ("bilimni tekshirish qanday boladi", Intent.VERIFY),
+        ("menga nima yetişmaydi", Intent.GAP),
+        ("menga nima yetishmaydi", Intent.GAP),
     ],
 )
 def test_student_questions_are_classified(student, text, expected):

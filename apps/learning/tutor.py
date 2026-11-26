@@ -87,8 +87,8 @@ DECLINED = {
         "Спросите о том, что в нём непонятно."
     ),
     "Uzbek (latin script)": (
-        "Men faqat shu dars materiali bo'yicha savollarga javob bera olaman. "
-        "Darsda nima tushunarsiz bo'lsa, shuni so'rang."
+        "Men faqat şu dars materiali böyiça savollarga javob bera olaman. "
+        "Darsda nima tuşunarsiz bölsa, şuni sörang."
     ),
     "English": (
         "I can only answer questions about this lesson's material. "

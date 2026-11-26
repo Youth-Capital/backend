@@ -5,7 +5,7 @@ from django.utils.translation import gettext_lazy as _
 
 
 class Language(models.TextChoices):
-    UZ = "uz", _("O'zbekcha")
+    UZ = "uz", _("Özbekça")
     RU = "ru", _("Русский")
     EN = "en", _("English")
 

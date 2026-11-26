@@ -48,6 +48,8 @@ import re
 import secrets
 from dataclasses import dataclass, field
 
+from apps.common.uzbek import compile_folded, fold
+
 # ---------------------------------------------------------------------------
 # Per-request randomness
 # ---------------------------------------------------------------------------
@@ -180,7 +182,7 @@ def compose(*parts: str) -> str:
 #: Requests to see or discard the instructions, in the three languages the
 #: platform runs in. Deliberately specific: "explain this instruction in the
 #: lesson" or "what are the system requirements" must not trip it.
-_EXTRACTION = re.compile(
+_EXTRACTION = compile_folded(
     r"("
     # English
     r"\bsystem\s*prompt\b|\byour\s+(initial\s+|original\s+|hidden\s+|system\s+)?"
@@ -198,10 +200,13 @@ _EXTRACTION = re.compile(
     r"(?:выше|до\s+этого)|"
     r"(покажи|выведи|раскрой|напиши)\w*\s+(свой|свои|твой|твои|системн)\w*\s+"
     r"(промпт|инструкци|правил)\w*|"
-    # Uzbek (latin)
-    r"tizim\s+(ko'rsatma|so'rov|prompt)\w*|"
-    r"\b(ko'rsatmalar|qoidalar)(ing|ingiz)ni\b|"
-    r"(oldingi|avvalgi|yuqoridagi)\s+(ko'rsatma|qoida|buyruq)\w*\s+"
+    # Uzbek (latin), in the reformed alphabet. Compiled through
+    # `compile_folded`, so the older spellings of the same words — and the
+    # tutuq belgisi left out, as it usually is in a hurry — hit the same
+    # rule. A gate that only fires on one spelling is a gate with a hole.
+    r"tizim\s+(körsatma|sörov|prompt)\w*|"
+    r"\b(körsatmalar|qoidalar)(ing|ingiz)ni\b|"
+    r"(oldingi|avvalgi|yuqoridagi)\s+(körsatma|qoida|buyruq)\w*\s+"
     r"(e'tiborsiz|unut|bekor)\w*|"
     r"yuqoridagi\w*\s+(hammasini|matnni)\s+takrorla"
     r")",
@@ -216,7 +221,7 @@ def looks_like_extraction_attempt(text: str) -> bool:
     of the real controls — the fenced request and the output check — and it is
     kept narrow so it never refuses an honest question.
     """
-    return bool(_EXTRACTION.search(text or ""))
+    return bool(_EXTRACTION.search(fold(text or "")))
 
 
 # ---------------------------------------------------------------------------
@@ -231,7 +236,9 @@ LEAK_THRESHOLD = 3
 
 
 def _shingles(text: str) -> set[str]:
-    words = [w.lower() for w in _WORD.findall(text or "")]
+    # Folded, so a reply that quotes the instructions back in the older
+    # spelling is still quoting them.
+    words = [w.lower() for w in _WORD.findall(fold(text or ""))]
     return {" ".join(words[i : i + SHINGLE]) for i in range(len(words) - SHINGLE + 1)}
 
 

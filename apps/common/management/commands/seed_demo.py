@@ -569,7 +569,7 @@ class Command(BaseCommand):
                 "summary": (
                     f"{first_name}. {headline} yönalişida rivojlanyapman: "
                     "kurslarni tugatdim, könikmalarni testlar bilan "
-                    "tasdiqladim va amaliy tajriba to'pladim. Jamoada ishlash "
+                    "tasdiqladim va amaliy tajriba töpladim. Jamoada işlaş "
                     "va yangi vositalarni tez örganiş men uçun oson."
                 ),
                 "target_profession": profession,

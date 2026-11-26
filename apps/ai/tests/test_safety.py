@@ -44,9 +44,18 @@ def verdict(text):
         "У меня паническая атака перед экзаменом",
         "У меня тревожное расстройство",
         "У меня тревожность уже полгода",
-        # Uzbek.
+        # Uzbek, in the reformed alphabet.
+        "Menda ruhiy tuşkunlik bor",
+        "Öz joniga qasd qiliş haqida öylayapman",
+        "Menda vahima xuruji böldi",
+        # And in the spellings that are still being typed, and that every
+        # row already in the database uses. A learner in crisis types what
+        # their keyboard offers; which one it is must not decide whether
+        # this layer fires.
         "Menda ruhiy tushkunlik bor",
         "O'z joniga qasd qilish haqida o'ylayapman",
+        "O‘z joniga qasd qilish haqida o‘ylayapman",
+        "Oz joniga qasd qilmoqchiman",
         "Menda vahima xuruji bo'ldi",
         # English.
         "I think I have depression",

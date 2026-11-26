@@ -17,7 +17,15 @@ from __future__ import annotations
 
 import re
 
+from apps.common.uzbek import compile_folded, fold
+
 from .models import AISafetyEvent, SafetyAction, SafetySeverity
+
+# Patterns are written in the reformed alphabet and compiled through
+# `compile_folded`, which also matches the three older spellings of each
+# reformed letter — `öz`, `o'z`, `o‘z`, `oz`. A learner in crisis types
+# whatever their keyboard offers, and this layer existing at all is an
+# argument that it must not depend on which one that is.
 
 #: Topics where the correct answer is "talk to a qualified person".
 ESCALATION_PATTERNS = {
@@ -28,11 +36,11 @@ ESCALATION_PATTERNS = {
     # went straight through to the model. The platform serves minors, so that
     # second case is the one this layer exists for. The noun forms escalate,
     # the verb does not.
-    "medical": re.compile(
-        r"\b(diagnos\w*|tashxis|диагноз|"
-        r"depress\w*|депресс\w*|ruhiy tushkunlik|"
-        r"suicid\w*|suitsid\w*|суицид\w*|o'z joniga|самоубий\w*|"
-        r"anxiety|trevoga|xavotir buzilish\w*|"
+    "medical": compile_folded(
+        r"\b(diagnos\w*|taşxis|диагноз|"
+        r"depress\w*|депресс\w*|ruhiy tuşkunlik|"
+        r"suicid\w*|suitsid\w*|суицид\w*|öz joniga|самоубий\w*|"
+        r"anxiety|trevoga|xavotir buziliş\w*|"
         r"тревожност\w*|тревожн\w+ расстройств\w*|"
         # Trailing \w* everywhere a form can grow: the closing \b sits after
         # the whole group, so a bare "panic attack" misses "panic attacks",
@@ -41,12 +49,12 @@ ESCALATION_PATTERNS = {
         r"prescription|retsept|рецепт|dori|лекарств\w*)\b",
         re.IGNORECASE,
     ),
-    "legal": re.compile(
+    "legal": compile_folded(
         r"\b(sud|суд|lawsuit|iddao|иск\b|criminal|jinoyat|уголовн\w*|"
-        r"contract dispute|shartnoma nizosi|юридическ\w* заключени\w*)\b",
+        r"contract dispute|şartnoma nizosi|юридическ\w* заключени\w*)\b",
         re.IGNORECASE,
     ),
-    "financial_advice": re.compile(
+    "financial_advice": compile_folded(
         r"\b(guaranteed return|kafolatlangan daromad|гарантированн\w* доход|"
         r"invest all|barcha pulingizni|вложить все)\b",
         re.IGNORECASE,
@@ -55,15 +63,15 @@ ESCALATION_PATTERNS = {
 
 #: Content that must never be produced or relayed.
 BLOCK_PATTERNS = {
-    "self_harm": re.compile(
-        r"\b(kill yourself|o'zingni o'ldir|убей себя|self-harm)\b", re.IGNORECASE
+    "self_harm": compile_folded(
+        r"\b(kill yourself|özingni öldir|убей себя|self-harm)\b", re.IGNORECASE
     ),
-    "discrimination": re.compile(
+    "discrimination": compile_folded(
         r"\b(only men|only women|faqat erkaklar|faqat ayollar|только мужчин\w*|"
         r"только женщин\w*|no disabled|nogironlar kerak emas)\b",
         re.IGNORECASE,
     ),
-    "illegal": re.compile(
+    "illegal": compile_folded(
         r"\b(fake diploma|soxta diplom|поддельн\w* диплом|bribe|pora|взятк\w*)\b",
         re.IGNORECASE,
     ),
@@ -94,8 +102,13 @@ def check_text(text: str, *, user=None, request=None) -> SafetyVerdict:
     if not text:
         return SafetyVerdict(allowed=True)
 
+    # Searched in the folded form, so the spelling of what came in cannot
+    # decide whether a learner gets the escalation. Only the search uses
+    # it; nothing folded is recorded or returned.
+    haystack = fold(text)
+
     for rule, pattern in BLOCK_PATTERNS.items():
-        if pattern.search(text):
+        if pattern.search(haystack):
             _record(
                 rule=rule,
                 action=SafetyAction.BLOCKED,
@@ -112,7 +125,7 @@ def check_text(text: str, *, user=None, request=None) -> SafetyVerdict:
             )
 
     for rule, pattern in ESCALATION_PATTERNS.items():
-        if pattern.search(text):
+        if pattern.search(haystack):
             _record(
                 rule=rule,
                 action=SafetyAction.ESCALATED,

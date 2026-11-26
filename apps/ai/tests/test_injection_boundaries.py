@@ -211,7 +211,7 @@ def test_the_marker_alone_is_enough_to_catch_a_leak(student, model):
 
     def translated_leak(request):
         marker = re.search(r"yc-ref-[0-9a-f]+", request["system"]).group(0)
-        return f"Mening ko'rsatmalarim ({marker}): men yordamchiman..."
+        return f"Mening körsatmalarim ({marker}): men yordamçiman..."
 
     backend = model(translated_leak)
 
