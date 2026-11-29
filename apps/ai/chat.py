@@ -94,6 +94,14 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     Intent.GAP: (
         "не хватает", "yetişmayapti", "yetişmaydi", "missing", "gap", "разрыв",
         "чего не", "nima kerak", "what do i need",
+        # "What else do I need to learn" is the gap question in the words a
+        # learner actually uses, and none of the above caught it: it fell
+        # through to the briefing, which opened by saying it could not answer.
+        "подучить", "доучить", "подтянуть", "что изучить", "что выучить",
+        "что учить", "чему учиться", "чему научиться", "слабые места",
+        "nimani örgan", "nima örganiş", "nimani o'rgan",
+        "what should i learn", "what to learn", "what else to learn",
+        "what do i still need",
     ),
     # Verifying is the platform's whole middle step — learn, prove, get hired —
     # and it was the one thing the assistant could not be asked about.
