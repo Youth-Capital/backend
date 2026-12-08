@@ -15,6 +15,7 @@ from django.utils import timezone
 from apps.common.enums import Priority
 from apps.common.exceptions import Conflict, DomainError
 
+from .custom_plan import as_argument, build_written_in_tasks
 from .models import (
     DevelopmentPlan,
     Goal,
@@ -91,17 +92,14 @@ def create_plan_from_gap(
     profession = profession or getattr(goal, "target_profession", None) or getattr(
         profile, "target_profession", None
     )
-    if profession is None:
-        if getattr(profile, "custom_profession", ""):
-            # They did choose. Telling them to choose would read as a fault.
-            raise DomainError(
-                "A plan needs a profession from the catalogue.",
-                code="custom_profession_no_plan",
-            )
+    written_in = "" if profession else getattr(profile, "custom_profession", "")
+    if profession is None and not written_in:
         raise DomainError(
             "Choose a target profession before generating a plan.",
             code="no_target_profession",
         )
+
+    target = profession.name if profession else as_argument(written_in)
 
     # Only one ACTIVE plan at a time — the DB constraint enforces it, we
     # archive politely rather than letting the insert blow up.
@@ -113,7 +111,7 @@ def create_plan_from_gap(
     plan = DevelopmentPlan.objects.create(
         user=user,
         goal=goal,
-        title=f"plan.generated.title::days={period_days}::profession={profession.name}",
+        title=f"plan.generated.title::days={period_days}::profession={target}",
         summary="",
         period_days=period_days,
         start_date=start,
@@ -133,10 +131,13 @@ def create_plan_from_gap(
         for index, (key, offset) in enumerate(milestone_offsets(period_days))
     ]
 
-    tasks = _build_tasks(user, profession, plan, milestones)
+    if profession is not None:
+        tasks = _build_tasks(user, profession, plan, milestones)
+    else:
+        tasks = build_written_in_tasks(user, written_in, plan, milestones)
     plan.summary = (
         f"plan.generated.summary::tasks={len(tasks)}"
-        f"::milestones={len(milestones)}::profession={profession.name}"
+        f"::milestones={len(milestones)}::profession={target}"
     )
     plan.save(update_fields=["summary", "updated_at"])
 

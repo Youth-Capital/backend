@@ -76,13 +76,3 @@ def test_the_path_finds_courses_by_every_word_of_the_title(auth, student):
     assert body["profession"] == "Менеджер по продажам"
     assert [c["title"] for c in body["recommended_courses"]] == ["Основы продаж для менеджера"]
     assert body["related_vacancies"] == []
-
-
-def test_a_plan_says_why_it_cannot_be_built(auth, student):
-    from apps.common.exceptions import DomainError
-    from apps.idp.services import create_plan_from_gap
-
-    write(auth(student), "Врач")
-    with pytest.raises(DomainError) as error:
-        create_plan_from_gap(user=type(student).objects.get(pk=student.pk))
-    assert error.value.code == "custom_profession_no_plan"

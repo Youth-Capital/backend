@@ -26,7 +26,7 @@ def find_profession(name: str) -> Profession | None:
     return None
 
 
-def _titled_like(name: str) -> Q | None:
+def titled_like(name: str) -> Q | None:
     """Titles that carry every meaningful word of `name`.
 
     Every word, not any: "менеджер по продажам" must not bring back each
@@ -80,7 +80,7 @@ def written_in_path(name: str) -> dict:
     from apps.jobs.models import Vacancy
     from apps.learning.models import Course
 
-    query = _titled_like(name)
+    query = titled_like(name)
     courses, vacancies = [], []
     if query is not None:
         published = Q(status=ModerationStatus.PUBLISHED)
