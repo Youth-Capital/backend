@@ -175,6 +175,37 @@ class CourseViewSet(viewsets.ModelViewSet):
             return
         raise NotAllowed("You cannot edit this course.")
 
+    @extend_schema(responses={200: CourseListSerializer(many=True)})
+    @action(detail=False, methods=["get"])
+    def recommended(self, request):
+        """The catalogue narrowed to this learner, each course with its reason.
+
+        Computed on request rather than read from the stored recommendations:
+        those are kept for two weeks, and a list that still argues for the
+        profession somebody changed this morning is worse than none.
+        """
+        from apps.ai.services import get_ai_service
+
+        if request.user.role != Role.STUDENT:
+            raise NotAllowed("Only learners get course recommendations.")
+
+        picks = get_ai_service().recommend_courses(request.user, limit=24)
+        courses = {
+            str(course.id): course
+            for course in self.get_queryset().filter(id__in=[p.ref_id for p in picks])
+        }
+        return Response(
+            [
+                {
+                    "course": self.get_serializer(courses[pick.ref_id]).data,
+                    "reason_code": pick.reason_code,
+                    "reason_data": pick.reason_data,
+                }
+                for pick in picks
+                if pick.ref_id in courses
+            ]
+        )
+
     # -- learner actions -------------------------------------------------
     @extend_schema(request=None, responses={201: EnrollmentSerializer})
     @action(detail=True, methods=["post"])

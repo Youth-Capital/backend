@@ -220,3 +220,18 @@ def test_an_address_too_long_for_the_column_is_refused(provider, sql_skill):
 
     assert run.status == ImportStatus.FAILED
     assert "500 characters" in run.errors[0]["error"]
+
+
+def test_a_repeated_import_leaves_a_withdrawn_course_withdrawn(provider, sql_skill):
+    """The catalogue is loaded on every start of the server."""
+    import_catalogue(provider, entry(), publish=True, keep_status=True)
+    course = Course.objects.get(provider=provider)
+    assert course.status == ModerationStatus.PUBLISHED
+
+    course.status = ModerationStatus.ARCHIVED
+    course.save(update_fields=["status"])
+    import_catalogue(provider, entry(title="Renamed"), publish=True, keep_status=True)
+
+    course.refresh_from_db()
+    assert course.status == ModerationStatus.ARCHIVED
+    assert course.title == "Renamed"

@@ -98,4 +98,12 @@ python manage.py seed_taxonomy
 # of a deploy.
 python manage.py import_external_vacancies
 
+# The reviewed partner courses, after the taxonomy they are tied to. Without
+# this the catalogue file shipped with every release and no learner ever saw a
+# course from it. New entries are published, because being in the reviewed
+# file is the review; `--keep-status` leaves a course an admin has since taken
+# down where they put it.
+python manage.py import_courses --provider coursera --create-provider \
+    --file apps/learning/catalogues/coursera.json --publish --keep-status
+
 exec gunicorn -c deploy/gunicorn/gunicorn.conf.py config.wsgi:application

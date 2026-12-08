@@ -66,8 +66,8 @@
     {
       "external_id": "python-for-everybody",
       "title": "Python for Everybody",
-      "summary": "University of Miçigan · Noldan Python dasturlaş.",
-      "description": "University of Miçigan ixtisoslaşuvi. Kurs ingliz tilida, Coursera platformasida ötiladi.",
+      "summary": "University of Michigan · Noldan Python dasturlaş.",
+      "description": "University of Michigan ixtisoslaşuvi. Kurs ingliz tilida, Coursera platformasida ötiladi.",
       "language": "en",
       "level": "BEGINNER",
       "is_certified": true,
@@ -81,8 +81,8 @@
     {
       "external_id": "django-for-everybody",
       "title": "Django for Everybody",
-      "summary": "University of Miçigan · Python va Djangöda veb-ilovalar yaratiş.",
-      "description": "University of Miçigan ixtisoslaşuvi. Kurs ingliz tilida, Coursera platformasida ötiladi.",
+      "summary": "University of Michigan · Python va Django'da veb-ilovalar yaratiş.",
+      "description": "University of Michigan ixtisoslaşuvi. Kurs ingliz tilida, Coursera platformasida ötiladi.",
       "language": "en",
       "level": "INTERMEDIATE",
       "is_certified": true,

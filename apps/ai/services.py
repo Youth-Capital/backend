@@ -34,6 +34,9 @@ logger = logging.getLogger(__name__)
 
 PROMPT_VERSION = "v1"
 
+#: At this level a course on the skill has nothing left to teach.
+KNOWN_SKILL_LEVEL = 80
+
 
 # ---------------------------------------------------------------------------
 # Result types
@@ -276,9 +279,21 @@ class RuleBasedAIService(AIService):
             ]
 
     def recommend_courses(self, user, limit: int = 5) -> list[Recommendation]:
-        """Courses that close the widest gap toward the user's target."""
-        from apps.common.enums import ModerationStatus
+        """Courses worth this person's time, strongest reason first.
+
+        Three signals, read from the profile and never guessed:
+
+          1. the skills their target profession asks for and they lack;
+          2. the directions they said interest them;
+          3. the fields they already have skills in — only when they have
+             named neither a profession nor an interest.
+
+        It used to know the first one alone, so a learner who had answered
+        every question except "which profession" was recommended nothing.
+        """
+        from apps.common.enums import ModerationStatus, RequirementLevel
         from apps.learning.models import Course, Enrollment
+        from apps.profiles.models import UserSkill
         from apps.profiles.services import get_skill_gap
 
         with _logged(
@@ -289,42 +304,91 @@ class RuleBasedAIService(AIService):
             payload={"user": str(user.id), "limit": limit},
         ):
             profile = getattr(user, "student_profile", None)
-            profession = getattr(profile, "target_profession", None)
-            if profession is None:
+            if profile is None:
                 return []
 
-            gap = get_skill_gap(user, profession)
-            wanted = {
-                entry["skill_id"]: entry
-                for entry in (gap["missing_skills"] + gap["partial_skills"])
+            profession = profile.target_profession
+            wanted: dict[str, dict] = {}
+            if profession is not None:
+                gap = get_skill_gap(user, profession)
+                wanted = {
+                    entry["skill_id"]: entry
+                    for entry in gap["missing_skills"] + gap["partial_skills"]
+                }
+
+            interests = {c.id: c for c in profile.interests.all()}
+            owned = {
+                us.skill_id: us
+                for us in UserSkill.objects.filter(
+                    user=user, proficiency__gt=0
+                ).select_related("skill__category")
             }
-            if not wanted:
+            # Soft skills sit under everything, so they point nowhere.
+            fields = (
+                {}
+                if profession or interests
+                else {
+                    us.skill.category_id: us.skill.category
+                    for us in owned.values()
+                    if not us.skill.category.is_soft_skill
+                }
+            )
+            if not (wanted or interests or fields):
                 return []
 
-            enrolled = set(
-                Enrollment.objects.filter(user=user).values_list("course_id", flat=True)
-            )
+            enrolled = Enrollment.objects.filter(user=user).values("course_id")
+            dismissed = AIRecommendation.objects.filter(
+                user=user,
+                type=RecommendationType.COURSE,
+                status="DISMISSED",
+                ref_id__isnull=False,
+            ).values("ref_id")
             courses = (
-                Course.objects.filter(
-                    status=ModerationStatus.PUBLISHED,
-                    skill_links__skill_id__in=list(wanted.keys()),
-                )
+                Course.objects.filter(status=ModerationStatus.PUBLISHED)
                 .exclude(id__in=enrolled)
+                .exclude(id__in=dismissed)
                 .prefetch_related("skill_links__skill")
-                .distinct()
             )
 
             scored: list[Recommendation] = []
             for course in courses:
-                covered = [
-                    link.skill
-                    for link in course.skill_links.all()
-                    if str(link.skill_id) in wanted
-                ]
-                if not covered:
+                skills = [link.skill for link in course.skill_links.all()]
+                categories = {course.category_id, *(s.category_id for s in skills)}
+                closes = [s for s in skills if str(s.id) in wanted]
+                liked = [c for key, c in interests.items() if key in categories]
+                familiar = [c for key, c in fields.items() if key in categories]
+                # Nothing left to learn there, whatever the topic.
+                known = bool(skills) and all(
+                    s.id in owned and owned[s.id].proficiency >= KNOWN_SKILL_LEVEL
+                    for s in skills
+                )
+
+                data: dict = {"level": course.level}
+                if closes:
+                    # A required skill is worth two preferred ones.
+                    score = 40 + sum(
+                        20
+                        if wanted[str(s.id)]["requirement"] == RequirementLevel.REQUIRED
+                        else 10
+                        for s in closes
+                    )
+                    score += 5 if liked else 0
+                    code = "closes_skill_gap"
+                    data["skills"] = [s.name for s in closes]
+                    data["profession"] = profession.name
+                elif liked and not known:
+                    # Kept below any required gap: the profession is a goal,
+                    # an interest is a leaning.
+                    score, code = 40, "matches_interest"
+                    data["category"] = ", ".join(c.name for c in liked[:2])
+                elif familiar and not known:
+                    score, code = 30, "builds_on_skills"
+                    data["category"] = ", ".join(c.name for c in familiar[:2])
+                else:
                     continue
-                # Value = how many gaps it closes, nudged by proven quality.
-                score = min(100, 40 + 20 * len(covered) + round(float(course.rating_avg) * 4))
+
+                # Proven quality decides between equals.
+                score = min(100, score + round(float(course.rating_avg) * 2))
                 scored.append(
                     Recommendation(
                         type=RecommendationType.COURSE,
@@ -332,15 +396,11 @@ class RuleBasedAIService(AIService):
                         ref_id=str(course.id),
                         title=course.title,
                         score=score,
-                        reason_code="closes_skill_gap",
-                        reason_data={
-                            "skills": [s.name for s in covered],
-                            "profession": profession.name,
-                            "level": course.level,
-                        },
+                        reason_code=code,
+                        reason_data=data,
                     )
                 )
-            scored.sort(key=lambda r: r.score, reverse=True)
+            scored.sort(key=lambda r: (-r.score, r.title))
             return scored[:limit]
 
     def recommend_vacancies(self, user, limit: int = 5) -> list[Recommendation]:

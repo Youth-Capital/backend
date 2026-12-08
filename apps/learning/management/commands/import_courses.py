@@ -35,6 +35,15 @@ class Command(BaseCommand):
             ),
         )
 
+        parser.add_argument(
+            "--keep-status",
+            action="store_true",
+            help=(
+                "Leave the status of courses already here alone, so a repeated "
+                "run never republishes one a moderator took down."
+            ),
+        )
+
     def handle(self, *args, **options):
         path = Path(options["file"])
         if not path.exists():
@@ -55,7 +64,11 @@ class Command(BaseCommand):
 
         payload = json.loads(path.read_text(encoding="utf-8"))
         run = import_catalogue(
-            provider, payload, source=path.name, publish=options["publish"]
+            provider,
+            payload,
+            source=path.name,
+            publish=options["publish"],
+            keep_status=options["keep_status"],
         )
 
         self.stdout.write(

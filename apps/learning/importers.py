@@ -202,7 +202,11 @@ def _link_skills(course: Course, slugs) -> None:
 
 @transaction.atomic
 def import_course(
-    provider: ContentProvider, entry: dict, *, publish: bool = False
+    provider: ContentProvider,
+    entry: dict,
+    *,
+    publish: bool = False,
+    keep_status: bool = False,
 ) -> tuple[Course, bool, int]:
     """Create or update one course. Returns (course, created, lessons_written)."""
     from .models import CourseLevel, ProviderType
@@ -239,6 +243,10 @@ def import_course(
         defaults["published_at"] = (
             course.published_at if course and course.published_at else timezone.now()
         )
+    if keep_status and not created:
+        # A moderator may have taken the course down since the last run.
+        defaults.pop("status")
+        defaults.pop("published_at", None)
     if entry.get("level") in CourseLevel.values:
         defaults["level"] = entry["level"]
     if isinstance(entry.get("duration_minutes"), int) and entry["duration_minutes"] >= 0:
@@ -273,7 +281,12 @@ def import_course(
 
 
 def import_catalogue(
-    provider: ContentProvider, payload: dict, *, source: str = "", publish: bool = False
+    provider: ContentProvider,
+    payload: dict,
+    *,
+    source: str = "",
+    publish: bool = False,
+    keep_status: bool = False,
 ) -> ContentImport:
     """Run a whole delivery, recording what happened."""
     run = ContentImport.objects.create(
@@ -296,7 +309,9 @@ def import_catalogue(
             result.reject(str(reference), problem)
             continue
         try:
-            _course, created, lessons = import_course(provider, entry, publish=publish)
+            _course, created, lessons = import_course(
+                provider, entry, publish=publish, keep_status=keep_status
+            )
         except Exception as error:  # one bad row must not sink the batch
             result.reject(str(reference), f"{type(error).__name__}: {error}"[:300])
             continue
