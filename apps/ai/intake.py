@@ -25,6 +25,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any, Callable
 
+from apps.common.spoken_languages import LANGUAGE_LEVEL_SCORES, LANGUAGE_SKILL_SLUGS
+
 # --------------------------------------------------------------------------
 # Question shapes
 # --------------------------------------------------------------------------
@@ -32,6 +34,7 @@ TEXT = "TEXT"
 SINGLE = "SINGLE"
 MULTI = "MULTI"
 SKILLS = "SKILLS"
+LANGUAGES = "LANGUAGES"
 SCALE = "SCALE"
 
 
@@ -185,6 +188,18 @@ QUESTIONS: tuple[Question, ...] = (
         applies=_knows_target,
         required=False,
     ),
+    # Which ones, not just how many: a vacancy asks for English, never for "two
+    # languages", so the count alone could not recommend anything. The client
+    # shows the count; the list is what matching reads.
+    Question(
+        id="languages",
+        kind=LANGUAGES,
+        label_key="intake.q.languages",
+        hint_key="intake.q.languagesHint",
+        choices=_c(
+            *((code, f"spokenLanguages.name.{code}") for code in LANGUAGE_SKILL_SLUGS)
+        ),
+    ),
     Question(
         id="skills",
         kind=SKILLS,
@@ -318,6 +333,22 @@ def validate_answer(question: Question, value: Any) -> Any:
                 {"skill": str(item["skill"]), "level": max(0, min(100, level))}
             )
         return cleaned[:30]
+
+    if question.kind == LANGUAGES:
+        if not isinstance(value, list):
+            raise ValueError("expected_list")
+        allowed = {choice.value for choice in question.choices}
+        spoken: dict[str, str] = {}
+        for item in value:
+            if not isinstance(item, dict):
+                raise ValueError("invalid_choice")
+            code, level = str(item.get("code")), str(item.get("level"))
+            if code not in allowed or level not in LANGUAGE_LEVEL_SCORES:
+                raise ValueError("invalid_choice")
+            spoken[code] = level
+        if question.required and not spoken:
+            raise ValueError("answer_required")
+        return [{"code": code, "level": level} for code, level in spoken.items()]
 
     if question.kind == SCALE:
         try:

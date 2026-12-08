@@ -235,3 +235,24 @@ def test_a_repeated_import_leaves_a_withdrawn_course_withdrawn(provider, sql_ski
     course.refresh_from_db()
     assert course.status == ModerationStatus.ARCHIVED
     assert course.title == "Renamed"
+
+
+def test_the_shipped_pilot_catalogue_is_valid():
+    """Every link on an allowed platform, every skill one the taxonomy has."""
+    from django.core.management import call_command
+
+    from apps.taxonomy.models import Skill, SkillCategory
+
+    call_command("seed_taxonomy", verbosity=0)
+    path = Path(__file__).resolve().parents[1] / "catalogues" / "pilot.json"
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    provider = ContentProvider.objects.create(name="Pilot", slug="pilot")
+
+    run = import_catalogue(provider, payload)
+
+    assert run.status == ImportStatus.SUCCEEDED, run.errors
+    assert run.courses_created == len(payload["courses"])
+    wanted = {slug for course in payload["courses"] for slug in course["skills"]}
+    assert wanted <= set(Skill.objects.values_list("slug", flat=True))
+    categories = {course["category"] for course in payload["courses"]}
+    assert categories <= set(SkillCategory.objects.values_list("slug", flat=True))

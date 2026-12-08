@@ -106,4 +106,9 @@ python manage.py import_external_vacancies
 python manage.py import_courses --provider coursera --create-provider \
     --file apps/learning/catalogues/coursera.json --publish --keep-status
 
+# Courses picked for the pilot from many platforms, on the same terms.
+python manage.py import_courses --provider pilot --create-provider \
+    --provider-name "Yoshlar Kapitali tanlovi" \
+    --file apps/learning/catalogues/pilot.json --publish --keep-status
+
 exec gunicorn -c deploy/gunicorn/gunicorn.conf.py config.wsgi:application

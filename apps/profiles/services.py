@@ -246,12 +246,31 @@ def get_skill_gap(user, profession) -> dict:
             partial.append(entry)
 
     required = [link for link in links if link.requirement == RequirementLevel.REQUIRED]
+
+    #: Strictly met: at or above the level the profession asks for. This is the
+    #: number the "N of M" line quotes, and it stays strict — a claim half way
+    #: to a bar has not cleared it.
     required_met = sum(
         1
         for link in required
         if (owned.get(link.skill_id) and owned[link.skill_id].proficiency >= link.min_proficiency)
     )
-    readiness = round(100 * required_met / len(required)) if required else 0
+
+    #: Readiness is a distance, not a tally: how far along the way this person
+    #: is. Counting only cleared bars made somebody two thirds of the way to
+    #: four of five skills indistinguishable from somebody who had never
+    #: opened the page — both scored zero, and the career screen told them so.
+    #: Each required skill now contributes the fraction of its bar that is
+    #: covered, capped at one so a strong skill cannot pay for a missing one.
+    progress = 0.0
+    for link in required:
+        user_skill = owned.get(link.skill_id)
+        if user_skill is None or user_skill.proficiency <= 0:
+            continue
+        # A link with no minimum asks only that the skill is there at all.
+        needed = link.min_proficiency or user_skill.proficiency
+        progress += min(1.0, user_skill.proficiency / needed)
+    readiness = round(100 * progress / len(required)) if required else 0
 
     return {
         "profession_id": str(profession.id),

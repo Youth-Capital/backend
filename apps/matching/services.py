@@ -245,14 +245,14 @@ def recompute_profession_matches(student, *, limit: int = 20) -> int:
 def top_professions(student, *, limit: int = 5) -> list[ProfessionMatch]:
     matches = list(
         ProfessionMatch.objects.filter(student=student)
-        .select_related("profession")
+        .select_related("profession", "profession__category")
         .order_by("-score")[:limit]
     )
     if not matches:
         recompute_profession_matches(student)
         matches = list(
             ProfessionMatch.objects.filter(student=student)
-            .select_related("profession")
+            .select_related("profession", "profession__category")
             .order_by("-score")[:limit]
         )
     return matches

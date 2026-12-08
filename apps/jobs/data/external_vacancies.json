@@ -670,5 +670,920 @@
     "fit": "CAVEATS",
     "note": "Без оплаты. Объявление опубликовано в канале @unilance.",
     "collected_on": "2026-11-06"
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139266614",
+    "title": "Стажер - аналитик данных",
+    "company": "UzCarlsberg",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2, 6 месяцев",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Стажировка на полгода: отчёты и дашборды, автоматизация отчётности, большие данные. Пригодятся SQL и MySQL.",
+    "collected_on": "2026-12-08",
+    "languages": [
+      {
+        "code": "en",
+        "level": "B2"
+      },
+      {
+        "code": "ru",
+        "level": "C2"
+      }
+    ]
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139274951",
+    "title": "Программист-интегратор умного дома",
+    "company": "BMSENGINEERING",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "от 4 000 000 до 6 000 000 сум на руки",
+    "fit": "CAVEATS",
+    "note": "Установка и настройка систем «умный дом» (Home Assistant, Zigbee) у клиентов. Нужны основы Python и Linux.",
+    "collected_on": "2026-12-08"
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139452604",
+    "title": "Intern Pega Developer",
+    "company": "InFinBank",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Стажировка в банке: разработка процессов корпоративного кредитования на платформе Pega вместе со старшими разработчиками.",
+    "collected_on": "2026-12-08",
+    "languages": [
+      {
+        "code": "ru",
+        "level": "C2"
+      }
+    ]
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139412775",
+    "title": "Координатор по работе с данными и партнерами (Data & Operations Coordinator)",
+    "company": "HUMANOLA",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1 или 5/2",
+    "pay": "от 5 000 000 до 12 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Сбор и передача данных, работа с компаниями-партнёрами. Нужны водительские права категории B, есть разъезды.",
+    "collected_on": "2026-12-08",
+    "languages": [
+      {
+        "code": "ru",
+        "level": "B2"
+      },
+      {
+        "code": "en",
+        "level": "A1"
+      }
+    ]
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139427673",
+    "title": "Ассистент преподавателя по web программированию",
+    "company": "Coddy Camp",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "от 5 000 000 сум на руки",
+    "fit": "CAVEATS",
+    "note": "Дополнительные занятия по веб-разработке и помощь школьникам. Нужны HTML, CSS, JavaScript.",
+    "collected_on": "2026-12-08"
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139180500",
+    "title": "Updater Специалист",
+    "company": "IT-LEGACY",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1 или 5/2",
+    "pay": "от 400 $ (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Месяц оплачиваемого обучения, затем сопровождение грузов в США: связь с водителями и обновление данных в системе.",
+    "collected_on": "2026-12-08",
+    "languages": [
+      {
+        "code": "en",
+        "level": "C1"
+      }
+    ]
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139256291",
+    "title": "Менеджер по продажам IT-услуг (B2B)",
+    "company": "KARAMAN SERGEY YUREVICH YATT",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2, разъездная",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Продажа сайтов и приложений малому бизнесу по готовой базе клиентов.",
+    "collected_on": "2026-12-08"
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138995212",
+    "title": "Картограф (пеший специалист по сбору информации)",
+    "company": "2GIS",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2, разъездная",
+    "pay": "до 5 000 000 сум на руки",
+    "fit": "CAVEATS",
+    "note": "Пеший сбор и проверка данных для карт 2ГИС. Обучают с нуля.",
+    "collected_on": "2026-12-08"
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139404598",
+    "title": "Дизайнер",
+    "company": "Print Media",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "от 3 500 000 до 7 000 000 сум на руки",
+    "fit": "CAVEATS",
+    "note": "Вёрстка книг, журналов и упаковки, подготовка к печати. Нужны Photoshop и CorelDRAW.",
+    "collected_on": "2026-12-08",
+    "languages": [
+      {
+        "code": "ru",
+        "level": "C1"
+      }
+    ]
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139292584",
+    "title": "Pre-sales Manager (Junior)",
+    "company": "INSIGHT SOLUTIONS",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Технические и коммерческие предложения и презентации по решениям мировых IT-компаний.",
+    "collected_on": "2026-12-08",
+    "languages": [
+      {
+        "code": "en",
+        "level": "B2"
+      },
+      {
+        "code": "ru",
+        "level": "C2"
+      }
+    ]
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogird/45945",
+    "title": "Frontend dasturchi (intern)",
+    "company": "Online Service Group (OSG)",
+    "city": "Ташкент",
+    "schedule": "10:00–19:00",
+    "pay": "от 200 до 500 $",
+    "fit": "CAVEATS",
+    "note": "Стажировка на реальных проектах. Нужны уверенные HTML, CSS, JavaScript и небольшой проект на Vue или Nuxt. Контакт для отклика — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogird/45773",
+    "title": "Junior front-end dasturchi (malaka oshirish → ish)",
+    "company": "Cognilabs LLC",
+    "city": "Ташкент",
+    "schedule": "11:00–20:00",
+    "pay": "от 150 до 200 $",
+    "fit": "CAVEATS",
+    "note": "Обучают сильных начинающих React-разработчиков и затем берут на работу. Нужно резюме и GitHub или портфолио. Контакт — в посте.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en",
+        "level": "A2"
+      }
+    ]
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogird/45766",
+    "title": "Kompyuter savodxonligi va web dasturlash o'qituvchisi",
+    "company": "Devix Academy",
+    "city": "Ташкент",
+    "schedule": "По расписанию занятий",
+    "pay": "от 2 000 000 до 8 000 000 сум",
+    "fit": "FITS",
+    "note": "Преподавание компьютерной грамотности и основ веб-разработки. Время согласуют под расписание уроков. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogird/45772",
+    "title": "Dron yig'ish va sozlash mutaxassisi",
+    "company": "Intellectual Software LLC",
+    "city": "Ташкент",
+    "schedule": "09:00–18:00",
+    "pay": "от 200 $",
+    "fit": "CAVEATS",
+    "note": "Сборка и настройка дронов, участие в исследовательских проектах. Пригодятся Python, C++, ArduPilot. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogird/45852",
+    "title": "Odoo / HIS joriy qilish mutaxassisi",
+    "company": "Caretech MChJ",
+    "city": "Ташкент",
+    "schedule": "08:00–17:00",
+    "pay": "от 500 $",
+    "fit": "CAVEATS",
+    "note": "Внедрение медицинской информационной системы в клиниках, 2 места. Пригодится Odoo. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogird/45919",
+    "title": "Robototexnika yordamchi ustozi",
+    "company": "Robify Academy",
+    "city": "Ташкент",
+    "schedule": "09:00–15:00",
+    "pay": "от 2 000 000 до 3 500 000 сум",
+    "fit": "FITS",
+    "note": "Помощник на занятиях по робототехнике для детей. Неполный день, можно совмещать с учёбой. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogird/45764",
+    "title": "Robototexnika va Scratch o'qituvchisi",
+    "company": "PDP School",
+    "city": "Ташкент",
+    "schedule": "09:00–18:00",
+    "pay": "от 8 000 000 сум",
+    "fit": "CAVEATS",
+    "note": "Робототехника и Scratch в частной школе, уроки в русских классах. Опыт преподавания желателен. Обед бесплатно. Контакт — в посте.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "ru"
+      }
+    ]
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogird/45826",
+    "title": "QA Engineer",
+    "company": "Revolution Global",
+    "city": "Ташкент",
+    "schedule": "09:00–18:00",
+    "pay": "от 5 до 7 $",
+    "fit": "CAVEATS",
+    "note": "Тестирование, работа в офисе. Оплата в посте указана как $5–7 — вероятно, за час, уточните у работодателя.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogirdSohalar/37852",
+    "title": "Grafik dizayner",
+    "company": "Apex Print",
+    "city": "Ташкент",
+    "schedule": "10:00–18:00",
+    "pay": "от 200 $",
+    "fit": "CAVEATS",
+    "note": "Дизайнер в типографии. Нужны CorelDRAW, Illustrator, Photoshop. К окладу — KPI, обед за счёт компании. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogirdSohalar/37833",
+    "title": "Operator (ingliz va rus tili)",
+    "company": "Global ELD Service",
+    "city": "Ташкент",
+    "schedule": "Смены 07–15, 15–23 или 23–07",
+    "pay": "300 $",
+    "fit": "CAVEATS",
+    "note": "Работа за компьютером в сервисе для американских перевозчиков. Есть ночная смена. Контакт — в посте.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en"
+      },
+      {
+        "code": "ru"
+      }
+    ]
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/uzdev_jobs/8451",
+    "title": "QA Automation Engineer (C# / .NET) #junior",
+    "company": "Silver Star Soft LLC",
+    "city": "Ташкент",
+    "schedule": "Гибрид, созвоны 21:00–23:00",
+    "pay": "от 1000 $",
+    "fit": "CAVEATS",
+    "note": "Автотесты для большой платформы данных. Просят около года опыта в автотестах или C#.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en",
+        "level": "B1"
+      }
+    ]
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138693103",
+    "title": "Бухгалтер на первичную документацию",
+    "company": "Galaktika Biznes",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "от 2 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Первичные документы клиентов из разных отраслей в бухгалтерской компании.",
+    "collected_on": "2026-12-08",
+    "languages": [
+      {
+        "code": "ru",
+        "level": "C1"
+      }
+    ]
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139283094",
+    "title": "Finance specialist",
+    "company": "Drenix IT center",
+    "city": "Ташкент",
+    "schedule": "6/1, ночная смена 17:00–03:00",
+    "pay": "1 500 $ (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Финансовый учёт для американской транспортной компании. Просят год опыта в финансах логистики США.",
+    "collected_on": "2026-12-08",
+    "languages": [
+      {
+        "code": "en"
+      },
+      {
+        "code": "ru",
+        "level": "C1"
+      }
+    ]
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139299597",
+    "title": "Финансовый менеджер",
+    "company": "OSMAN Group",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1, есть разъезды",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Анализ P&L, движения денег и баланса компаний-клиентов, постановка управленческого учёта.",
+    "collected_on": "2026-12-08"
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138181077",
+    "title": "Стажёр в отдел продаж / Intern Sales Manager",
+    "company": "Variant Retail Finance",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2, есть разъезды",
+    "pay": "от 3 000 000 до 4 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Обучение B2B-продажам и работе с партнёрами с переходом на самостоятельную работу.",
+    "collected_on": "2026-12-08"
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139414628",
+    "title": "Помощник маркетинг-менеджера в Testbor",
+    "company": "TESTBOR",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "от 5 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Помощь маркетологу онлайн-школы: контент, реклама, запуск кампаний. Обучают.",
+    "collected_on": "2026-12-08"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogirdSohalar/37741",
+    "title": "SMM (pullik amaliyot)",
+    "company": "Educase",
+    "city": "Ташкент",
+    "schedule": "09:00–18:00",
+    "pay": "Оплачиваемая стажировка",
+    "fit": "CAVEATS",
+    "note": "Оплачиваемая стажировка: создание контента. Подойдёт выпускникам курсов SMM и таргета. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogirdSohalar/37793",
+    "title": "Telefon orqali sotuv menejeri",
+    "company": "Cognilabs LLC",
+    "city": "Ташкент",
+    "schedule": "От 6 часов в день, гибрид",
+    "pay": "от 1 000 000 до 2 000 000 сум + KPI",
+    "fit": "FITS",
+    "note": "Звонки заинтересованным клиентам и продажа IT-услуг. Небольшой оклад плюс KPI. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogirdSohalar/37744",
+    "title": "Sotuv menejeri",
+    "company": "Uysot",
+    "city": "Ташкент",
+    "schedule": "09:00–18:00",
+    "pay": "от 4 000 000 до 12 000 000 сум",
+    "fit": "CAVEATS",
+    "note": "Продажи с высоким процентом бонусов, обед 50/50. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogirdSohalar/37829",
+    "title": "Administrator (CRM)",
+    "company": "Ko'kcha Med dental clinic",
+    "city": "Ташкент",
+    "schedule": "09:00–17:00",
+    "pay": "от 3 500 000 до 4 000 000 сум",
+    "fit": "CAVEATS",
+    "note": "Встреча пациентов, запись в CRM, приём оплаты в стоматологии. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogirdSohalar/37811",
+    "title": "SMM mutaxassisi / kopirayter",
+    "company": "Apex Print",
+    "city": "Ташкент",
+    "schedule": "10:00–18:00",
+    "pay": "от 200 $",
+    "fit": "CAVEATS",
+    "note": "Telegram и Instagram типографии, тексты на русском. Нужна Canva. К окладу — KPI, обед за счёт компании. Контакт — в посте.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "ru"
+      }
+    ]
+  },
+  {
+    "source": "TELEGRAM",
+    "external_url": "https://t.me/UstozShogirdSohalar/37820",
+    "title": "Mobilograf / SMM mutaxassisi",
+    "company": "ACV Vent MChJ",
+    "city": "Ташкент",
+    "schedule": "08:00–18:00",
+    "pay": "от 5 000 000 до 6 000 000 сум",
+    "fit": "CAVEATS",
+    "note": "Съёмка на телефон и ведение соцсетей компании вентиляционных систем. Контакт — в посте.",
+    "collected_on": "2026-11-16"
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138907419",
+    "title": "Junior Java Developer (Backend)",
+    "company": "CORE TECHNOLOGY",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Серверная часть и REST API на Java и Spring Boot рядом со старшими разработчиками. Нужна хорошая база Java.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "ru",
+        "level": "C2"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/134880323",
+    "title": "Intern Front-end Developer",
+    "company": "Itransition",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2, удалённо",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Бесплатная учебная стажировка по фронтенду: отбор тестом, лекции, практика. Не оплачивается.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en",
+        "level": "B1"
+      },
+      {
+        "code": "ru",
+        "level": "C1"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139065745",
+    "title": "Стажер по направлению привлечения и развития талантов",
+    "company": "UZCARD (АО ЕОПЦ)",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Отбор кандидатов, мероприятия в вузах, помощь с программами UZCARD Academy.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "uz",
+        "level": "C1"
+      },
+      {
+        "code": "en"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139481824",
+    "title": "Стажёр в HR-отдел",
+    "company": "CRAFERS",
+    "city": "Ташкент",
+    "schedule": "Подработка, 6/1",
+    "pay": "от 3 000 000 сум (до налогов)",
+    "fit": "FITS",
+    "note": "Кадровые документы и повседневные задачи HR-отдела.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "uz",
+        "level": "C2"
+      },
+      {
+        "code": "ru",
+        "level": "C2"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138155041",
+    "title": "Начинающий рекрутер",
+    "company": "Inventors World. HR",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "6 000 000 сум на руки",
+    "fit": "CAVEATS",
+    "note": "Подбор персонала для международной школы, обучение у международной HR-команды.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en",
+        "level": "B2"
+      },
+      {
+        "code": "ru",
+        "level": "C1"
+      },
+      {
+        "code": "uz",
+        "level": "C1"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139464001",
+    "title": "Рекрутер в карьерный центр",
+    "company": "PROWEB.UZ",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "от 4 000 000 до 5 500 000 сум на руки",
+    "fit": "CAVEATS",
+    "note": "Помощь выпускникам IT-школы: связь с работодателями и подготовка к собеседованиям.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "ru",
+        "level": "C1"
+      },
+      {
+        "code": "uz",
+        "level": "C1"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139144645",
+    "title": "Начинающий HR (со знанием русского языка)",
+    "company": "CALLTECH",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2 или 2/2, удалённо",
+    "pay": "от 4 000 000 до 5 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Подбор сотрудников для международного контакт-центра. Официальное оформление.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "ru",
+        "level": "C2"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139024103",
+    "title": "Tender and Procurement Assistant",
+    "company": "AFFAIRS CONSULT-TRADE",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "500–700, валюту уточните",
+    "fit": "CAVEATS",
+    "note": "Поиск тендеров и подготовка документов, нужен уверенный Excel. Валюта зарплаты в объявлении неясна — уточните.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en",
+        "level": "C2"
+      },
+      {
+        "code": "ru",
+        "level": "C2"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139302431",
+    "title": "Стажёр – Ассистент KAM",
+    "company": "Nord Minerals",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Ведение CRM, отчёты по продажам, коммерческие предложения. Берут студентов последнего курса.",
+    "collected_on": "2026-11-16",
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139179244",
+    "title": "Стажер в американской логистике",
+    "company": "ITF TECH",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Бесплатная стажировка в логистике США, лучших берут в штат.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en",
+        "level": "C1"
+      },
+      {
+        "code": "ru",
+        "level": "B2"
+      },
+      {
+        "code": "uz",
+        "level": "B2"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138642928",
+    "title": "Логист",
+    "company": "RIDERS",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "от 5 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Распределение заказов, связь с курьерами и клиентами. Нужен свой автомобиль.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "ru",
+        "level": "B2"
+      },
+      {
+        "code": "uz",
+        "level": "C2"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138739290",
+    "title": "Стажёр в отдел B2B-продаж",
+    "company": "LOIALTE (Semeto)",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Привлечение корпоративных клиентов на платформу Semeto. Берут студентов и начинающих.",
+    "collected_on": "2026-11-16",
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139146495",
+    "title": "Аналитик розничной сети / Менеджер по развитию",
+    "company": "DNS GLOBAL",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "от 8 000 000 до 11 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Анализ продаж, возвратов и остатков магазинов DNS. Нужен Excel.",
+    "collected_on": "2026-11-16",
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/137933473",
+    "title": "Department Assistant",
+    "company": "CENTRAL ASIA ENERGY INVESTMENT",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "до 10 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Встречи, переписка и контроль документов в энергетической компании.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en",
+        "level": "C1"
+      },
+      {
+        "code": "ru",
+        "level": "C1"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139059897",
+    "title": "Intern in Admin Department",
+    "company": "Financial Chain Corporation (Transsion)",
+    "city": "Ташкент",
+    "schedule": "Неполный день, 5/2",
+    "pay": "до 200 $ на руки",
+    "fit": "FITS",
+    "note": "Оплачиваемая стажировка с гибким графиком: документы, ввод данных, помощь офису.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139180617",
+    "title": "Operation Assistant",
+    "company": "Drenix IT center",
+    "city": "Ташкент",
+    "schedule": "6/1, ночная смена 17:00–03:00",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Поддержка логистики в США. Обучают.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "en"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139373754",
+    "title": "Помощник менеджера маркетплейса UZUM и онлайн продаж",
+    "company": "KANISHKA FUR",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "от 5 000 000 сум на руки",
+    "fit": "CAVEATS",
+    "note": "Онлайн-консультации и заказы на Uzum для розничной сети.",
+    "collected_on": "2026-11-16",
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138559930",
+    "title": "Специалист по поддержке партнеров Uzum Market",
+    "company": "UZUM TECHNOLOGIES. Офис и коммерция",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "до 7 500 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Помощь партнёрам Uzum Market в работе с платформой.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "uz",
+        "level": "C1"
+      },
+      {
+        "code": "ru",
+        "level": "C1"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138774769",
+    "title": "Специалист по подключению партнеров в Alif Nasiya",
+    "company": "Alif Uzbekistan",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Подключение магазинов к рассрочке Alif.",
+    "collected_on": "2026-11-16",
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139283992",
+    "title": "Стажер-ассистент(ка) директора",
+    "company": "ERGO ANALYTICS",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "",
+    "fit": "CAVEATS",
+    "note": "Помощь директору нескольких компаний и участие в запуске новых проектов.",
+    "collected_on": "2026-11-16",
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139487293",
+    "title": "Оператор по продажам (assistance)",
+    "company": "HAYOT INVEST INSURANCE",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "от 3 000 000 до 7 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Продажа страховок по телефону, обучают с нуля. Берут студентов.",
+    "collected_on": "2026-11-16",
+    "languages": [
+      {
+        "code": "uz",
+        "level": "C1"
+      },
+      {
+        "code": "ru",
+        "level": "C1"
+      }
+    ],
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/138996381",
+    "title": "Стажер Руководителя отдела продаж",
+    "company": "CLOUDPLUS",
+    "city": "Ташкент",
+    "schedule": "Полный день, 5/2",
+    "pay": "от 7 000 000 до 20 000 000 сум (до налогов)",
+    "fit": "CAVEATS",
+    "note": "Обучение на руководителя отдела продаж в компании-разработчике.",
+    "collected_on": "2026-11-16",
+    "is_active": false
+  },
+  {
+    "source": "HH",
+    "external_url": "https://tashkent.hh.uz/vacancy/139131158",
+    "title": "Младший административный менеджер",
+    "company": "RUZUKULOVA DIANA ALISHEROVNA",
+    "city": "Ташкент",
+    "schedule": "Полный день, 6/1",
+    "pay": "от 3 500 000 до 5 000 000 сум на руки",
+    "fit": "CAVEATS",
+    "note": "Excel, отчёты и документы, помощь в организации работы команды.",
+    "collected_on": "2026-11-16",
+    "is_active": false
   }
 ]

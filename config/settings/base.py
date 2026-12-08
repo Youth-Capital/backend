@@ -437,6 +437,32 @@ MAX_VIDEO_SIZE_MB = 500
 # here (bare domain, no "www.") when it is wanted.
 EXTERNAL_COURSE_PLATFORMS = {
     "coursera.org": "Coursera",
+    # The pilot list, apps/learning/catalogues/pilot.json. Hosts are the exact
+    # ones its links use; a site anybody can post to does not belong here.
+    "campus.epam.com": "EPAM Campus",
+    "21-school.uz": "School 21",
+    "theforage.com": "Forage",
+    "freecodecamp.org": "freeCodeCamp",
+    "theodinproject.com": "The Odin Project",
+    "cs50.harvard.edu": "Harvard CS50",
+    "stepik.org": "Stepik",
+    "java-programming.mooc.fi": "MOOC.fi",
+    "learn.github.com": "GitHub Learn",
+    "learn.microsoft.com": "Microsoft Learn",
+    "testautomationu.applitools.com": "Test Automation University",
+    "kaggle.com": "Kaggle",
+    "khanacademy.org": "Khan Academy",
+    "netacad.com": "Cisco Networking Academy",
+    "odoo.com": "Odoo",
+    "canva.com": "Canva",
+    "skillshop.withgoogle.com": "Google Skillshop",
+    "academy.hubspot.com": "HubSpot Academy",
+    "semrush.com": "Semrush Academy",
+    "learnenglish.britishcouncil.org": "British Council",
+    "duolingo.com": "Duolingo",
+    "course.elementsofai.com": "Elements of AI",
+    "scratchfoundation.org": "Scratch",
+    "ibratfarzandlari.uz": "Ibrat Farzandlari",
 }
 
 # The job boards an external vacancy may point at, and the source it counts as.
@@ -454,6 +480,8 @@ EXTERNAL_VACANCY_PLATFORMS = {
     "cloz.uz": "CLOZ",
     "career.habr.com": "HABR",
     "t.me": "TELEGRAM",
+    "hh.uz": "HH",
+    "tashkent.hh.uz": "HH",
 }
 
 # The ceiling on decoded image size, in megapixels.

@@ -17,6 +17,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from apps.common.spoken_languages import LANGUAGE_LEVEL_SCORES, LANGUAGE_SKILL_SLUGS
 from apps.jobs.external import clean_vacancy_url, source_for
 from apps.jobs.models import ExternalFit, ExternalVacancy, VacancySource
 
@@ -111,10 +112,18 @@ class Command(BaseCommand):
                     "date cannot tell a reader how stale it is."
                 )
 
+            languages = row.get("languages") or []
+            for entry in languages:
+                if entry.get("code") not in LANGUAGE_SKILL_SLUGS or (
+                    "level" in entry and entry["level"] not in LANGUAGE_LEVEL_SCORES
+                ):
+                    raise CommandError(f"{where} ({title}): unknown language {entry!r}.")
+
             defaults = {field: row.get(field, "") or "" for field in FIELDS}
             defaults.update(
                 source=derived,
                 fit=fit,
+                languages=languages,
                 collected_on=row["collected_on"],
                 is_active=bool(row.get("is_active", True)),
             )
