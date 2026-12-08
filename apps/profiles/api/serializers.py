@@ -4,6 +4,7 @@ from rest_framework import serializers
 
 from apps.common.serializers import TranslatedField
 from apps.taxonomy.api.serializers import ProfessionListSerializer, RegionSerializer
+from apps.taxonomy.career import find_profession
 
 from ..models import (
     Education,
@@ -46,6 +47,7 @@ class StudentProfileSerializer(serializers.ModelSerializer):
             "study_year",
             "target_profession",
             "target_profession_detail",
+            "custom_profession",
             "employment_status",
             "open_to_work",
             "languages",
@@ -71,6 +73,28 @@ class StudentProfileSerializer(serializers.ModelSerializer):
             # flag themselves for the accelerated track.
             "is_high_potential",
         ]
+
+    def validate_custom_profession(self, value):
+        value = " ".join(value.split())
+        if value and sum(char.isalpha() for char in value) < 2:
+            raise serializers.ValidationError("Write the name of a profession.")
+        return value
+
+    def validate(self, attrs):
+        """One target at a time: chosen from the catalogue or written in.
+
+        A name the catalogue already has becomes that entry. Somebody who types
+        "бухгалтер" instead of finding it in the list should not lose the
+        skills, the plan and the matching that hang off the real one.
+        """
+        written = attrs.get("custom_profession")
+        if written:
+            attrs["target_profession"] = find_profession(written)
+            if attrs["target_profession"]:
+                attrs["custom_profession"] = ""
+        elif "target_profession" in attrs:
+            attrs["custom_profession"] = ""
+        return attrs
 
 
 class PublicStudentCardSerializer(serializers.ModelSerializer):

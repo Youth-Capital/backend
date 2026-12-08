@@ -101,6 +101,11 @@ class StudentProfile(BaseModel):
         blank=True,
         related_name="targeting_students",
     )
+    #: The profession in the learner's own words, when the catalogue has no
+    #: such entry. Written only through the profile serializer, which keeps it
+    #: and `target_profession` from both being set; the catalogue wins if they
+    #: ever are, because skills and plans hang off it.
+    custom_profession = models.CharField(max_length=120, blank=True)
     employment_status = models.CharField(
         max_length=16, choices=EmploymentStatus.choices, default=EmploymentStatus.STUDYING
     )
@@ -148,6 +153,13 @@ class StudentProfile(BaseModel):
     @property
     def full_name(self) -> str:
         return f"{self.first_name} {self.last_name}".strip()
+
+    @property
+    def target_name(self) -> str:
+        """The profession they are heading for, chosen or written in."""
+        if self.target_profession_id:
+            return self.target_profession.name
+        return self.custom_profession
 
     @property
     def age(self) -> int | None:

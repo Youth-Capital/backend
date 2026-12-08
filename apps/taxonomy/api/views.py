@@ -173,9 +173,10 @@ class ProfessionViewSet(viewsets.ModelViewSet):
         """Current -> missing -> recommended courses -> vacancies (prompt §5)."""
         from apps.common.enums import ModerationStatus
         from apps.jobs.models import Vacancy
-        from apps.learning.external import platform_name
         from apps.learning.models import Course
         from apps.profiles.services import get_skill_gap
+
+        from ..career import course_row, vacancy_row
 
         profession = self.get_object()
         gap = get_skill_gap(request.user, profession)
@@ -199,30 +200,7 @@ class ProfessionViewSet(viewsets.ModelViewSet):
         return Response(
             {
                 **gap,
-                "recommended_courses": [
-                    {
-                        "id": str(c.id),
-                        "title": c.title,
-                        "level": c.level,
-                        "duration_minutes": c.duration_minutes,
-                        "rating": float(c.rating_avg),
-                        # A Coursera course opens on Coursera; the page needs
-                        # the address and whose site it is to say so.
-                        "external_url": c.external_url,
-                        # The platform ("Coursera"), whether a partner import
-                        # or an employer listed it.
-                        "provider_name": platform_name(c.external_url),
-                    }
-                    for c in courses
-                ],
-                "related_vacancies": [
-                    {
-                        "id": str(v.id),
-                        "title": v.title,
-                        "company": v.employer.display_name,
-                        "employment_type": v.employment_type,
-                    }
-                    for v in vacancies
-                ],
+                "recommended_courses": [course_row(c) for c in courses],
+                "related_vacancies": [vacancy_row(v) for v in vacancies],
             }
         )

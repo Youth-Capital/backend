@@ -443,6 +443,7 @@ STUDENT_PROFILE_PII = {
     "birth_date": None,
     "bio": "",
     "city": "",
+    "custom_profession": "",
     "institution": "",
     "study_year": None,
     "region": None,

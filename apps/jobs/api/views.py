@@ -552,9 +552,11 @@ class VacancyViewSet(viewsets.ModelViewSet):
                 ),
                 "study_year": getattr(profile, "study_year", None),
                 "languages": getattr(profile, "languages", []) or [],
+                # A profession written in by hand is free text, so it waits for
+                # identification like the bio does.
                 "target_profession": (
-                    profile.target_profession.name
-                    if profile and profile.target_profession_id
+                    (profile.target_name or None)
+                    if profile and (identified or profile.target_profession_id)
                     else None
                 ),
                 "open_to_work": getattr(profile, "open_to_work", False),

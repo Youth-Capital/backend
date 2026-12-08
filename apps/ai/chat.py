@@ -351,6 +351,15 @@ def _gap(user) -> Answer:
     profile = getattr(user, "student_profile", None)
     target = getattr(profile, "target_profession", None) if profile else None
     if target is None:
+        written = getattr(profile, "custom_profession", "")
+        if written:
+            return Answer(
+                "gap.custom_target",
+                Intent.GAP,
+                facts={"profession": written},
+                sources=[{"type": "Profession", "screen": "/student/career"}],
+                suggestions=[Intent.NEXT_STEP],
+            )
         return Answer("gap.no_target", Intent.GAP, suggestions=[Intent.NEXT_STEP])
 
     from .services import get_ai_service

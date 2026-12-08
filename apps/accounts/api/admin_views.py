@@ -200,11 +200,7 @@ class AdminUserViewSet(viewsets.ModelViewSet):
                         "city": profile.city,
                         "education_status": profile.education_status,
                         "employment_status": profile.employment_status,
-                        "target_profession": (
-                            profile.target_profession.name
-                            if profile.target_profession_id
-                            else None
-                        ),
+                        "target_profession": profile.target_name or None,
                         "profile_completion": profile.profile_completion,
                         "languages": profile.languages,
                         "avatar": profile.avatar.url if profile.avatar else None,

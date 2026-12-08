@@ -122,6 +122,7 @@ class UserSerializer(serializers.ModelSerializer):
                 "target_profession_id": str(profile.target_profession_id)
                 if profile.target_profession_id
                 else None,
+                "custom_profession": profile.custom_profession,
             }
         if user.role == Role.EMPLOYER:
             company = getattr(user, "employer_profile", None)

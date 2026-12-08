@@ -147,9 +147,7 @@ def get_risk_list(*, inactive_days: int = 14, limit: int = 50) -> list[dict]:
                 "youth_id": profile.youth_id,
                 "name": profile.full_name,
                 "region": profile.region.name if profile.region else None,
-                "target_profession": profile.target_profession.name
-                if profile.target_profession
-                else None,
+                "target_profession": profile.target_name or None,
                 "idle_days": idle_days,
                 "overdue_tasks": overdue,
                 "profile_completion": profile.profile_completion,

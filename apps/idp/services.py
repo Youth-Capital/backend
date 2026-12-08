@@ -92,6 +92,12 @@ def create_plan_from_gap(
         profile, "target_profession", None
     )
     if profession is None:
+        if getattr(profile, "custom_profession", ""):
+            # They did choose. Telling them to choose would read as a fault.
+            raise DomainError(
+                "A plan needs a profession from the catalogue.",
+                code="custom_profession_no_plan",
+            )
         raise DomainError(
             "Choose a target profession before generating a plan.",
             code="no_target_profession",

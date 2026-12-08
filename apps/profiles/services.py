@@ -271,7 +271,7 @@ PROFILE_COMPLETION_FIELDS = (
     ("birth_date", 10),
     ("region_id", 10),
     ("education_status", 10),
-    ("target_profession_id", 15),
+    ("target_name", 15),
     ("bio", 5),
     ("avatar", 5),
 )

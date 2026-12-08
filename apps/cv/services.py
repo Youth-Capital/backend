@@ -190,9 +190,7 @@ def build_passport_payload(public: PublicProfile) -> dict:
         "headline": profile.bio[:160] if profile else "",
         "avatar": profile.avatar.url if profile and profile.avatar else None,
         "region": profile.region.name if profile and profile.region else None,
-        "target_profession": profile.target_profession.name
-        if profile and profile.target_profession_id
-        else None,
+        "target_profession": (profile.target_name or None) if profile else None,
     }
 
     if blocks.get("skills"):

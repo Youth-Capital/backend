@@ -67,7 +67,7 @@ class MyProfileView(APIView):
 
         if request.user.role == Role.STUDENT:
             recalculate_profile_completion(instance)
-            if "target_profession" in request.data:
+            if {"target_profession", "custom_profession"} & set(request.data):
                 from apps.analytics.services import track
                 from apps.matching.services import recompute_profession_matches
 
@@ -75,7 +75,10 @@ class MyProfileView(APIView):
                 track(
                     request.user,
                     "profession_selected",
-                    {"profession_id": str(instance.target_profession_id)},
+                    {
+                        "profession_id": str(instance.target_profession_id),
+                        "custom": bool(instance.custom_profession),
+                    },
                 )
 
         return Response(serializer_class(instance).data)
@@ -291,6 +294,24 @@ class MyEducationViewSet(viewsets.ModelViewSet):
 
 
 @extend_schema(tags=["profile"])
+class CustomCareerPathView(APIView):
+    """Courses and vacancies for the profession the learner wrote in."""
+
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    @extend_schema(responses={200: dict})
+    def get(self, request):
+        from apps.taxonomy.career import written_in_path
+
+        profile = getattr(request.user, "student_profile", None)
+        if profile is None or profile.target_profession_id or not profile.custom_profession:
+            raise DomainError(
+                "Write in a target profession first.", code="no_target_profession"
+            )
+        return Response(written_in_path(profile.custom_profession))
+
+
+@extend_schema(tags=["profile"])
 class StudentDashboardView(APIView):
     """Everything the student dashboard needs, in one request (prompt §4)."""
 
@@ -358,11 +379,14 @@ class StudentDashboardView(APIView):
                 # Two answers to "why come back tomorrow" and "am I alone".
                 "streak": streak_overview(user),
                 "company": company_overview(user),
+                # No id when the learner wrote the profession in themselves.
                 "target_profession": {
-                    "id": str(profile.target_profession_id),
-                    "name": profile.target_profession.name,
+                    "id": str(profile.target_profession_id)
+                    if profile.target_profession_id
+                    else None,
+                    "name": profile.target_name,
                 }
-                if profile and profile.target_profession_id
+                if profile and profile.target_name
                 else None,
                 "career_progress": career_progress,
                 "stats": {
