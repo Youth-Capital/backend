@@ -27,6 +27,11 @@ class Command(BaseCommand):
             help="Create the provider if the slug is unknown.",
         )
         parser.add_argument(
+            "--provider-name",
+            default="",
+            help="Name shown to learners if the provider is created. Defaults to the slug.",
+        )
+        parser.add_argument(
             "--publish",
             action="store_true",
             help=(
@@ -56,7 +61,9 @@ class Command(BaseCommand):
                 raise CommandError(
                     f"Unknown provider {slug!r}. Re-run with --create-provider to add it."
                 )
-            provider = ContentProvider.objects.create(slug=slug, name=slug.title())
+            provider = ContentProvider.objects.create(
+                slug=slug, name=options["provider_name"] or slug.title()
+            )
             self.stdout.write(f"Created provider {provider.name}")
 
         if not provider.accepts_imports:

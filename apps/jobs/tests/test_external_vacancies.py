@@ -290,3 +290,30 @@ def test_the_listings_are_read_only(auth, student):
     response = auth(student).post(URL, entry(), format="json")
 
     assert response.status_code in (403, 405)
+
+
+@pytest.mark.parametrize(
+    ("spoken", "met"),
+    [
+        ([], None),  # never asked
+        ([{"code": "ru", "level": "native"}], False),
+        ([{"code": "en", "level": "B1"}], False),
+        ([{"code": "en", "level": "B2"}], True),
+    ],
+)
+def test_a_listing_says_whether_the_reader_speaks_its_languages(
+    auth, student, spoken, met
+):
+    ExternalVacancy.objects.create(
+        source=VacancySource.HH,
+        external_url="https://tashkent.hh.uz/vacancy/1",
+        title="Intern",
+        collected_on="2026-12-08",
+        languages=[{"code": "en", "level": "B2"}],
+    )
+    student.student_profile.languages = spoken
+    student.student_profile.save()
+
+    row = auth(student).get("/api/v1/jobs/external/").json()["results"][0]
+
+    assert row["languages_met"] is met

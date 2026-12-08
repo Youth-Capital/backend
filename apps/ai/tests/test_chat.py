@@ -68,6 +68,17 @@ def _client(user):
         ("bilimni tekshirish qanday boladi", Intent.VERIFY),
         ("menga nima yetişmaydi", Intent.GAP),
         ("menga nima yetishmaydi", Intent.GAP),
+        # One word names the subject, and the question around it is ordinary
+        # speech. These reached nothing: every courses keyword used to be a
+        # whole question, and a four-letter one could not match an inflected
+        # word at all.
+        ("Ingliz tili böyiça bepul kurs bormi?", Intent.COURSES),
+        ("есть бесплатный курс английского?", Intent.COURSES),
+        ("is there a free english course", Intent.COURSES),
+        # And where they could work, which no learner-facing intent covered.
+        ("какие вакансии мне подходят", Intent.JOBS),
+        ("qanday vakansiyalar bor", Intent.JOBS),
+        ("where can i work", Intent.JOBS),
     ],
 )
 def test_student_questions_are_classified(student, text, expected):
@@ -77,6 +88,30 @@ def test_student_questions_are_classified(student, text, expected):
 def test_longest_keyword_wins(student):
     """"как считается" must beat the bare "счита" inside it."""
     assert classify("как считается мой балл", Role.STUDENT) == Intent.MATCH_METHOD
+
+
+def test_a_learner_asking_about_work_does_not_reach_the_employers_intent(
+    student, employer
+):
+    """Both roles ask about vacancies and mean opposite things: the learner
+    means "which of these fit me", the employer means "how are mine doing"."""
+    assert classify("вакансии", Role.STUDENT) == Intent.JOBS
+    assert classify("вакансии", Role.EMPLOYER) == Intent.VACANCY_STATS
+
+
+def test_classification_does_not_depend_on_set_order(student):
+    """Ties keep the first intent found, and a set has no order. Asked twice,
+    the same question has to come back the same way."""
+    question = "какие вакансии мне подходят"
+    assert len({classify(question, Role.STUDENT) for _ in range(20)}) == 1
+
+
+def test_the_jobs_answer_is_empty_handed_rather_than_invented(student):
+    reply = answer(student, "какие вакансии мне подходят")
+
+    assert reply.intent == Intent.JOBS
+    assert reply.code == "jobs.none"
+    assert reply.facts == {}
 
 
 def test_roles_reach_different_intents(student, employer):

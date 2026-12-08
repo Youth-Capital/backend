@@ -511,6 +511,7 @@ class VacancySource(models.TextChoices):
     CLOZ = "CLOZ", _("cloz.uz")
     HABR = "HABR", _("Habr Career")
     TELEGRAM = "TELEGRAM", _("Telegram")
+    HH = "HH", _("HH.uz")
 
 
 class ExternalFit(models.TextChoices):
@@ -562,6 +563,10 @@ class ExternalVacancy(BaseModel):
     )
     #: What the catch is, when there is one.
     note = models.TextField(blank=True, max_length=600)
+
+    #: Languages the posting asks for: [{"code": "en", "level": "B2"}, ...].
+    #: `level` is left out when the posting names a language and no level.
+    languages = models.JSONField(default=list, blank=True)
 
     #: When the listing was read and judged, not when it was published: that
     #: is the date that tells a reader how stale this card may be.

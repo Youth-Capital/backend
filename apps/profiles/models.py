@@ -35,6 +35,19 @@ class EmploymentStatus(models.TextChoices):
     NOT_LOOKING = "NOT_LOOKING", _("Not looking")
 
 
+class WeeklyHours(models.TextChoices):
+    """How much time a learner says they can give, in the interview's own bands.
+
+    The values are the interview's answer codes, so the answer is stored as it
+    was given rather than translated into hours nobody said.
+    """
+
+    UNDER_3 = "LT_3", _("Under 3 hours")
+    THREE_TO_7 = "3_7", _("3–7 hours")
+    EIGHT_TO_15 = "8_15", _("8–15 hours")
+    OVER_15 = "GT_15", _("15+ hours")
+
+
 class Gender(models.TextChoices):
     MALE = "MALE", _("Male")
     FEMALE = "FEMALE", _("Female")
@@ -112,6 +125,28 @@ class StudentProfile(BaseModel):
     open_to_work = models.BooleanField(default=True)
     #: [{"code": "en", "level": "B2"}, ...]
     languages = models.JSONField(default=list, blank=True)
+
+    #: How much time a week they said they have. The plan is sized by it: a
+    #: nine-task plan handed to somebody with two hours a week is a plan that
+    #: fails in its first fortnight, and the question had been asked of every
+    #: learner since the interview existed without anything reading it.
+    weekly_hours = models.CharField(
+        max_length=8, choices=WeeklyHours.choices, blank=True
+    )
+
+    #: What they came here to do, as interview answer codes — ["FIND_JOB", ...].
+    #: Several at once, because people arrive with more than one reason.
+    goals = models.JSONField(default=list, blank=True)
+
+    #: Kinds of experience they said they already have, as interview answer
+    #: codes — ["VOLUNTEER", "PROJECT", ...].
+    #:
+    #: A claim, and treated as one: it never moves the capital index, which
+    #: counts recorded experience and nothing else. What it is for is not
+    #: asking again — somebody who has just said they volunteer should not be
+    #: told to go and volunteer — and filling the form in for them when they
+    #: come to write it down.
+    declared_experience = models.JSONField(default=list, blank=True)
 
     profile_completion = models.PositiveSmallIntegerField(default=0)
 

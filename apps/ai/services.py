@@ -260,21 +260,12 @@ class RuleBasedAIService(AIService):
             model=self.model,
             payload={"user": str(user.id)},
         ):
+            profile = getattr(user, "student_profile", None)
+            interests = (
+                set(profile.interests.values_list("id", flat=True)) if profile else set()
+            )
             return [
-                Recommendation(
-                    type=RecommendationType.PROFESSION,
-                    ref_type="Profession",
-                    ref_id=str(match.profession_id),
-                    title=match.profession.name,
-                    score=match.score,
-                    reason_code="profession_readiness",
-                    reason_data={
-                        "readiness": match.score,
-                        "required_met": match.breakdown.get("required_met", 0),
-                        "required_total": match.breakdown.get("required_total", 0),
-                        "missing": [m["skill"] for m in match.missing_skills[:3]],
-                    },
-                )
+                _profession_recommendation(match, interests)
                 for match in top_professions(user, limit=limit)
             ]
 
@@ -405,7 +396,7 @@ class RuleBasedAIService(AIService):
 
     def recommend_vacancies(self, user, limit: int = 5) -> list[Recommendation]:
         from apps.jobs.models import Application
-        from apps.matching.models import MatchResult
+        from apps.matching.languages import recommendable_matches
         from apps.matching.services import recompute_matches_for_student
 
         with _logged(
@@ -420,12 +411,12 @@ class RuleBasedAIService(AIService):
                     "vacancy_id", flat=True
                 )
             )
-            matches = MatchResult.objects.filter(student=user).exclude(
+            matches = recommendable_matches(user).exclude(
                 vacancy_id__in=applied
             )
             if not matches.exists():
                 recompute_matches_for_student(user, limit=50)
-                matches = MatchResult.objects.filter(student=user).exclude(
+                matches = recommendable_matches(user).exclude(
                     vacancy_id__in=applied
                 )
 
@@ -652,3 +643,60 @@ def get_recommendations(user, *, type: str | None = None, limit: int = 20):
         if type:
             queryset = queryset.filter(type=type)
     return queryset.order_by("-score")[:limit]
+
+
+def _profession_recommendation(match, interest_ids: set) -> Recommendation:
+    """Why this profession is worth a look, in the terms the person gave us.
+
+    The only reason this could give was a tally — "0 of 5 required skills
+    met". A tally is a score, not a reason, and it reads as a verdict on the
+    reader. What explains a suggestion is what they already have and what
+    they said interested them, so those come first and the tally is what is
+    left when neither of them is true.
+
+    Partly-held skills are listed apart from absent ones. Both were stored in
+    `missing_skills` when the match was computed, so a skill somebody had
+    declared themselves came back to them under "you are missing" — which is
+    the complaint about declared skills not counting, in its plainest form.
+
+    The list parameter is called `skills` because that is the name both
+    screens already join with commas before rendering.
+    """
+    partial = [
+        entry["skill"] for entry in match.missing_skills if entry.get("current_level")
+    ]
+    absent = [
+        entry["skill"]
+        for entry in match.missing_skills
+        if not entry.get("current_level")
+    ]
+    met = [entry["skill"] for entry in match.matched_skills]
+
+    data: dict = {
+        "readiness": match.score,
+        "required_met": match.breakdown.get("required_met", 0),
+        "required_total": match.breakdown.get("required_total", 0),
+        "missing": absent[:3],
+    }
+
+    if met:
+        code = "profession_skills_met"
+        data["skills"] = met[:3]
+    elif partial:
+        code = "profession_skills_partial"
+        data["skills"] = partial[:3]
+    elif match.profession.category_id in interest_ids:
+        code = "profession_interest"
+        data["category"] = match.profession.category.name
+    else:
+        code = "profession_readiness"
+
+    return Recommendation(
+        type=RecommendationType.PROFESSION,
+        ref_type="Profession",
+        ref_id=str(match.profession_id),
+        title=match.profession.name,
+        score=match.score,
+        reason_code=code,
+        reason_data=data,
+    )

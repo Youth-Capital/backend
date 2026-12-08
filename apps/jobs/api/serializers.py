@@ -2,6 +2,7 @@
 
 from rest_framework import serializers
 
+from apps.common.spoken_languages import meets_languages
 from apps.common.serializers import TranslatedField
 
 from ..models import (
@@ -466,6 +467,9 @@ class ExternalVacancySerializer(serializers.ModelSerializer):
     """
 
     source_label = serializers.CharField(source="get_source_display", read_only=True)
+    #: True or False against the reader's own languages; null when the posting
+    #: names none or the reader was never asked.
+    languages_met = serializers.SerializerMethodField()
 
     class Meta:
         model = ExternalVacancy
@@ -481,6 +485,13 @@ class ExternalVacancySerializer(serializers.ModelSerializer):
             "pay",
             "fit",
             "note",
+            "languages",
+            "languages_met",
             "collected_on",
         ]
         read_only_fields = fields
+
+    def get_languages_met(self, vacancy) -> bool | None:
+        request = self.context.get("request")
+        profile = getattr(getattr(request, "user", None), "student_profile", None)
+        return meets_languages(vacancy.languages, getattr(profile, "languages", None))

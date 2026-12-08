@@ -51,6 +51,9 @@ class StudentProfileSerializer(serializers.ModelSerializer):
             "employment_status",
             "open_to_work",
             "languages",
+            "weekly_hours",
+            "goals",
+            "declared_experience",
             "profile_completion",
             "onboarding_completed_at",
             "diagnostics_completed_at",
@@ -63,6 +66,14 @@ class StudentProfileSerializer(serializers.ModelSerializer):
             "id",
             "youth_id",
             "profile_completion",
+            # Answers to the interview, written by the interview. Shown so the
+            # screens can act on them — the experience page offers to write
+            # down what the learner said they had — and read-only because no
+            # screen edits them yet, and a field nothing writes should not be
+            # writable by anybody who finds the endpoint.
+            "weekly_hours",
+            "goals",
+            "declared_experience",
             # Written only by the survey's own endpoint, which validates it.
             "orientation_status",
             "orientation",

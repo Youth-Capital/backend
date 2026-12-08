@@ -158,18 +158,54 @@ def create_plan_from_gap(
     return plan
 
 
+#: Hours a week behind each band of the interview's answer, and what the parts
+#: of a plan cost. Coarse on purpose: these decide how many tasks fit, not how
+#: long any one of them takes.
+WEEKLY_HOURS_BUDGET = {"LT_3": 2, "3_7": 5, "8_15": 11, "GT_15": 18}
+SKILL_TASK_HOURS = 2.5
+PROJECT_TASK_HOURS = 10
+MIN_SKILL_TASKS = 3
+MAX_SKILL_TASKS = 9
+
+
+def _skill_task_budget(profile, period_days: int) -> int:
+    """How many skill tasks this learner has the time for.
+
+    Nine went into every plan whatever its length and whoever it was for, so
+    somebody with two hours a week and a thirty-day plan was handed about
+    thirty-two hours of work — and they had been asked how much time they had,
+    in a question whose own subtitle promised the plan would be built around
+    the answer.
+
+    Three is the floor: below that it is a list, not a plan. Without an answer
+    the old number stands, because a plan that has always been nine tasks long
+    should not quietly shrink for the people who never said.
+    """
+    per_week = WEEKLY_HOURS_BUDGET.get(getattr(profile, "weekly_hours", "") or "")
+    if per_week is None:
+        return MAX_SKILL_TASKS
+
+    available = per_week * period_days / 7 - PROJECT_TASK_HOURS
+    return max(
+        MIN_SKILL_TASKS, min(MAX_SKILL_TASKS, round(available / SKILL_TASK_HOURS))
+    )
+
+
 def _build_tasks(user, profession, plan, milestones) -> list[Task]:
     """Turn missing skills into concrete, ordered next actions."""
     from apps.learning.models import Course
     from apps.profiles.services import get_skill_gap
 
+    profile = getattr(user, "student_profile", None)
+
     gap = get_skill_gap(user, profession)
-    weakest = (gap["missing_skills"] + gap["partial_skills"])[:9]
+    weakest = (gap["missing_skills"] + gap["partial_skills"])[
+        : _skill_task_budget(profile, plan.period_days)
+    ]
 
     tasks: list[Task] = []
     order = 0
 
-    profile = getattr(user, "student_profile", None)
     if profile is not None and profile.profile_completion < 80:
         tasks.append(
             Task.objects.create(

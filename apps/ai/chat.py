@@ -38,6 +38,7 @@ class Intent:
     VERIFY = "VERIFY"
     PROFESSIONS = "PROFESSIONS"
     COURSES = "COURSES"
+    JOBS = "JOBS"
     NEXT_STEP = "NEXT_STEP"
     PROGRESS = "PROGRESS"
 
@@ -132,9 +133,22 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
         "профессии есть", "список профессий", "что можно изучать",
         "qanday kasblar", "kasblar röyxati", "what professions", "which careers",
     ),
+    # The single words matter as much as the phrases. "Is there a free
+    # English course" names its subject in one word and matched nothing,
+    # because every entry here was a whole question.
     Intent.COURSES: (
+        "курс", "kurs", "course",
         "какие курсы", "курсы есть", "список курсов", "чему можно научиться",
         "qanday kurslar", "kurslar röyxati", "what courses", "which courses",
+    ),
+    # Where a learner could work. The platform had an answer and no way to be
+    # asked for it: the vacancy intent was the employer's, about their own
+    # postings, so a student asking about work got a briefing about
+    # themselves.
+    Intent.JOBS: (
+        "ваканс", "какие вакансии", "найти работу", "где работать",
+        "vakansiya", "işga", "iş topiş",
+        "job", "vacancy", "where can i work",
     ),
     Intent.HELP: ("помощь", "yordam", "help", "что ты умеешь", "nima qila olasan", "what can you"),
 }
@@ -146,7 +160,7 @@ ROLE_INTENTS = {
         Intent.MATCH_EXPLAIN, Intent.SKILL_EXPLAIN, Intent.CAPITAL_EXPLAIN,
         Intent.KNOWLEDGE_EXPLAIN, Intent.GAP, Intent.VERIFY, Intent.NEXT_STEP,
         Intent.PROGRESS, Intent.MATCH_METHOD,
-        Intent.PROFESSIONS, Intent.COURSES, Intent.HELP,
+        Intent.PROFESSIONS, Intent.COURSES, Intent.JOBS, Intent.HELP,
     },
     Role.EMPLOYER: {
         Intent.CANDIDATE_EXPLAIN, Intent.VACANCY_STATS,
@@ -185,7 +199,12 @@ def _phrase_matches(phrase_tokens: list[str], text_tokens: list[str]) -> bool:
     for wanted in phrase_tokens:
         stem = wanted[:STEM]
         while position < len(text_tokens):
-            if text_tokens[position][:STEM] == stem:
+            # The token has to *start* with the stem, not equal it truncated:
+            # comparing both sides at five characters meant a keyword shorter
+            # than that matched only a word of exactly its own length, so
+            # "kurs" missed "kurslar" and "курс" missed "курсы". For keywords
+            # of five letters or more the two readings are the same.
+            if text_tokens[position].startswith(stem):
                 position += 1
                 break
             position += 1
@@ -206,7 +225,10 @@ def classify(text: str, role: str) -> str:
 
     def best_of(intents: set[str]) -> tuple[str, int]:
         found, score = Intent.UNKNOWN, 0
-        for intent in intents:
+        # Sorted, because ties keep the first one found and a set has no
+        # order: the same question would otherwise be classified differently
+        # from one process to the next.
+        for intent in sorted(intents):
             for phrase in KEYWORDS.get(intent, ()):
                 phrase_tokens = _tokens(phrase)
                 if not phrase_tokens:
@@ -247,10 +269,10 @@ def _components(result) -> dict:
 
 
 def _match_explain(user) -> Answer:
-    from apps.matching.models import MatchResult
+    from apps.matching.languages import recommendable_matches
 
     best = (
-        MatchResult.objects.filter(student=user)
+        recommendable_matches(user)
         .select_related("vacancy")
         .order_by("-overall_score")
         .first()
@@ -585,7 +607,7 @@ def _student_briefing(user) -> Answer:
     """
     from apps.capital.services import get_capital_overview
     from apps.learning.models import Enrollment, EnrollmentStatus
-    from apps.matching.models import MatchResult
+    from apps.matching.languages import recommendable_matches
     from apps.profiles.models import UserSkill
 
     profile = getattr(user, "student_profile", None)
@@ -594,7 +616,7 @@ def _student_briefing(user) -> Answer:
     skills = UserSkill.objects.filter(user=user)
     capital = get_capital_overview(user)
     best = (
-        MatchResult.objects.filter(student=user)
+        recommendable_matches(user)
         .select_related("vacancy")
         .order_by("-overall_score")
         .first()
@@ -764,6 +786,56 @@ def _courses(user) -> Answer:
     )
 
 
+def _jobs(user) -> Answer:
+    """The vacancies this person matches, best first.
+
+    Read from the stored matches rather than recomputed, so the answer and the
+    jobs screen are the same rows in the same order — an assistant that
+    disagrees with the screen beside it is worse than one that says nothing.
+    Closed postings are dropped here rather than filtered in the query: being
+    open depends on the deadline as well as the status, and that rule lives on
+    the model.
+    """
+    from apps.matching.languages import recommendable_matches
+
+    rows = []
+    for match in (
+        recommendable_matches(user)
+        .select_related("vacancy", "vacancy__employer", "vacancy__region")
+        .order_by("-overall_score")[:20]
+    ):
+        vacancy = match.vacancy
+        if not vacancy.is_open:
+            continue
+        rows.append(
+            {
+                "id": str(vacancy.id),
+                "title": vacancy.title,
+                "company": vacancy.employer.display_name,
+                "region": vacancy.region.name if vacancy.region_id else "",
+                "score": match.overall_score,
+            }
+        )
+        if len(rows) == 5:
+            break
+
+    if not rows:
+        return Answer(
+            code="jobs.none",
+            intent=Intent.JOBS,
+            sources=[{"type": "Vacancy", "screen": "/student/jobs"}],
+            suggestions=[Intent.GAP, Intent.COURSES],
+        )
+
+    return Answer(
+        code="jobs.list",
+        intent=Intent.JOBS,
+        facts={"jobs": rows, "count": len(rows), "best": rows[0]["score"]},
+        sources=[{"type": "MatchResult", "screen": "/student/jobs"}],
+        suggestions=[Intent.MATCH_EXPLAIN, Intent.GAP],
+    )
+
+
 def _help(user) -> Answer:
     return Answer(
         code="help.list",
@@ -781,6 +853,7 @@ HANDLERS: dict[str, Callable[[Any], Answer]] = {
     Intent.VERIFY: _verify,
     Intent.PROFESSIONS: _professions,
     Intent.COURSES: _courses,
+    Intent.JOBS: _jobs,
     Intent.NEXT_STEP: _next_step,
     Intent.PROGRESS: _progress,
     Intent.CANDIDATE_EXPLAIN: _candidate_explain,

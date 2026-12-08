@@ -118,6 +118,7 @@ class MyMatchesView(APIView):
         """
         from django.db.models import Q
 
+        from ..languages import recommendable_matches
         from ..relevance import RELEVANT_ENOUGH
 
         limit = min(int(request.query_params.get("limit", 20)), 100)
@@ -125,9 +126,14 @@ class MyMatchesView(APIView):
         unfiltered = request.query_params.get("all") in {"1", "true", "yes"}
 
         def feed():
-            rows = MatchResult.objects.filter(
-                student=request.user, overall_score__gte=min_score
-            ).select_related("vacancy", "vacancy__employer")
+            rows = (
+                MatchResult.objects.filter(student=request.user)
+                if unfiltered
+                else recommendable_matches(request.user)
+            )
+            rows = rows.filter(overall_score__gte=min_score).select_related(
+                "vacancy", "vacancy__employer"
+            )
             if not unfiltered:
                 rows = rows.filter(
                     Q(relevance_known=False)

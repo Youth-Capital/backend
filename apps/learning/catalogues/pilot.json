@@ -1,0 +1,516 @@
+{
+  "_comment": "Courses picked for the pilot from Youth_Capital_Pilot_Courses.xlsx; external_id is the sheet's Course ID. Links checked 2026-12-08. Kaggle, Canva, Khan Academy and British Council refuse automated checks and were not confirmed.",
+  "courses": [
+    {
+      "external_id": "C02",
+      "title": ".NET Development Training",
+      "summary": "EPAM · C# va .NET bilan dasturlaş. .NET asoslari va Git'ni biladigan talabalar uçun, ingliz tili B1 dan. Testlar 11-yanvargaça, öqiş 2027-yil yanvarda boşlanadi.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 18 hafta. Bepul.",
+      "language": "en",
+      "level": "INTERMEDIATE",
+      "is_certified": true,
+      "category": "programming",
+      "external_url": "https://campus.epam.com/en/training/5944",
+      "skills": [
+        "git",
+        "rest-api",
+        "sql"
+      ]
+    },
+    {
+      "external_id": "C03",
+      "title": "EPAM Campus: all programmes",
+      "summary": "EPAM · Python, Java, JavaScript, testlaş va ma'lumotlar böyiça bepul dasturlar röyxati. Qabul muddati har birida har xil.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 2–5 oy. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "programming",
+      "external_url": "https://campus.epam.com/en/training",
+      "skills": [
+        "python",
+        "javascript",
+        "git"
+      ]
+    },
+    {
+      "external_id": "C05",
+      "title": "School 21: школа цифровых технологий",
+      "summary": "School 21 · Toşkentdagi bepul dasturlaş maktabi, 17 yoşdan. Öqiş loyihalar asosida, amaliyot majburiy. Saralaş muntazam ötkaziladi.",
+      "description": "Kurs rus tilida. Davomiyligi: 6 oydan 2 yilgaça. Bepul.",
+      "language": "ru",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "programming",
+      "external_url": "https://21-school.uz/ru",
+      "skills": [
+        "python",
+        "git",
+        "teamwork",
+        "problem-solving"
+      ]
+    },
+    {
+      "external_id": "C09",
+      "title": "EY Audit: job simulation",
+      "summary": "EY · Öylab topilgan kompaniya auditi böyiça törtta amaliy topşiriq. Auditga amaliyotga topşiriş oldidan foydali.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 3–4 soat. Bepul.",
+      "language": "en",
+      "level": "INTERMEDIATE",
+      "is_certified": true,
+      "category": "finance",
+      "external_url": "https://www.theforage.com/simulations/ey/audit-k5kl",
+      "skills": [
+        "accounting",
+        "critical-thinking"
+      ]
+    },
+    {
+      "external_id": "C11",
+      "title": "Deloitte Data Analytics: job simulation",
+      "summary": "Deloitte · Mijoz ma'lumotlarini tahlil qiliş va dashboard tuziş böyiça amaliy topşiriqlar.",
+      "description": "Kurs ingliz tilida. Davomiyligi: bir neça soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "data",
+      "external_url": "https://www.theforage.com/simulations/deloitte-au/data-analytics-s5zy",
+      "skills": [
+        "data-analysis",
+        "excel"
+      ]
+    },
+    {
+      "external_id": "C12",
+      "title": "BCG Strategic & Experience Design: job simulation",
+      "summary": "BCG · Strategiya va mijoz tajribasi böyiça konsalting topşiriqlari.",
+      "description": "Kurs ingliz tilida. Davomiyligi: bir neça soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "business",
+      "external_url": "https://www.theforage.com/simulations/bcg/strategic-experience-design-pgmq",
+      "skills": [
+        "problem-solving",
+        "critical-thinking",
+        "business-model"
+      ]
+    },
+    {
+      "external_id": "C13",
+      "title": "Forage: job simulation catalogue",
+      "summary": "Forage · Yirik kompaniyalarning bepul iş simulyatsiyalari: dasturlaş, xavfsizlik, bank, marketing.",
+      "description": "Kurs ingliz tilida. Davomiyligi: har biri 1–6 soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "soft-skills",
+      "external_url": "https://www.theforage.com/simulations",
+      "skills": [
+        "problem-solving",
+        "communication"
+      ]
+    },
+    {
+      "external_id": "C14",
+      "title": "Responsive Web Design",
+      "summary": "freeCodeCamp · HTML va CSS, moslaşuvçan sahifalar. Beşta loyiha bajarib, bepul sertifikat olinadi.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 300 soatgaça. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "programming",
+      "external_url": "https://www.freecodecamp.org/learn/2022/responsive-web-design",
+      "skills": [
+        "html-css"
+      ]
+    },
+    {
+      "external_id": "C15",
+      "title": "JavaScript Algorithms and Data Structures",
+      "summary": "freeCodeCamp · JavaScript, algoritmlar va ma'lumotlar tuzilmalari. Frontend va avtotestlaş uçun asos.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 300 soatgaça. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "programming",
+      "external_url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8",
+      "skills": [
+        "javascript",
+        "problem-solving"
+      ]
+    },
+    {
+      "external_id": "C16",
+      "title": "The Odin Project: Foundations",
+      "summary": "The Odin Project · HTML, CSS, JavaScript va Git loyihalar orqali. Natijada GitHub'da portfolio böladi.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 3–4 oy. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "programming",
+      "external_url": "https://www.theodinproject.com/paths/foundations/courses/foundations",
+      "skills": [
+        "html-css",
+        "javascript",
+        "git"
+      ]
+    },
+    {
+      "external_id": "C17",
+      "title": "CS50x: Introduction to Computer Science",
+      "summary": "Harvard University · Dasturlaşga kiriş: C, Python, SQL va algoritmlar. Har qanday IT kasbi uçun mustahkam asos.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 10–12 hafta. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "programming",
+      "external_url": "https://cs50.harvard.edu/x",
+      "skills": [
+        "python",
+        "sql",
+        "problem-solving"
+      ]
+    },
+    {
+      "external_id": "C18",
+      "title": "«Поколение Python»: курс для начинающих",
+      "summary": "Stepik · Python asoslari, avtomatik tekşiriladigan köplab maşqlar. Kurs rus tilida.",
+      "description": "Kurs rus tilida. Davomiyligi: 1–2 oy. Bepul.",
+      "language": "ru",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "programming",
+      "external_url": "https://stepik.org/course/58852",
+      "skills": [
+        "python"
+      ]
+    },
+    {
+      "external_id": "C19",
+      "title": "Java Programming MOOC",
+      "summary": "University of Helsinki · Java va obyektga yönaltirilgan dasturlaş. Topşiriqlar avtomatik tekşiriladi.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 14 hafta. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "programming",
+      "external_url": "https://java-programming.mooc.fi/part-1",
+      "skills": [
+        "problem-solving"
+      ]
+    },
+    {
+      "external_id": "C20",
+      "title": "GitHub Skills",
+      "summary": "GitHub · Git va GitHub, pull request bilan işlaş. Amaliy qisqa darslar.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 1 soatdan boşlab. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "programming",
+      "external_url": "https://learn.github.com/skills",
+      "skills": [
+        "git"
+      ]
+    },
+    {
+      "external_id": "C21",
+      "title": "Write your first code using C#",
+      "summary": "Microsoft Learn · C# va .NET asoslari. EPAM .NET dasturiga tayyorgarlik uçun mos.",
+      "description": "Kurs ingliz tilida. Davomiyligi: bir neça soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "programming",
+      "external_url": "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1",
+      "skills": [
+        "problem-solving"
+      ]
+    },
+    {
+      "external_id": "C22",
+      "title": "Test Automation University",
+      "summary": "Applitools · Testlaşni avtomatlaştiriş: Selenium, Cypress, API testlari.",
+      "description": "Kurs ingliz tilida. Davomiyligi: har bir kurs 1–3 soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "programming",
+      "external_url": "https://testautomationu.applitools.com/learningpaths.html",
+      "skills": [
+        "javascript",
+        "rest-api"
+      ]
+    },
+    {
+      "external_id": "C23",
+      "title": "Kaggle Learn: Python, Pandas, SQL",
+      "summary": "Kaggle · Ma'lumotlar bilan işlaş böyiça qisqa amaliy kurslar.",
+      "description": "Kurs ingliz tilida. Davomiyligi: har bir kurs 3–5 soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "data",
+      "external_url": "https://www.kaggle.com/learn",
+      "skills": [
+        "python",
+        "sql",
+        "data-analysis"
+      ]
+    },
+    {
+      "external_id": "C25",
+      "title": "Get started with Microsoft data analytics",
+      "summary": "Microsoft Learn · Ma'lumotlar tahlili va Power BI bilan tanişuv.",
+      "description": "Kurs ingliz tilida. Davomiyligi: bir neça soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "data",
+      "external_url": "https://learn.microsoft.com/en-us/training/paths/data-analytics-microsoft",
+      "skills": [
+        "power-bi",
+        "data-analysis"
+      ]
+    },
+    {
+      "external_id": "C26",
+      "title": "Intro to SQL",
+      "summary": "Khan Academy · SQL sörovlari va jadvallarni birlaştiriş, noldan boşlovçilar uçun.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 5–10 soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "data",
+      "external_url": "https://www.khanacademy.org/computing/computer-programming/sql",
+      "skills": [
+        "sql"
+      ]
+    },
+    {
+      "external_id": "C28",
+      "title": "Introduction to Cybersecurity",
+      "summary": "Cisco · Kibertahdidlar va ma'lumotlarni himoya qiliş asoslari.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 6 soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "cybersecurity",
+      "external_url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+      "skills": [
+        "web-security"
+      ]
+    },
+    {
+      "external_id": "C29",
+      "title": "Networking Basics",
+      "summary": "Cisco · Tarmoqlar, IP manzillar, Wi-Fi va nosozliklarni topiş.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 22 soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "technology",
+      "external_url": "https://www.netacad.com/courses/networking-basics",
+      "skills": [
+        "networking"
+      ]
+    },
+    {
+      "external_id": "C30",
+      "title": "Odoo eLearning",
+      "summary": "Odoo · Odoo ERP tizimi: savdo, ombor, buxgalteriya va CRM.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "business",
+      "external_url": "https://www.odoo.com/slides",
+      "skills": [
+        "sales",
+        "accounting"
+      ]
+    },
+    {
+      "external_id": "C32",
+      "title": "Canva Design School",
+      "summary": "Canva · Ijtimoiy tarmoqlar uçun grafika, kompozitsiya va brending asoslari.",
+      "description": "Kurs ingliz tilida. Davomiyligi: har bir kurs 1 soatgaça. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "design",
+      "external_url": "https://www.canva.com/designschool",
+      "skills": [
+        "ui-design",
+        "smm"
+      ]
+    },
+    {
+      "external_id": "C34",
+      "title": "Google Skillshop: Google Ads & Analytics",
+      "summary": "Google · Google Ads va Google Analytics 4 böyiça rasmiy bepul sertifikatlar.",
+      "description": "Kurs ingliz tilida. Davomiyligi: har biri 3–6 soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "marketing",
+      "external_url": "https://skillshop.withgoogle.com/intl/en",
+      "skills": [
+        "analytics-marketing",
+        "seo"
+      ]
+    },
+    {
+      "external_id": "C35",
+      "title": "Social Media Marketing",
+      "summary": "HubSpot Academy · Ijtimoiy tarmoqlar strategiyasi, kontent va natijani ölçaş.",
+      "description": "Kurs ingliz tilida. Davomiyligi: bir neça soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "marketing",
+      "external_url": "https://academy.hubspot.com/courses/social-media",
+      "skills": [
+        "smm",
+        "content-marketing"
+      ]
+    },
+    {
+      "external_id": "C36",
+      "title": "Digital Marketing",
+      "summary": "HubSpot Academy · Raqamli marketing asoslari, savdo voronkasi va kontent.",
+      "description": "Kurs ingliz tilida. Davomiyligi: bir neça soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "marketing",
+      "external_url": "https://academy.hubspot.com/courses/digital-marketing",
+      "skills": [
+        "content-marketing",
+        "seo",
+        "analytics-marketing"
+      ]
+    },
+    {
+      "external_id": "C38",
+      "title": "Semrush Academy",
+      "summary": "Semrush · SEO va kontent-marketing böyiça bepul kurslar va sertifikatlar.",
+      "description": "Kurs ingliz tilida. Davomiyligi: kursga qarab. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "marketing",
+      "external_url": "https://www.semrush.com/academy",
+      "skills": [
+        "seo",
+        "content-marketing"
+      ]
+    },
+    {
+      "external_id": "C39",
+      "title": "Inbound Sales",
+      "summary": "HubSpot Academy · Mijoz topiş, birinçi suhbat va CRM bilan savdo.",
+      "description": "Kurs ingliz tilida. Davomiyligi: bir neça soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "business",
+      "external_url": "https://academy.hubspot.com/courses/inbound-sales",
+      "skills": [
+        "sales",
+        "communication"
+      ]
+    },
+    {
+      "external_id": "C42",
+      "title": "Finance and capital markets",
+      "summary": "Khan Academy · Foizlar, moliyaviy hisobotlar va bank işi asoslari.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "finance",
+      "external_url": "https://www.khanacademy.org/economics-finance-domain/core-finance",
+      "skills": [
+        "financial-literacy",
+        "accounting",
+        "investment-basics"
+      ]
+    },
+    {
+      "external_id": "C47",
+      "title": "LearnEnglish",
+      "summary": "British Council · Ingliz tili: grammatika, luğat, tinglaş va iş uçun ingliz tili. A1 dan C1 gaça.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://learnenglish.britishcouncil.org/skills",
+      "skills": [
+        "english"
+      ]
+    },
+    {
+      "external_id": "C48",
+      "title": "Duolingo",
+      "summary": "Duolingo · Ingliz yoki rus tilini har kuni 15 daqiqadan örganiş.",
+      "description": "Kurs ingliz tilida. Davomiyligi: kuniga 15 daqiqa. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://www.duolingo.com/courses",
+      "skills": [
+        "english",
+        "russian"
+      ]
+    },
+    {
+      "external_id": "C50",
+      "title": "Elements of AI",
+      "summary": "University of Helsinki · Sun'iy intellekt nima va undan qanday foydalaniladi. Dasturlaş bilimi şart emas.",
+      "description": "Kurs ingliz tilida. Davomiyligi: 30 soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "technology",
+      "external_url": "https://course.elementsofai.com/1",
+      "skills": [
+        "machine-learning",
+        "critical-thinking"
+      ]
+    },
+    {
+      "external_id": "C51",
+      "title": "Scratch for Educators",
+      "summary": "Scratch Foundation · Bolalarga Scratch'da dasturlaşni örgatiş uçun materiallar.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "programming",
+      "external_url": "https://www.scratchfoundation.org/learn/for-educators",
+      "skills": [
+        "communication",
+        "presentation"
+      ]
+    },
+    {
+      "external_id": "C52",
+      "title": "Ibrat Academy",
+      "summary": "Ibrat Farzandlari · Ingliz, rus va boşqa tillar özbek tilidagi ilovada. Asosiy darslar bepul, pullik paketlar ixtiyoriy.",
+      "description": "Kurs özbek tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "uz",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "languages",
+      "external_url": "https://ibratfarzandlari.uz/ru",
+      "skills": [
+        "english",
+        "russian"
+      ]
+    }
+  ]
+}

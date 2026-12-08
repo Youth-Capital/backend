@@ -120,6 +120,18 @@ class VacancyViewSet(viewsets.ModelViewSet):
             ).values_list("vacancy_id", flat=True)
             queryset = queryset.filter(id__in=list(good))
 
+        # The "for you" tab only. The full catalogue keeps every vacancy: what
+        # somebody is recommended and what they may look at are different.
+        if (
+            self.request.query_params.get("recommended") == "true"
+            and user.role == Role.STUDENT
+        ):
+            from apps.matching.languages import vacancies_needing_other_languages
+
+            queryset = queryset.exclude(
+                id__in=vacancies_needing_other_languages(user)
+            )
+
         return queryset.distinct()
 
     def get_serializer_class(self):

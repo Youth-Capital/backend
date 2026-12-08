@@ -206,6 +206,125 @@
         "business-model",
         "entrepreneurship"
       ]
+    },
+    {
+      "external_id": "google-it-support",
+      "title": "Google IT Support Professional Certificate",
+      "summary": "Google · Nosozliklarni topiş, tarmoqlar, operatsion tizimlar va mijozlarga yordam.",
+      "description": "Google kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordami bilan bepul olinişi mumkin.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "technology",
+      "external_url": "https://www.coursera.org/professional-certificates/google-it-support",
+      "skills": [
+        "networking",
+        "linux",
+        "problem-solving"
+      ]
+    },
+    {
+      "external_id": "google-project-management",
+      "title": "Google Project Management Professional Certificate",
+      "summary": "Google · Loyihani rejalaştiriş, Agile va Scrum.",
+      "description": "Google kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordami bilan bepul olinişi mumkin.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "business",
+      "external_url": "https://www.coursera.org/professional-certificates/google-project-management",
+      "skills": [
+        "project-management",
+        "communication"
+      ]
+    },
+    {
+      "external_id": "negotiation-skills",
+      "title": "Successful Negotiation: Essential Strategies and Skills",
+      "summary": "University of Michigan · Muzokaraga tayyorgarlik va uni olib boriş.",
+      "description": "University of Michigan kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordami bilan bepul olinişi mumkin.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "business",
+      "external_url": "https://www.coursera.org/learn/negotiation-skills",
+      "skills": [
+        "communication",
+        "sales"
+      ]
+    },
+    {
+      "external_id": "excel-essentials",
+      "title": "Excel Skills for Business: Essentials",
+      "summary": "Macquarie University · Excel formulalari, formatlaş va diagrammalar.",
+      "description": "Macquarie University kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordami bilan bepul olinişi mumkin.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "data",
+      "external_url": "https://www.coursera.org/learn/excel-essentials",
+      "skills": [
+        "excel"
+      ]
+    },
+    {
+      "external_id": "financial-markets-global",
+      "title": "Behavioral Finance: Understand Markets and Financial Risk",
+      "summary": "Yale University · Moliya bozorlari, bank işi va risklar.",
+      "description": "Yale University kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordami bilan bepul olinişi mumkin.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "finance",
+      "external_url": "https://www.coursera.org/learn/financial-markets-global",
+      "skills": [
+        "financial-literacy",
+        "investment-basics"
+      ]
+    },
+    {
+      "external_id": "recruiting-hiring-onboarding",
+      "title": "Recruiting, Hiring, and Onboarding Employees",
+      "summary": "University of Minnesota · Xodim tanlaş, suhbat ötkaziş va işga moslaştiriş.",
+      "description": "University of Minnesota kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordami bilan bepul olinişi mumkin.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "business",
+      "external_url": "https://www.coursera.org/learn/recruiting-hiring-onboarding-employees",
+      "skills": [
+        "communication"
+      ]
+    },
+    {
+      "external_id": "supply-chain-management",
+      "title": "Supply Chain Management",
+      "summary": "Rutgers University · Logistika, ta'minot va rejalaştiriş.",
+      "description": "Rutgers University kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordami bilan bepul olinişi mumkin.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "business",
+      "external_url": "https://www.coursera.org/specializations/supply-chain-management",
+      "skills": [
+        "project-management",
+        "problem-solving"
+      ]
+    },
+    {
+      "external_id": "business-english",
+      "title": "Business English Communication Skills",
+      "summary": "University of Washington · Iş xatlari, uçraşuvlar va taqdimotlar ingliz tilida.",
+      "description": "University of Washington kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordami bilan bepul olinişi mumkin.",
+      "language": "en",
+      "level": "INTERMEDIATE",
+      "is_certified": true,
+      "category": "languages",
+      "external_url": "https://www.coursera.org/specializations/business-english",
+      "skills": [
+        "english",
+        "presentation"
+      ]
     }
   ]
 }

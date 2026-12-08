@@ -171,9 +171,21 @@ LANGUAGE_LEVELS: dict[str, dict[str, str]] = {
 #: The three the platform itself speaks, named in each of them. Anything else
 #: is printed as the code gave it, which is better than guessing wrongly.
 LANGUAGE_NAMES: dict[str, dict[str, str]] = {
-    "uz": {"uz": "Özbek", "ru": "Rus", "en": "Ingliz"},
-    "ru": {"uz": "Узбекский", "ru": "Русский", "en": "Английский"},
-    "en": {"uz": "Uzbek", "ru": "Russian", "en": "English"},
+    "uz": {
+        "uz": "Özbek", "ru": "Rus", "en": "Ingliz", "kaa": "Qoraqalpoq",
+        "tg": "Tojik", "kk": "Qozoq", "tr": "Turk", "de": "Nemis",
+        "fr": "Fransuz", "ko": "Koreys", "zh": "Xitoy", "ar": "Arab",
+    },
+    "ru": {
+        "uz": "Узбекский", "ru": "Русский", "en": "Английский", "kaa": "Каракалпакский",
+        "tg": "Таджикский", "kk": "Казахский", "tr": "Турецкий", "de": "Немецкий",
+        "fr": "Французский", "ko": "Корейский", "zh": "Китайский", "ar": "Арабский",
+    },
+    "en": {
+        "uz": "Uzbek", "ru": "Russian", "en": "English", "kaa": "Karakalpak",
+        "tg": "Tajik", "kk": "Kazakh", "tr": "Turkish", "de": "German",
+        "fr": "French", "ko": "Korean", "zh": "Chinese", "ar": "Arabic",
+    },
 }
 
 

@@ -23,13 +23,37 @@ from apps.taxonomy.models import (
     SkillDimension,
 )
 
+#: Every region of the country: twelve viloyats, the Republic of
+#: Karakalpakstan and the capital.
+#:
+#: There were six. The job filter offers exactly this list, so a student in
+#: Jizzax, Navoiy, Xorazm or any of the other eight had no way to say where
+#: they were and no way to look for work near home — and an employer filling
+#: a post there could not be found by the people best placed to take it.
+#:
+#: `TASV` is the Tashkent region, which is not the city: two different places
+#: that share a name and had to have different codes, and `TAS` was already
+#: the city.
 REGIONS = [
     ("TAS", "Toşkent şahri", "город Ташкент", "Tashkent city"),
-    ("SAM", "Samarqand viloyati", "Самаркандская область", "Samarkand region"),
-    ("FAR", "Farğona viloyati", "Ферганская область", "Fergana region"),
+    ("TASV", "Toşkent viloyati", "Ташкентская область", "Tashkent region"),
     ("AND", "Andijon viloyati", "Андижанская область", "Andijan region"),
     ("BUX", "Buxoro viloyati", "Бухарская область", "Bukhara region"),
+    ("FAR", "Farğona viloyati", "Ферганская область", "Fergana region"),
+    ("JIZ", "Jizzax viloyati", "Джизакская область", "Jizzakh region"),
     ("NAM", "Namangan viloyati", "Наманганская область", "Namangan region"),
+    ("NAV", "Navoiy viloyati", "Навоийская область", "Navoiy region"),
+    ("QAS", "Qaşqadaryo viloyati", "Кашкадарьинская область", "Kashkadarya region"),
+    (
+        "QOR",
+        "Qoraqalpoğiston Respublikasi",
+        "Республика Каракалпакстан",
+        "Republic of Karakalpakstan",
+    ),
+    ("SAM", "Samarqand viloyati", "Самаркандская область", "Samarkand region"),
+    ("SIR", "Sirdaryo viloyati", "Сырдарьинская область", "Syrdarya region"),
+    ("SUR", "Surxondaryo viloyati", "Сурхандарьинская область", "Surkhandarya region"),
+    ("XOR", "Xorazm viloyati", "Хорезмская область", "Khorezm region"),
 ]
 
 #: Categories whose whole branch holds behavioural competencies rather than
@@ -150,6 +174,24 @@ SKILLS = [
      [("KNOWLEDGE", 0.7)]),
     ("uzbek", ("Özbek tili", "Узбекский язык", "Uzbek"), "languages", [],
      [("KNOWLEDGE", 0.6)]),
+    ("karakalpak", ("Qoraqalpoq tili", "Каракалпакский язык", "Karakalpak"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
+    ("tajik", ("Tojik tili", "Таджикский язык", "Tajik"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
+    ("kazakh", ("Qozoq tili", "Казахский язык", "Kazakh"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
+    ("turkish", ("Turk tili", "Турецкий язык", "Turkish"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
+    ("german", ("Nemis tili", "Немецкий язык", "German"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
+    ("french", ("Fransuz tili", "Французский язык", "French"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
+    ("korean", ("Koreys tili", "Корейский язык", "Korean"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
+    ("chinese", ("Xitoy tili", "Китайский язык", "Chinese"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
+    ("arabic", ("Arab tili", "Арабский язык", "Arabic"), "languages", [],
+     [("KNOWLEDGE", 0.7)]),
     ("legal-literacy", ("Huquqiy savodxonlik", "Правовая грамотность", "Legal literacy"),
      "civic", [], [("CIVIC", 1.0)]),
     ("volunteering", ("Volontyorlik", "Волонтёрство", "Volunteering"), "civic", [],
