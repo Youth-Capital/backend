@@ -417,15 +417,9 @@ def test_capital_answer_counts_axes_correctly(student):
 
 
 # -- open questions ---------------------------------------------------------
-def test_unrecognised_question_gets_a_briefing_not_a_shrug(student):
-    """The reply to "с чего начать" must not be "pick from the list".
-
-    An unplaceable question is answered with where the person stands, which
-    happens to answer most open questions on its own.
-    """
-    # A bare greeting — the most common input that matches no keyword at all.
-    # ("с чего мне начать" is now understood, and routes to NEXT_STEP.)
-    result = answer(student, "привет!")
+def test_an_unplaced_question_carries_where_the_person_stands(student):
+    """For the model to answer from; without one the client asks what they mean."""
+    result = answer(student, "дай мне совет по хакатону")
 
     assert result.code == "briefing.student"
     assert "skills_total" in result.facts
@@ -500,7 +494,7 @@ def test_briefing_tasks_use_the_same_shape_as_next_step(student):
     The briefing sent bare strings while `next.tasks` sent objects, so the
     renderer printed "1." and "2." with nothing beside them.
     """
-    plain = answer(student, "привет!").facts["tasks"]
+    plain = answer(student, "дай мне совет по хакатону").facts["tasks"]
     assert all(isinstance(row, dict) and "title" in row for row in plain)
 
 

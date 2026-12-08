@@ -40,5 +40,6 @@ REST_FRAMEWORK = {  # noqa: F405
         "register": "100/hour",
         "candidate_search": "300/min",
         "ai": "300/hour",
+        "ai_chat": "600/hour",
     },
 }

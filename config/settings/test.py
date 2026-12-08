@@ -65,6 +65,9 @@ CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"
 
 RECOMPUTE_SYNCHRONOUS = True
 
+# A developer's .env may hold a real key, and a test run must never spend it.
+AI_USE_KEY_FROM_ENV = False
+
 # Throttling off, but the scope keys stay: a throttle class with an explicit
 # scope raises ImproperlyConfigured if its key is missing, and a rate of None
 # disables the limit without hiding a misconfiguration.

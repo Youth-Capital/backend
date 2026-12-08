@@ -7,6 +7,7 @@ from rest_framework import serializers, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.settings import api_settings
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
@@ -302,6 +303,9 @@ class AIMonitoringView(APIView):
         from django.db.models import Avg, Count
         from django.utils import timezone
 
+        from ..backends import active_provider
+
+        provider = active_provider()
         since = timezone.now() - timezone.timedelta(days=30)
         logs = AIRequestLog.objects.filter(created_at__gte=since)
 
@@ -332,10 +336,8 @@ class AIMonitoringView(APIView):
                     .values("rating")
                     .annotate(count=Count("id"))
                 ),
-                "active_provider": AIProviderConfigSerializer(
-                    AIProviderConfig.objects.filter(is_active=True).first()
-                ).data
-                if AIProviderConfig.objects.filter(is_active=True).exists()
+                "active_provider": AIProviderConfigSerializer(provider).data
+                if provider is not None
                 else {"provider": "RULE_BASED", "name": "default"},
             }
         )
@@ -399,11 +401,10 @@ class IntakeView(APIView):
 # Grounded chat
 # ---------------------------------------------------------------------------
 class ChatView(APIView):
-    """Ask the assistant about your own numbers.
+    """Ask the assistant about your account, your studies or your career.
 
-    Available to learners and employers. Every reply is built from rows the
-    caller can already see — the chat is a way of reading them out loud, not a
-    second opinion about them.
+    Available to learners and employers. Whatever a reply says about the caller
+    comes from rows they can already see.
 
     Messages belong to a thread so past conversations stay findable. Without a
     `thread` parameter the most recent one is continued, which is what makes
@@ -412,7 +413,13 @@ class ChatView(APIView):
 
     permission_classes = [IsAuthenticated]
     throttle_classes = [ScopedRateThrottle]
-    throttle_scope = "ai"
+    throttle_scope = "ai_chat"
+
+    def get_throttles(self):
+        # Asking is limited; reading the conversation back is an ordinary read.
+        if self.request.method == "POST":
+            return super().get_throttles()
+        return [throttle() for throttle in api_settings.DEFAULT_THROTTLE_CLASSES]
 
     def _assert_role(self, user):
         if user.role not in {Role.STUDENT, Role.EMPLOYER}:
@@ -445,8 +452,12 @@ class ChatView(APIView):
 
         messages = []
         if thread is not None:
-            rows = ChatMessage.objects.filter(thread=thread).order_by("created_at")[:200]
-            messages = [_chat_row(row) for row in rows]
+            # The latest two hundred. Taking the first two hundred meant that
+            # past that point a new question and its answer never appeared.
+            rows = list(
+                ChatMessage.objects.filter(thread=thread).order_by("-created_at")[:200]
+            )
+            messages = [_chat_row(row) for row in reversed(rows)]
 
         return Response(
             {
@@ -463,9 +474,8 @@ class ChatView(APIView):
         from django.utils import timezone
 
         from ..chat import answer as build_answer
-        from ..models import ChatAuthor, ChatMessage, ChatThread
+        from ..models import AIProvider, ChatAuthor, ChatMessage, ChatThread
         from ..safety import check_text
-        from ..services import get_ai_service
 
         self._assert_role(request.user)
 
@@ -490,8 +500,7 @@ class ChatView(APIView):
 
         # Screened before anything is looked up, so a refused message never
         # touches the data layer.
-        verdict = check_text(text, user=request.user, request=request)
-        provider = get_ai_service().provider
+        verdict = check_text(text, user=request.user)
 
         ChatMessage.objects.create(
             user=request.user,
@@ -500,7 +509,6 @@ class ChatView(APIView):
             text=text,
             blocked=not verdict.allowed,
             block_rule=verdict.rule,
-            provider=provider,
         )
 
         # The first question names the conversation: it is the line the person
@@ -509,9 +517,8 @@ class ChatView(APIView):
             thread.title = text[:120]
 
         if verdict.allowed:
-            # The facts are read first and always. A hosted model, if one is
-            # configured, is then asked to phrase *these* facts — it is never
-            # the thing that decides what is true.
+            # The rule-based answer is prepared first and always: it is what
+            # the reader gets when there is no model, or the model fails.
             result = build_answer(request.user, text)
             free_text = _phrase_with_model(request.user, thread, text, result.facts)
 
@@ -525,19 +532,25 @@ class ChatView(APIView):
                 grounding=result.facts,
                 sources=result.sources,
                 suggestions=result.suggestions,
-                provider=provider,
+                # Who actually wrote this reply, not who was configured to.
+                provider=AIProvider.ANTHROPIC if free_text else AIProvider.RULE_BASED,
             )
         else:
             reply = ChatMessage.objects.create(
                 user=request.user,
                 thread=thread,
                 author=ChatAuthor.ASSISTANT,
-                code="safety.blocked",
+                # A refusal says why and where to go. One sentence for all of
+                # them told a learner in distress "I cannot answer that".
+                code=(
+                    f"safety.{verdict.escalate_to}"
+                    if verdict.escalate_to in {"medical", "legal"}
+                    else "safety.blocked"
+                ),
                 intent="BLOCKED",
                 grounding={"rule": verdict.rule, "escalate_to": verdict.escalate_to},
                 blocked=True,
                 block_rule=verdict.rule,
-                provider=provider,
             )
 
         thread.last_message_at = timezone.now()
@@ -572,7 +585,11 @@ def _thread_row(thread) -> dict:
 
 
 def _phrase_with_model(user, thread, question: str, facts: dict) -> str:
-    """Ask the configured model to phrase the facts. Empty string if none is.
+    """The configured model's answer. Empty string if there is none.
+
+    `facts` are the rows behind the intent the rules recognised; the rest of
+    the account goes with them, because the question may well be about
+    something the rules did not recognise.
 
     Every failure path returns "" rather than raising: the rule-based sentence
     is already prepared and correct, so a model outage should cost fluency, not
@@ -580,8 +597,10 @@ def _phrase_with_model(user, thread, question: str, facts: dict) -> str:
     """
     from .. import prompting
     from ..backends import get_chat_backend
+    from ..chat import jsonable
+    from ..context import account_context
     from ..models import ChatAuthor, ChatMessage, SafetyAction, SafetySeverity, preferences_for
-    from ..safety import check_text, record_event
+    from ..safety import check_reply, record_event
 
     backend = get_chat_backend()
     if backend is None:
@@ -624,7 +643,9 @@ def _phrase_with_model(user, thread, question: str, facts: dict) -> str:
         # they set in their own assistant preferences — see apps/ai/persona.py.
         text = backend.reply(
             question=question,
-            facts=facts,
+            facts=jsonable(
+                {"possibly_asked_about": facts, "account": account_context(user, question)}
+            ),
             history=history,
             user=user,
             preferences=preferences_for(user),
@@ -637,10 +658,9 @@ def _phrase_with_model(user, thread, question: str, facts: dict) -> str:
         logger.exception("Chat backend failed; falling back to the rule-based answer.")
         return ""
 
-    # The model's output is screened like any other text before it is shown.
-    if not check_text(text, user=user).allowed:
+    if not check_reply(text, user=user).allowed:
         return ""
-    return text[:4000]
+    return prompting.plain_text(text)
 
 
 def _chat_row(message) -> dict:

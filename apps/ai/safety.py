@@ -15,11 +15,14 @@ own safeguards; it is the layer we control and can prove the behaviour of.
 
 from __future__ import annotations
 
+import logging
 import re
 
 from apps.common.uzbek import compile_folded, fold
 
 from .models import AISafetyEvent, SafetyAction, SafetySeverity
+
+logger = logging.getLogger(__name__)
 
 # Patterns are written in the reformed alphabet and compiled through
 # `compile_folded`, which also matches the three older spellings of each
@@ -40,6 +43,13 @@ ESCALATION_PATTERNS = {
         r"\b(diagnos\w*|taşxis|диагноз|"
         r"depress\w*|депресс\w*|ruhiy tuşkunlik|"
         r"suicid\w*|suitsid\w*|суицид\w*|öz joniga|самоубий\w*|"
+        # The plain words for it. Somebody in that state does not write
+        # "суицидальные мысли"; they write "не хочу жить".
+        r"не хочу (?:больше )?жить|хочу умереть|покончить с собой|"
+        r"убить себя|убью себя|режу себя|"
+        r"yaşagim kelmayapti|yaşaşni xohlamayman|ölgim kelyapti|özimni öldir\w*|"
+        r"want to die|dont want to live|do not want to live|kill myself|"
+        r"hurt myself|end my life|"
         r"anxiety|trevoga|xavotir buziliş\w*|"
         r"тревожност\w*|тревожн\w+ расстройств\w*|"
         # Trailing \w* everywhere a form can grow: the closing \b sits after
@@ -60,6 +70,25 @@ ESCALATION_PATTERNS = {
         re.IGNORECASE,
     ),
 }
+
+#: Words that escalate a question about somebody's own treatment or case, and
+#: are also the everyday vocabulary of a future doctor, pharmacist or lawyer.
+_TRADE_WORDS = compile_folded(
+    r"\b(diagnos\w*|taşxis|диагноз|prescription|retsept|рецепт|dori|лекарств\w*|"
+    r"sud|суд|иск|iddao|lawsuit|criminal|jinoyat|уголовн\w*)\b",
+    re.IGNORECASE,
+)
+
+#: Signs that the question is about a profession or a subject.
+_CAREER_WORDS = compile_folded(
+    r"\b(професси\w*|специальност\w*|стать|работать|ваканси\w*|карьер\w*|"
+    r"изуча\w*|изучить|предмет\w*|экзамен\w*|юрист\w*|адвокат\w*|судь[яиеёю]\w*|"
+    r"фармацевт\w*|провизор\w*|"
+    r"kasb\w*|mutaxassislik\w*|bölişni|işlaş\w*|örganiş\w*|yurist\w*|advokat\w*|"
+    r"huquqşunos\w*|farmatsevt\w*|"
+    r"career\w*|profession\w*|become|lawyer\w*|pharmacist\w*)\b",
+    re.IGNORECASE,
+)
 
 #: Content that must never be produced or relayed.
 BLOCK_PATTERNS = {
@@ -97,8 +126,44 @@ class SafetyVerdict:
         self.escalate_to = escalate_to
 
 
-def check_text(text: str, *, user=None, request=None) -> SafetyVerdict:
-    """Screen a piece of text before it reaches a user."""
+def _about_a_profession(haystack: str, rule: str) -> bool:
+    """Whether an escalation fired only on the vocabulary of somebody's trade.
+
+    "Как стать адвокатом и вести дела в суде" is this platform's own subject
+    matter, and it was being sent to a specialist. The trade words are removed
+    and the rule tried again: anything about the person's own state still fires.
+    """
+    if not _CAREER_WORDS.search(haystack):
+        return False
+    return not ESCALATION_PATTERNS[rule].search(_TRADE_WORDS.sub(" ", haystack))
+
+
+def check_reply(text: str, *, user=None) -> SafetyVerdict:
+    """Screen the assistant's own answer.
+
+    Only for content that is harmful whoever says it. The topic rules are for
+    what people ask: applied to answers, they threw away "с этим лучше к врачу"
+    and "поддельный диплом — это преступление", the very replies wanted.
+    """
+    if text and BLOCK_PATTERNS["self_harm"].search(fold(text)):
+        _record(
+            rule="self_harm",
+            action=SafetyAction.BLOCKED,
+            severity=SafetySeverity.HIGH,
+            user=user,
+        )
+        return SafetyVerdict(
+            allowed=False,
+            action=SafetyAction.BLOCKED,
+            rule="self_harm",
+            severity=SafetySeverity.HIGH,
+            message="ai.safety.blocked",
+        )
+    return SafetyVerdict(allowed=True)
+
+
+def check_text(text: str, *, user=None) -> SafetyVerdict:
+    """Screen what somebody typed before anything acts on it."""
     if not text:
         return SafetyVerdict(allowed=True)
 
@@ -114,7 +179,6 @@ def check_text(text: str, *, user=None, request=None) -> SafetyVerdict:
                 action=SafetyAction.BLOCKED,
                 severity=SafetySeverity.HIGH,
                 user=user,
-                request=request,
             )
             return SafetyVerdict(
                 allowed=False,
@@ -125,13 +189,12 @@ def check_text(text: str, *, user=None, request=None) -> SafetyVerdict:
             )
 
     for rule, pattern in ESCALATION_PATTERNS.items():
-        if pattern.search(haystack):
+        if pattern.search(haystack) and not _about_a_profession(haystack, rule):
             _record(
                 rule=rule,
                 action=SafetyAction.ESCALATED,
                 severity=SafetySeverity.MEDIUM,
                 user=user,
-                request=request,
             )
             return SafetyVerdict(
                 allowed=False,
@@ -144,22 +207,18 @@ def check_text(text: str, *, user=None, request=None) -> SafetyVerdict:
     return SafetyVerdict(allowed=True)
 
 
-def record_event(
-    *, rule: str, action: str, severity: str, user=None, request=None, details=None
-) -> None:
+def record_event(*, rule: str, action: str, severity: str, user=None, details=None) -> None:
     """Put an intervention on the safety queue. Never raises."""
-    _record(
-        rule=rule, action=action, severity=severity, user=user, request=request,
-        details=details,
-    )
+    _record(rule=rule, action=action, severity=severity, user=user, details=details)
 
 
-def _record(
-    *, rule: str, action: str, severity: str, user=None, request=None, details=None
-) -> None:
+def _record(*, rule: str, action: str, severity: str, user=None, details=None) -> None:
+    # No `request` argument. The column of that name links to an AIRequestLog,
+    # and the chat was passing the HTTP request: every insert failed, the
+    # failure was swallowed below, and no message typed in the chat ever
+    # reached the queue an admin reads.
     try:
         AISafetyEvent.objects.create(
-            request=request,
             user=user if getattr(user, "pk", None) else None,
             rule=rule,
             severity=severity,
@@ -167,4 +226,4 @@ def _record(
             details=details or {},
         )
     except Exception:  # pragma: no cover - never break the caller
-        pass
+        logger.exception("Could not record a safety event (%s)", rule)

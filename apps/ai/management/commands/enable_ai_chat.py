@@ -1,7 +1,10 @@
 """Switch the assistant from rule-based answers to a hosted model.
 
-    setx ANTHROPIC_API_KEY "sk-ant-..."        # once, then reopen the terminal
+    ANTHROPIC_API_KEY=sk-ant-...               # in the environment or .env
     python manage.py enable_ai_chat
+
+The key alone is enough for the defaults; this command is for choosing another
+model or limits, and `--disable` is how to keep the key and not use it.
 
 The key itself is never stored here — only the *name* of the environment
 variable to read it from. A key in the database is a key in every backup.
@@ -11,10 +14,13 @@ import os
 
 from django.core.management.base import BaseCommand
 
+from ...backends import (
+    DEFAULT_KEY_ENV,
+    DEFAULT_MODEL,
+    DEFAULT_TIMEOUT,
+    MIN_OUTPUT_TOKENS,
+)
 from ...models import AIProvider, AIProviderConfig
-
-DEFAULT_MODEL = "claude-opus-5"
-DEFAULT_ENV = "ANTHROPIC_API_KEY"
 
 
 class Command(BaseCommand):
@@ -22,9 +28,9 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--model", default=DEFAULT_MODEL)
-        parser.add_argument("--env", default=DEFAULT_ENV, help="Env var holding the key.")
-        parser.add_argument("--max-tokens", type=int, default=1024)
-        parser.add_argument("--timeout", type=int, default=30)
+        parser.add_argument("--env", default=DEFAULT_KEY_ENV, help="Env var holding the key.")
+        parser.add_argument("--max-tokens", type=int, default=MIN_OUTPUT_TOKENS)
+        parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT)
         parser.add_argument(
             "--disable",
             action="store_true",
@@ -34,6 +40,12 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         if options["disable"]:
             AIProviderConfig.objects.update(is_active=False)
+            # Recorded as a choice, or a key in the environment would switch
+            # the model straight back on.
+            AIProviderConfig.objects.update_or_create(
+                name="rule-based",
+                defaults={"provider": AIProvider.RULE_BASED, "is_active": True},
+            )
             self.stdout.write(self.style.SUCCESS("Assistant is rule-based again."))
             return
 
@@ -47,6 +59,8 @@ class Command(BaseCommand):
                 )
             )
 
+        # Before the new one is switched on: the database allows one active row.
+        AIProviderConfig.objects.update(is_active=False)
         config, _ = AIProviderConfig.objects.update_or_create(
             name="anthropic-chat",
             defaults={
@@ -58,14 +72,11 @@ class Command(BaseCommand):
                 "is_active": True,
             },
         )
-        # Exactly one provider may be active, or `get_chat_backend` would pick
-        # whichever row the database happened to return first.
-        AIProviderConfig.objects.exclude(pk=config.pk).update(is_active=False)
 
         self.stdout.write(
             self.style.SUCCESS(
                 f"Assistant now uses {config.model} via {env_name}.\n"
-                "Facts are still read from the database first; the model only "
-                "phrases them and answers open questions."
+                "Facts about a person are still read from the database; the model "
+                "explains them and answers open questions."
             )
         )

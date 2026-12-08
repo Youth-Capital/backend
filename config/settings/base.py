@@ -306,6 +306,10 @@ REST_FRAMEWORK = {
         "email_resend": "10/hour",
         "candidate_search": "60/min",
         "ai": "30/hour",
+        # Questions put to the assistant. Its own budget: it used to share the
+        # one above with the recommendation lists and with reading the
+        # conversation back, so a dozen questions locked a learner out.
+        "ai_chat": "60/hour",
         # Building a PDF costs real CPU, so the file export gets its own,
         # tighter budget than the 300/min a read endpoint may have.
         "cv_export": "20/min",
@@ -505,6 +509,9 @@ AGE_OF_MAJORITY = env("AGE_OF_MAJORITY")
 # AI provider: RULE_BASED needs no network access and no API key.
 AI_DEFAULT_PROVIDER = env("AI_DEFAULT_PROVIDER", default="RULE_BASED")
 AI_LOG_PROMPT_CONTENT = env.bool("AI_LOG_PROMPT_CONTENT", default=False)
+# With ANTHROPIC_API_KEY set and no provider configured in the admin, the
+# assistant answers through the model. False keeps the key unused.
+AI_USE_KEY_FROM_ENV = env.bool("AI_USE_KEY_FROM_ENV", default=True)
 
 # Recompute knowledge/capital/match synchronously when no broker is configured.
 CELERY_BROKER_URL = env("CELERY_BROKER_URL", default="")

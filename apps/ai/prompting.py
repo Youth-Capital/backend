@@ -139,9 +139,11 @@ def protocol(nonce: str, *, facts: bool = False, question: bool = False,
     ]
     if facts:
         lines.append(
-            f"<facts_{nonce}> holds the only authoritative facts: values read "
-            "from the platform's database for the person you are answering. "
-            "If something is not in it, you do not know it."
+            f"<facts_{nonce}> holds the only authoritative facts about the person "
+            "you are answering and about this platform: values read from its "
+            "database. If something about them or the platform is not in it, you "
+            "do not know it. Field names and codes in it are internal: say what "
+            "they mean in ordinary words, never write them."
         )
     if question:
         lines.append(
@@ -301,6 +303,21 @@ def unsourced_links(output: str, *sources: str) -> list[str]:
             continue
         flagged.append(url)
     return flagged
+
+
+_BOLD = re.compile(r"(?<![\w*])\*\*(\S(?:[^*\n]*\S)?)\*\*(?![\w*])")
+_HEADING = re.compile(r"^#{2,6}[ \t]+", re.MULTILINE)
+_FENCE = re.compile(r"^[ \t]*```\w*[ \t]*\n?", re.MULTILINE)
+
+
+def plain_text(text: str) -> str:
+    """Drop the Markdown the chat would show as stray symbols.
+
+    The instructions ask for plain text; this is for when they are forgotten.
+    Narrow on purpose: `2**3`, `#include` and a `# comment` in a Python example
+    are content, not decoration.
+    """
+    return _HEADING.sub("", _BOLD.sub(r"\1", _FENCE.sub("", text or ""))).strip()
 
 
 class OutputRejected(Exception):

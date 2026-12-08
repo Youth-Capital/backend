@@ -4,8 +4,11 @@ import os
 
 bind = "0.0.0.0:8000"
 workers = int(os.environ.get("GUNICORN_WORKERS", "2"))
-worker_class = "sync"
-threads = 1
+# Threads, because an answer from the assistant is ten seconds of waiting on
+# somebody else's server. With one request per worker, two learners asking at
+# the same moment stopped the whole site for everybody else.
+worker_class = "gthread"
+threads = int(os.environ.get("GUNICORN_THREADS", "8"))
 timeout = int(os.environ.get("GUNICORN_TIMEOUT", "300"))
 graceful_timeout = 30
 keepalive = 5

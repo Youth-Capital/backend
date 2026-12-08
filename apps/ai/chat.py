@@ -10,16 +10,21 @@ already does for match explanations. So "why is my score 87%?" is answered by
 reading the stored breakdown, not by describing what a score usually depends
 on — which is the only way the answer can be trusted or audited.
 
-When an LLM provider is configured it receives the same grounding and is asked
-to *phrase* it. It is never asked to calculate. If the model and the engine
-ever disagreed, the engine is what the employer sees on the candidate list,
-so the engine is what the chat must explain.
+When an LLM provider is configured it receives the same grounding, with the rest
+of the account (see context.py), and answers in its own words. It is never asked
+to calculate. If the model and the engine ever disagreed, the engine is what the
+employer sees on the candidate list, so the engine is what the chat must explain.
+
+Without one, questions about the account are answered from its rows, common
+questions about study and work from advice the client holds in three languages
+(the `guide.*` codes), and anything else with a request to say more.
 """
 
 from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from functools import partial
 from typing import Any, Callable
 
 from apps.common.enums import Role
@@ -45,6 +50,22 @@ class Intent:
     CANDIDATE_EXPLAIN = "CANDIDATE_EXPLAIN"
     VACANCY_STATS = "VACANCY_STATS"
     MATCH_METHOD = "MATCH_METHOD"
+
+    #: A profession or a skill from the catalogue, asked about by name.
+    PROFESSION_ABOUT = "PROFESSION_ABOUT"
+    SKILL_ABOUT = "SKILL_ABOUT"
+
+    #: Common questions with a standing answer. See `GUIDES`.
+    GREETING = "GREETING"
+    THANKS = "THANKS"
+    CV = "CV"
+    INTERVIEW = "INTERVIEW"
+    CHOOSE = "CHOOSE"
+    STUDY = "STUDY"
+    FIRST_JOB = "FIRST_JOB"
+    APPLY = "APPLY"
+    SALARY = "SALARY"
+    PLAN = "PLAN"
 
     #: The catch-all answer: where this person stands, for a question the
     #: classifier could not place.
@@ -91,7 +112,9 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
         "подтвержд", "tasdiq", "verified", "откуда", "qayerdan",
     ),
     Intent.CAPITAL_EXPLAIN: ("капитал", "kapital", "capital", "индекс", "indeks", "index"),
-    Intent.KNOWLEDGE_EXPLAIN: ("знан", "bilim", "knowledge", "тест", "test", "балл знан"),
+    Intent.KNOWLEDGE_EXPLAIN: ("знан", "bilim", "knowledge", "тест", "test", "балл знан",
+        "bilim balli qayerdan",
+    ),
     Intent.GAP: (
         "не хватает", "yetişmayapti", "yetişmaydi", "missing", "gap", "разрыв",
         "чего не", "nima kerak", "what do i need",
@@ -111,7 +134,7 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
         "подтвердить знания", "сдать тест", "пройти тест", "где тест",
         "как подтвердить", "доказать",
         "bilimni tekşiriş", "tasdiqlaş", "test topşiriş",
-        "verify my skills", "prove my skills", "take a test",
+        "verify my skills", "prove my skills", "prove what i know", "take a test",
     ),
     Intent.NEXT_STEP: (
         "что дальше", "nima qilay", "next", "следующий шаг", "keyingi qadam",
@@ -123,7 +146,8 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     Intent.VACANCY_STATS: ("ваканс", "vakansiya", "vacancy", "отклик", "ariza", "application"),
     Intent.MATCH_METHOD: (
-        "как вы счита", "qanday hisoblan", "how do you calculate", "формула",
+        "как вы счита", "qanday hisoblan", "how do you calculate",
+        "how is the score calculated", "формула",
         "formula", "методика", "metodika", "как считается", "как посчитал",
     ),
     # What the platform actually offers. Basic questions that had no answer
@@ -148,7 +172,49 @@ KEYWORDS: dict[str, tuple[str, ...]] = {
     Intent.JOBS: (
         "ваканс", "какие вакансии", "найти работу", "где работать",
         "vakansiya", "işga", "iş topiş",
-        "job", "vacancy", "where can i work",
+        "job", "jobs", "find a job", "vacancy", "where can i work",
+    ),
+    Intent.CV: (
+        "резюме", "cv", "портфолио", "сопроводительн", "rezyume", "portfolio",
+        "resume", "cover letter", "tarjimai hol",
+    ),
+    Intent.INTERVIEW: (
+        "собеседован", "интервью", "suhbatga", "suhbatdan", "interview",
+        "iş suhbati",
+    ),
+    Intent.CHOOSE: (
+        "выбрать профессию", "выбрать специальность", "выбрать карьеру",
+        "какую профессию", "какая профессия", "кем стать", "кем мне стать",
+        "кем работать", "не знаю кем", "не знаю чего хочу",
+        "kasb tanlaş", "qaysi kasb", "kim bölay", "kim böliş",
+        "choose a career", "choose a profession", "which career", "what career",
+    ),
+    Intent.STUDY: (
+        "как учиться", "как лучше учить", "мотивац", "прокрастин", "не успеваю",
+        "концентрац", "сосредоточ", "запомнить", "запоминать", "лень учиться",
+        "подготовиться к экзамену", "готовиться к экзамену", "к экзаменам",
+        "qanday örgan", "motivatsiya", "ulgurmayapman", "eslab qol",
+        "imtihonga", "how to study", "motivation", "procrastinat",
+        "concentrate", "memorize", "prepare for an exam",
+    ),
+    Intent.FIRST_JOB: (
+        "найти работу без опыта", "без опыта", "нет опыта", "первая работа", "первую работу", "стажировк",
+        "подработк", "tajribam yöq", "tajribasiz",
+        "birinçi iş", "amaliyot", "stajirovka",
+        "find a job without experience", "no experience", "without experience", "first job", "internship",
+    ),
+    Intent.APPLY: (
+        "откликнуться", "как откликнут", "отправить отклик", "подать заявку",
+        "ariza topşir", "ariza beriş", "ariza yubor", "how to apply", "apply for",
+    ),
+    Intent.SALARY: (
+        "зарплат", "сколько зарабат", "сколько платят", "оклад",
+        "maoş", "oylik", "qança topadi", "salary", "how much do",
+    ),
+    Intent.PLAN: (
+        "составить план", "создать план", "сделать план", "план развития",
+        "план обучения", "rejasini", "rejamni tuz", "reja tuz", "reja yarat", "öquv reja",
+        "make a plan", "create a plan", "build a plan", "study plan",
     ),
     Intent.HELP: ("помощь", "yordam", "help", "что ты умеешь", "nima qila olasan", "what can you"),
 }
@@ -161,6 +227,8 @@ ROLE_INTENTS = {
         Intent.KNOWLEDGE_EXPLAIN, Intent.GAP, Intent.VERIFY, Intent.NEXT_STEP,
         Intent.PROGRESS, Intent.MATCH_METHOD,
         Intent.PROFESSIONS, Intent.COURSES, Intent.JOBS, Intent.HELP,
+        Intent.CV, Intent.INTERVIEW, Intent.CHOOSE, Intent.STUDY,
+        Intent.FIRST_JOB, Intent.APPLY, Intent.SALARY, Intent.PLAN,
     },
     Role.EMPLOYER: {
         Intent.CANDIDATE_EXPLAIN, Intent.VACANCY_STATS,
@@ -197,14 +265,15 @@ def _phrase_matches(phrase_tokens: list[str], text_tokens: list[str]) -> bool:
     """
     position = 0
     for wanted in phrase_tokens:
-        stem = wanted[:STEM]
+        # One letter more for a long word: five make "interview" and
+        # "internship" the same question.
+        stem = wanted[: STEM + (len(wanted) >= 8)]
         while position < len(text_tokens):
-            # The token has to *start* with the stem, not equal it truncated:
-            # comparing both sides at five characters meant a keyword shorter
-            # than that matched only a word of exactly its own length, so
-            # "kurs" missed "kurslar" and "курс" missed "курсы". For keywords
-            # of five letters or more the two readings are the same.
-            if text_tokens[position].startswith(stem):
+            # A keyword of four letters is a whole word with endings to come:
+            # "тест" has to find "тесты". Shorter ones are matched exactly, or
+            # "не" would find "нет".
+            token = text_tokens[position]
+            if token.startswith(stem) if len(stem) >= 4 else token == stem:
                 position += 1
                 break
             position += 1
@@ -649,7 +718,7 @@ def _student_briefing(user) -> Answer:
         code="briefing.student",
         intent=Intent.BRIEFING,
         facts={
-            "profession": target.name if target else "",
+            "profession": getattr(profile, "target_name", "") or "",
             "readiness": readiness,
             "skills_total": skills.count(),
             "skills_verified": skills.filter(status="VERIFIED").count(),
@@ -665,7 +734,9 @@ def _student_briefing(user) -> Answer:
             "tasks": tasks,
         },
         sources=[{"type": "Dashboard", "screen": "/student/dashboard"}],
-        suggestions=[Intent.GAP, Intent.NEXT_STEP, Intent.MATCH_METHOD],
+        suggestions=[
+            Intent.GAP, Intent.NEXT_STEP, Intent.COURSES, Intent.CV, Intent.INTERVIEW,
+        ],
     )
 
 
@@ -841,7 +912,149 @@ def _help(user) -> Answer:
         code="help.list",
         intent=Intent.HELP,
         facts={"intents": sorted(ROLE_INTENTS.get(user.role, set()) - {Intent.HELP})},
+        suggestions=(
+            [Intent.CANDIDATE_EXPLAIN, Intent.VACANCY_STATS, Intent.MATCH_METHOD]
+            if user.role == Role.EMPLOYER
+            else [Intent.GAP, Intent.NEXT_STEP, Intent.CHOOSE, Intent.CV, Intent.INTERVIEW]
+        ),
     )
+
+
+def _profession_about(user, profession) -> Answer:
+    """What a named profession asks for, beside what this person already has."""
+    from apps.profiles.services import get_skill_gap
+
+    gap = get_skill_gap(user, profession)
+    total = len(gap["matching_skills"] + gap["partial_skills"] + gap["missing_skills"])
+    return Answer(
+        code="profession.about" if total else "profession.no_skills",
+        intent=Intent.PROFESSION_ABOUT,
+        facts={
+            "profession": gap["profession"],
+            "readiness": gap["readiness"],
+            "total_skills": total,
+            "matching": gap["matching_skills"],
+            "partial": gap["partial_skills"],
+            "missing": gap["missing_skills"],
+        },
+        sources=[{"type": "Profession", "id": str(profession.id), "screen": "/student/career"}],
+        suggestions=[Intent.COURSES, Intent.PLAN, Intent.INTERVIEW],
+    )
+
+
+def _skill_about(user, skill) -> Answer:
+    """Where a named skill can be learned and confirmed here."""
+    from apps.assessment.models import Test, TestAttempt
+    from apps.common.enums import ModerationStatus
+    from apps.learning.models import Course, Enrollment
+    from apps.profiles.models import UserSkill
+
+    published = {"status": ModerationStatus.PUBLISHED, "skill_links__skill": skill}
+    enrolled = set(Enrollment.objects.filter(user=user).values_list("course_id", flat=True))
+    taken = set(TestAttempt.objects.filter(user=user).values_list("test_id", flat=True))
+    courses = [
+        {"id": str(c.id), "title": c.title, "skills": [], "enrolled": c.id in enrolled}
+        for c in Course.objects.filter(**published).distinct()[:6]
+    ]
+    tests = [
+        {"id": str(t.id), "title": t.title, "skills": [], "taken": t.id in taken}
+        for t in Test.objects.filter(**published, is_public=True).distinct()[:4]
+    ]
+    own = UserSkill.objects.filter(user=user, skill=skill).first()
+    return Answer(
+        code="skill.about" if courses or tests else "skill.about_empty",
+        intent=Intent.SKILL_ABOUT,
+        facts={
+            "skill": skill.name,
+            "level": own.proficiency if own else 0,
+            "courses": courses,
+            "tests": tests,
+        },
+        sources=[{"type": "Course", "screen": "/student/courses"}],
+        suggestions=[Intent.GAP, Intent.VERIFY],
+    )
+
+
+#: Standing advice: the code the client has words for, where the advice is
+#: carried out, and what people ask next.
+GUIDES: dict[str, tuple[str, str, list[str]]] = {
+    Intent.GREETING: ("guide.greeting", "", [Intent.GAP, Intent.NEXT_STEP, Intent.CHOOSE, Intent.CV]),
+    Intent.THANKS: ("guide.thanks", "", [Intent.NEXT_STEP]),
+    Intent.CV: ("guide.cv", "/student/cv", [Intent.INTERVIEW, Intent.APPLY]),
+    Intent.INTERVIEW: ("guide.interview", "", [Intent.CV, Intent.SALARY]),
+    Intent.CHOOSE: ("guide.choose", "/student/career", [Intent.PROFESSIONS, Intent.SKILL_EXPLAIN]),
+    Intent.STUDY: ("guide.study", "", [Intent.PLAN, Intent.COURSES]),
+    Intent.FIRST_JOB: ("guide.first_job", "/student/jobs", [Intent.CV, Intent.INTERVIEW]),
+    Intent.APPLY: ("guide.apply", "/student/jobs", [Intent.CV, Intent.MATCH_EXPLAIN]),
+    Intent.SALARY: ("guide.salary", "/student/jobs", [Intent.INTERVIEW, Intent.GAP]),
+    Intent.PLAN: ("guide.plan", "/student/plan", [Intent.NEXT_STEP, Intent.GAP]),
+}
+
+
+def _guide(intent: str, user) -> Answer:
+    code, screen, suggestions = GUIDES[intent]
+    if user.role == Role.EMPLOYER:
+        # The advice is written for learners, and so are its next questions.
+        code, screen = f"{code}_employer", ""
+        suggestions = [Intent.CANDIDATE_EXPLAIN, Intent.VACANCY_STATS]
+    return Answer(
+        code=code,
+        intent=intent,
+        sources=[{"type": "Guide", "screen": screen}] if screen else [],
+        suggestions=suggestions,
+    )
+
+
+#: A message that is nothing but manners. Compared with the whole message:
+#: "привет, чего мне не хватает?" is a question that starts politely.
+_GREETINGS = {
+    "привет", "приветик", "здравствуй", "здравствуйте", "салам", "салом", "хай",
+    "добрый", "доброе", "добрая", "день", "утро", "вечер",
+    "salom", "assalomu", "alaykum", "assalom", "xayrli", "kun", "tong",
+    "hello", "hi", "hey", "good", "morning", "afternoon", "evening",
+}
+_THANKS = {
+    "спасибо", "благодарю", "спс", "большое", "огромное", "вам", "тебе",
+    "пока", "до", "свидания",
+    "rahmat", "katta", "sizga", "xayr",
+    "thanks", "thank", "you", "thx", "bye",
+}
+
+
+def _courtesy(text: str) -> str | None:
+    words = set(_tokens(text))
+    if not words:
+        return None
+    if words <= _GREETINGS:
+        return Intent.GREETING
+    if words <= _THANKS:
+        return Intent.THANKS
+    return None
+
+
+#: Intents a named profession or skill overrides. "Какие навыки нужны
+#: аналитику" matches the word for skills and used to be answered with the
+#: reader's own, whatever profession they had asked about.
+_YIELDS_TO_PROFESSION = {
+    Intent.UNKNOWN, Intent.SKILL_EXPLAIN, Intent.GAP, Intent.KNOWLEDGE_EXPLAIN,
+    Intent.CHOOSE,
+}
+_YIELDS_TO_SKILL = {Intent.UNKNOWN, Intent.COURSES, Intent.KNOWLEDGE_EXPLAIN, Intent.VERIFY}
+
+
+def _named_answer(user, text: str, intent: str) -> Answer | None:
+    """The answer about a profession or skill the question names, if it does."""
+    from .context import professions_named, skills_named
+
+    if intent in _YIELDS_TO_PROFESSION:
+        professions = professions_named(text)
+        if professions:
+            return _profession_about(user, professions[0])
+    if intent in _YIELDS_TO_SKILL:
+        skills = skills_named(text)
+        if skills:
+            return _skill_about(user, skills[0])
+    return None
 
 
 HANDLERS: dict[str, Callable[[Any], Answer]] = {
@@ -860,6 +1073,7 @@ HANDLERS: dict[str, Callable[[Any], Answer]] = {
     Intent.VACANCY_STATS: _vacancy_stats,
     Intent.MATCH_METHOD: _match_method,
     Intent.HELP: _help,
+    **{intent: partial(_guide, intent) for intent in GUIDES},
 }
 
 
@@ -891,15 +1105,16 @@ def jsonable(value):
 def answer(user, text: str) -> Answer:
     """Classify, then read. Never invent.
 
-    An unplaced question falls through to a briefing rather than a shrug. Most
-    open questions — "с чего начать", "как у меня дела", "что вообще
-    происходит" — are answered incidentally by an account of where the person
-    stands, and "I did not understand, pick from the list" answers none of
-    them while making the reader do the assistant's job.
+    A question nothing here can place gets `briefing.*`: the client asks what
+    it is about and offers examples. The facts of where the person stands go
+    with it for the model, which has usually answered by then.
     """
-    intent = classify(text, user.role)
+    intent = _courtesy(text) or classify(text, user.role)
+    named = _named_answer(user, text, intent) if user.role == Role.STUDENT else None
     handler = HANDLERS.get(intent)
-    if handler is None:
+    if named is not None:
+        result = named
+    elif handler is None:
         result = (
             _employer_briefing(user)
             if user.role == Role.EMPLOYER

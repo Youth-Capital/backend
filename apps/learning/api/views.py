@@ -509,7 +509,7 @@ class LessonViewSet(viewsets.ModelViewSet):
                 code="question_too_long",
             )
 
-        verdict = check_text(question, user=request.user, request=request)
+        verdict = check_text(question, user=request.user)
         if not verdict.allowed:
             return Response(
                 {
