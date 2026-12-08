@@ -118,7 +118,7 @@ class MyMatchesView(APIView):
         """
         from django.db.models import Q
 
-        from ..languages import recommendable_matches
+        from ..eligibility import recommendable_matches
         from ..relevance import RELEVANT_ENOUGH
 
         limit = min(int(request.query_params.get("limit", 20)), 100)

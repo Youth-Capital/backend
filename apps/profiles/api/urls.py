@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 
 from .views import (
     CustomCareerPathView,
+    MatchScoresView,
     MyEducationViewSet,
     MyProfileView,
     MySkillsViewSet,
@@ -29,6 +30,7 @@ urlpatterns = [
         name="orientation-complete",
     ),
     path("career-path/", CustomCareerPathView.as_view(), name="custom-career-path"),
+    path("match-scores/", MatchScoresView.as_view(), name="match-scores"),
     path("dashboard/", StudentDashboardView.as_view(), name="student-dashboard"),
     path("users/<uuid:user_id>/", PublicProfileView.as_view(), name="public-profile"),
     path("", include(router.urls)),

@@ -324,6 +324,44 @@
       "skills": [
         "english",
         "presentation"
+      ],
+      "purposes": [
+        "work"
+      ]
+    },
+    {
+      "external_id": "learn-korean",
+      "title": "First Step Korean",
+      "summary": "Yonsei University · Koreys alifbosi, talaffuz va kundalik iboralar.",
+      "description": "Yonsei University kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordam beradi.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": true,
+      "category": "languages",
+      "external_url": "https://www.coursera.org/learn/learn-korean",
+      "skills": [
+        "korean"
+      ],
+      "purposes": [
+        "everyday",
+        "study_abroad"
+      ]
+    },
+    {
+      "external_id": "careerdevelopment",
+      "title": "English for Career Development",
+      "summary": "University of Pennsylvania · Iş qidiriş, rezyume va suhbat uçun ingliz tili.",
+      "description": "University of Pennsylvania kursi. Kurs ingliz tilida, Coursera platformasida ötiladi. Sertifikat pullik, Coursera moliyaviy yordam beradi.",
+      "language": "en",
+      "level": "INTERMEDIATE",
+      "is_certified": true,
+      "category": "languages",
+      "external_url": "https://www.coursera.org/learn/careerdevelopment",
+      "skills": [
+        "english"
+      ],
+      "purposes": [
+        "work"
       ]
     }
   ]

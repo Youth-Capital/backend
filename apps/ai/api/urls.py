@@ -10,6 +10,7 @@ from .views import (
     CapabilityView,
     ChatView,
     IntakeView,
+    JobQuestionsView,
     RecommendationViewSet,
     SafetyEventViewSet,
 )
@@ -25,6 +26,7 @@ router.register("safety-events", SafetyEventViewSet, basename="ai-safety-event")
 urlpatterns = [
     path("chat/", ChatView.as_view(), name="chat"),
     path("intake/", IntakeView.as_view(), name="intake"),
+    path("intake/jobs/", JobQuestionsView.as_view(), name="intake-jobs"),
     path("assistant/", AIAssistantView.as_view(), name="assistant"),
     path(
         "assistant/preferences/",

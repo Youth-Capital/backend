@@ -147,6 +147,9 @@ LANGUAGE_LEVELS: dict[str, dict[str, str]] = {
         "b1": "örta",
         "a2": "boşlanğiç",
         "a1": "boşlovçi",
+        "basic": "boşlanğiç",
+        "conversational": "suhbat darajasi",
+        "fluent": "erkin",
     },
     "ru": {
         "native": "родной",
@@ -156,6 +159,9 @@ LANGUAGE_LEVELS: dict[str, dict[str, str]] = {
         "b1": "средний",
         "a2": "базовый",
         "a1": "начальный",
+        "basic": "базовый",
+        "conversational": "разговорный",
+        "fluent": "свободно",
     },
     "en": {
         "native": "native",
@@ -165,6 +171,9 @@ LANGUAGE_LEVELS: dict[str, dict[str, str]] = {
         "b1": "intermediate",
         "a2": "elementary",
         "a1": "beginner",
+        "basic": "basic",
+        "conversational": "conversational",
+        "fluent": "fluent",
     },
 }
 

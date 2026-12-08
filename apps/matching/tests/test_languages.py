@@ -124,17 +124,20 @@ def test_changing_the_answer_takes_effect_without_a_recompute(student, world, ap
     assert "Required" in listed(api, student)
 
 
-def test_finishing_the_interview_scores_the_vacancies_it_opened(student, world):
+def test_finishing_the_interview_scores_the_vacancies_it_opened(student, world, taxonomy):
     session = get_or_start(student)
     session.answers = {
-        "about": "", "education_status": "NONE", "goals": ["FIND_JOB"],
-        "interests": ["languages"], "knows_profession": "NO",
-        "languages": [{"code": "en", "level": "C1"}],
-        "skills": [], "experience_kinds": [], "hours_per_week": "3_7",
+        "status": {"status": "graduate"},
+        "primary_goal": {"primary_goal": "job"},
+        "tasks": {"target_role": str(taxonomy["profession"].id)},
+        "languages": {
+            "languages": {"uz": "fluent", "ru": "none", "en": "fluent"}
+        },
+        "workplace": {},
     }
     session.save()
 
-    complete(session)
+    complete(session, str(taxonomy["profession"].id))
 
     match = MatchResult.objects.get(student=student, vacancy=world["required"])
-    assert "English" in str(match.matched_skills) or "Ingliz" in str(match.matched_skills)
+    assert "Ingliz" in str(match.matched_skills)

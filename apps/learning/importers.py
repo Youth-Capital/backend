@@ -35,6 +35,8 @@ from .providers import (
 )
 
 LANGUAGES = {"uz", "ru", "en"}
+#: What a language course is for, in the intake's codes.
+PURPOSES = {"certificate", "study_abroad", "work", "everyday"}
 
 
 @dataclass
@@ -253,6 +255,10 @@ def import_course(
         defaults["duration_minutes"] = entry["duration_minutes"]
     if "is_certified" in entry:
         defaults["is_certified"] = bool(entry["is_certified"])
+    if isinstance(entry.get("is_free"), bool):
+        defaults["is_free"] = entry["is_free"]
+    if isinstance(entry.get("purposes"), list):
+        defaults["purposes"] = [p for p in entry["purposes"] if p in PURPOSES]
 
     # A partner may name a category from our taxonomy; unknown or absent
     # leaves it for the reviewer rather than filing it wrongly.

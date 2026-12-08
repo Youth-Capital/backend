@@ -470,6 +470,10 @@ class ExternalVacancySerializer(serializers.ModelSerializer):
     #: True or False against the reader's own languages; null when the posting
     #: names none or the reader was never asked.
     languages_met = serializers.SerializerMethodField()
+    #: Sets a condition on age or gender; the jobs page leaves these out.
+    restricts_person = serializers.BooleanField(read_only=True)
+    #: Passes the reader's languages, place and kind of work.
+    fits_me = serializers.SerializerMethodField()
 
     class Meta:
         model = ExternalVacancy
@@ -487,11 +491,23 @@ class ExternalVacancySerializer(serializers.ModelSerializer):
             "note",
             "languages",
             "languages_met",
+            "work_types",
+            "restricts_person",
+            "fits_me",
             "collected_on",
         ]
         read_only_fields = fields
 
-    def get_languages_met(self, vacancy) -> bool | None:
+    def _profile(self):
         request = self.context.get("request")
-        profile = getattr(getattr(request, "user", None), "student_profile", None)
-        return meets_languages(vacancy.languages, getattr(profile, "languages", None))
+        return getattr(getattr(request, "user", None), "student_profile", None)
+
+    def get_languages_met(self, vacancy) -> bool | None:
+        return meets_languages(
+            vacancy.languages, getattr(self._profile(), "languages", None)
+        )
+
+    def get_fits_me(self, vacancy) -> bool:
+        from apps.matching.eligibility import external_fits
+
+        return external_fits(vacancy, self._profile())

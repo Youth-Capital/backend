@@ -37,6 +37,9 @@ PROMPT_VERSION = "v1"
 #: At this level a course on the skill has nothing left to teach.
 KNOWN_SKILL_LEVEL = 80
 
+#: Where courses for the learner's stated goal start, each next one lower.
+GOAL_SCORE = 100
+
 
 # ---------------------------------------------------------------------------
 # Result types
@@ -251,7 +254,10 @@ class RuleBasedAIService(AIService):
 
     # -- recommendations -------------------------------------------------
     def generate_career_recommendations(self, user, limit: int = 5) -> list[Recommendation]:
-        from apps.matching.services import top_professions
+        from apps.matching.services import compute_profession_match, top_professions
+        from apps.taxonomy.models import Profession
+
+        from .intake_result import recommended_profession_slugs
 
         with _logged(
             AIUseCase.CAREER,
@@ -264,10 +270,21 @@ class RuleBasedAIService(AIService):
             interests = (
                 set(profile.interests.values_list("id", flat=True)) if profile else set()
             )
-            return [
-                _profession_recommendation(match, interests)
-                for match in top_professions(user, limit=limit)
-            ]
+            matches = top_professions(user, limit=limit)
+            allowed = recommended_profession_slugs(profile) if profile else None
+            if allowed is not None:
+                # Shared skills alone would offer design to somebody who picked
+                # sales, because both want communication.
+                matches = sorted(
+                    (
+                        compute_profession_match(user, profession)
+                        for profession in Profession.objects.filter(
+                            is_active=True, slug__in=allowed
+                        )
+                    ),
+                    key=lambda match: -match.score,
+                )[:limit]
+            return [_profession_recommendation(match, interests) for match in matches]
 
     def recommend_courses(self, user, limit: int = 5) -> list[Recommendation]:
         """Courses worth this person's time, strongest reason first.
@@ -286,6 +303,8 @@ class RuleBasedAIService(AIService):
         from apps.learning.models import Course, Enrollment
         from apps.profiles.models import UserSkill
         from apps.profiles.services import get_skill_gap
+
+        from .intake_result import goal_courses
 
         with _logged(
             AIUseCase.LEARNING,
@@ -307,6 +326,12 @@ class RuleBasedAIService(AIService):
                     for entry in gap["missing_skills"] + gap["partial_skills"]
                 }
 
+            # A language or a skill they came for outranks everything inferred.
+            goal = {
+                course.id: GOAL_SCORE - position
+                for position, course in enumerate(goal_courses(profile))
+            }
+
             interests = {c.id: c for c in profile.interests.all()}
             owned = {
                 us.skill_id: us
@@ -324,7 +349,7 @@ class RuleBasedAIService(AIService):
                     if not us.skill.category.is_soft_skill
                 }
             )
-            if not (wanted or interests or fields):
+            if not (wanted or interests or fields or goal):
                 return []
 
             enrolled = Enrollment.objects.filter(user=user).values("course_id")
@@ -341,6 +366,9 @@ class RuleBasedAIService(AIService):
                 .prefetch_related("skill_links__skill")
             )
 
+            if goal and profession is None:
+                courses = courses.filter(id__in=goal)
+
             scored: list[Recommendation] = []
             for course in courses:
                 skills = [link.skill for link in course.skill_links.all()]
@@ -355,7 +383,9 @@ class RuleBasedAIService(AIService):
                 )
 
                 data: dict = {"level": course.level}
-                if closes:
+                if course.id in goal:
+                    score, code = max(goal[course.id], 60), "matches_goal"
+                elif closes:
                     # A required skill is worth two preferred ones.
                     score = 40 + sum(
                         20
@@ -379,7 +409,8 @@ class RuleBasedAIService(AIService):
                     continue
 
                 # Proven quality decides between equals.
-                score = min(100, score + round(float(course.rating_avg) * 2))
+                if course.id not in goal:
+                    score = min(100, score + round(float(course.rating_avg) * 2))
                 scored.append(
                     Recommendation(
                         type=RecommendationType.COURSE,
@@ -396,7 +427,7 @@ class RuleBasedAIService(AIService):
 
     def recommend_vacancies(self, user, limit: int = 5) -> list[Recommendation]:
         from apps.jobs.models import Application
-        from apps.matching.languages import recommendable_matches
+        from apps.matching.eligibility import recommendable_matches
         from apps.matching.services import recompute_matches_for_student
 
         with _logged(

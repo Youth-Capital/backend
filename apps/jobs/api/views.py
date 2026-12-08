@@ -126,11 +126,9 @@ class VacancyViewSet(viewsets.ModelViewSet):
             self.request.query_params.get("recommended") == "true"
             and user.role == Role.STUDENT
         ):
-            from apps.matching.languages import vacancies_needing_other_languages
+            from apps.matching.eligibility import ruled_out_vacancies
 
-            queryset = queryset.exclude(
-                id__in=vacancies_needing_other_languages(user)
-            )
+            queryset = queryset.exclude(id__in=ruled_out_vacancies(user))
 
         return queryset.distinct()
 

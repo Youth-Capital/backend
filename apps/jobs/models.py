@@ -568,6 +568,19 @@ class ExternalVacancy(BaseModel):
     #: `level` is left out when the posting names a language and no level.
     languages = models.JSONField(default=list, blank=True)
 
+    #: Which kind of work it is, so a learner heading for that profession can
+    #: be shown it. Null for work the catalogue has no profession for.
+    profession = models.ForeignKey(
+        Profession,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="external_vacancies",
+    )
+    #: Any of part_time, full_time, remote, internship. Empty when the posting
+    #: does not say.
+    work_types = models.JSONField(default=list, blank=True)
+
     #: When the listing was read and judged, not when it was published: that
     #: is the date that tells a reader how stale this card may be.
     collected_on = models.DateField()
@@ -586,3 +599,9 @@ class ExternalVacancy(BaseModel):
 
     def __str__(self) -> str:
         return f"{self.title} ({self.get_source_display()})"
+
+    @property
+    def restricts_person(self) -> bool:
+        from .external import restricts_person
+
+        return restricts_person(self.title, self.schedule, self.pay, self.note)

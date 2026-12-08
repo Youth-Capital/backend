@@ -109,6 +109,11 @@ class Course(BaseModel):
     published_at = models.DateTimeField(null=True, blank=True)
 
     is_certified = models.BooleanField(default=False)
+    #: Null when nobody has checked; only a checked "free" is ever claimed.
+    is_free = models.BooleanField(null=True, blank=True)
+    #: What a language course is good for, in the intake's codes: certificate,
+    #: study_abroad, work, everyday.
+    purposes = models.JSONField(default=list, blank=True)
     enrollment_count = models.PositiveIntegerField(default=0)
     completion_count = models.PositiveIntegerField(default=0)
     rating_avg = models.DecimalField(max_digits=3, decimal_places=2, default=0)

@@ -167,6 +167,11 @@ class StudentProfile(BaseModel):
     orientation = models.JSONField(default=dict, blank=True)
     orientation_completed_at = models.DateTimeField(null=True, blank=True)
 
+    #: What the five-question intake learned that has no column of its own:
+    #: the goal, the branch answers, the path picked at the end. Read it
+    #: through apps/ai/intake_service.intake_object, which adds the columns.
+    intake = models.JSONField(default=dict, blank=True)
+
     onboarding_completed_at = models.DateTimeField(null=True, blank=True)
     diagnostics_completed_at = models.DateTimeField(null=True, blank=True)
 

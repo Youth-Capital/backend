@@ -1,5 +1,5 @@
 {
-  "_comment": "Courses picked for the pilot from Youth_Capital_Pilot_Courses.xlsx; external_id is the sheet's Course ID. Links checked 2026-12-08. Kaggle, Canva, Khan Academy and British Council refuse automated checks and were not confirmed.",
+  "_comment": "Courses picked for the pilot from Youth_Capital_Pilot_Courses.xlsx; external_id is the sheet's Course ID. Links checked 2026-12-08. Kaggle, Canva, Khan Academy and British Council refuse automated checks and were not confirmed. L-entries are not from the sheet: they fill the intake's language and skill branches, links checked the same day.",
   "courses": [
     {
       "external_id": "C02",
@@ -15,7 +15,8 @@
         "git",
         "rest-api",
         "sql"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C03",
@@ -31,7 +32,8 @@
         "python",
         "javascript",
         "git"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C05",
@@ -48,7 +50,8 @@
         "git",
         "teamwork",
         "problem-solving"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C09",
@@ -63,7 +66,8 @@
       "skills": [
         "accounting",
         "critical-thinking"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C11",
@@ -78,7 +82,8 @@
       "skills": [
         "data-analysis",
         "excel"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C12",
@@ -94,7 +99,8 @@
         "problem-solving",
         "critical-thinking",
         "business-model"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C13",
@@ -109,7 +115,8 @@
       "skills": [
         "problem-solving",
         "communication"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C14",
@@ -123,7 +130,8 @@
       "external_url": "https://www.freecodecamp.org/learn/2022/responsive-web-design",
       "skills": [
         "html-css"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C15",
@@ -138,7 +146,8 @@
       "skills": [
         "javascript",
         "problem-solving"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C16",
@@ -154,7 +163,8 @@
         "html-css",
         "javascript",
         "git"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C17",
@@ -170,7 +180,8 @@
         "python",
         "sql",
         "problem-solving"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C18",
@@ -184,7 +195,8 @@
       "external_url": "https://stepik.org/course/58852",
       "skills": [
         "python"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C19",
@@ -198,7 +210,8 @@
       "external_url": "https://java-programming.mooc.fi/part-1",
       "skills": [
         "problem-solving"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C20",
@@ -212,7 +225,8 @@
       "external_url": "https://learn.github.com/skills",
       "skills": [
         "git"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C21",
@@ -226,7 +240,8 @@
       "external_url": "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1",
       "skills": [
         "problem-solving"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C22",
@@ -241,7 +256,8 @@
       "skills": [
         "javascript",
         "rest-api"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C23",
@@ -257,7 +273,8 @@
         "python",
         "sql",
         "data-analysis"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C25",
@@ -272,7 +289,8 @@
       "skills": [
         "power-bi",
         "data-analysis"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C26",
@@ -286,7 +304,8 @@
       "external_url": "https://www.khanacademy.org/computing/computer-programming/sql",
       "skills": [
         "sql"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C28",
@@ -300,7 +319,8 @@
       "external_url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
       "skills": [
         "web-security"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C29",
@@ -314,7 +334,8 @@
       "external_url": "https://www.netacad.com/courses/networking-basics",
       "skills": [
         "networking"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C30",
@@ -329,7 +350,8 @@
       "skills": [
         "sales",
         "accounting"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C32",
@@ -344,7 +366,8 @@
       "skills": [
         "ui-design",
         "smm"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C34",
@@ -359,7 +382,8 @@
       "skills": [
         "analytics-marketing",
         "seo"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C35",
@@ -374,7 +398,8 @@
       "skills": [
         "smm",
         "content-marketing"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C36",
@@ -390,7 +415,8 @@
         "content-marketing",
         "seo",
         "analytics-marketing"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C38",
@@ -405,7 +431,8 @@
       "skills": [
         "seo",
         "content-marketing"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C39",
@@ -420,7 +447,8 @@
       "skills": [
         "sales",
         "communication"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C42",
@@ -436,7 +464,8 @@
         "financial-literacy",
         "accounting",
         "investment-basics"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C47",
@@ -450,12 +479,19 @@
       "external_url": "https://learnenglish.britishcouncil.org/skills",
       "skills": [
         "english"
+      ],
+      "is_free": true,
+      "purposes": [
+        "certificate",
+        "study_abroad",
+        "work",
+        "everyday"
       ]
     },
     {
       "external_id": "C48",
       "title": "Duolingo",
-      "summary": "Duolingo · Ingliz yoki rus tilini har kuni 15 daqiqadan örganiş.",
+      "summary": "Duolingo · Ingliz, rus, koreys, nemis yoki turk tilini har kuni 15 daqiqadan örganiş.",
       "description": "Kurs ingliz tilida. Davomiyligi: kuniga 15 daqiqa. Bepul.",
       "language": "en",
       "level": "BEGINNER",
@@ -464,7 +500,14 @@
       "external_url": "https://www.duolingo.com/courses",
       "skills": [
         "english",
-        "russian"
+        "russian",
+        "korean",
+        "german",
+        "turkish"
+      ],
+      "is_free": true,
+      "purposes": [
+        "everyday"
       ]
     },
     {
@@ -480,7 +523,8 @@
       "skills": [
         "machine-learning",
         "critical-thinking"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C51",
@@ -495,7 +539,8 @@
       "skills": [
         "communication",
         "presentation"
-      ]
+      ],
+      "is_free": true
     },
     {
       "external_id": "C52",
@@ -509,7 +554,185 @@
       "external_url": "https://ibratfarzandlari.uz/ru",
       "skills": [
         "english",
+        "russian",
+        "korean",
+        "german",
+        "turkish",
+        "arabic",
+        "chinese"
+      ],
+      "is_free": true,
+      "purposes": [
+        "everyday",
+        "work"
+      ]
+    },
+    {
+      "external_id": "L01",
+      "title": "IELTS preparation resources",
+      "summary": "IELTS · Imtihonning rasmiy saytidan bepul maşq testlari va tayyorgarlik materiallari.",
+      "description": "Materiallar ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "INTERMEDIATE",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://ielts.org/take-a-test/preparation-resources",
+      "skills": [
+        "english"
+      ],
+      "is_free": true,
+      "purposes": [
+        "certificate",
+        "study_abroad"
+      ]
+    },
+    {
+      "external_id": "L02",
+      "title": "BBC Learning English: Intermediate",
+      "summary": "BBC · Örta daraja uçun ingliz tili: grammatika, luğat va talaffuz, qisqa darslar.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "INTERMEDIATE",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://www.bbc.co.uk/learningenglish/english/course/intermediate",
+      "skills": [
+        "english"
+      ],
+      "is_free": true,
+      "purposes": [
+        "certificate",
+        "study_abroad",
+        "everyday"
+      ]
+    },
+    {
+      "external_id": "L03",
+      "title": "Nicos Weg: German for beginners",
+      "summary": "Deutsche Welle · Nemis tili A1 dan B1 gaça: video hikoya va maşqlar.",
+      "description": "Kurs nemis va ingliz tillarida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://learngerman.dw.com/en/nicos-weg/c-36519789",
+      "skills": [
+        "german"
+      ],
+      "is_free": true,
+      "purposes": [
+        "certificate",
+        "study_abroad",
+        "everyday"
+      ]
+    },
+    {
+      "external_id": "L04",
+      "title": "How to Study Korean",
+      "summary": "HowtoStudyKorean · Koreys tili alifbodan boşlab: grammatika va luğat darslari.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://www.howtostudykorean.com/unit0",
+      "skills": [
+        "korean"
+      ],
+      "is_free": true,
+      "purposes": [
+        "certificate",
+        "study_abroad",
+        "everyday"
+      ]
+    },
+    {
+      "external_id": "L05",
+      "title": "Learn Turkish for free",
+      "summary": "Yunus Emre Enstitüsü · Turk tili boşlanğiç darajadan, onlayn darslar.",
+      "description": "Kurs ingliz va turk tillarida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://turkce.yee.org.tr/en",
+      "skills": [
+        "turkish"
+      ],
+      "is_free": true,
+      "purposes": [
+        "study_abroad",
+        "everyday"
+      ]
+    },
+    {
+      "external_id": "L06",
+      "title": "Loecsen: Learn Russian",
+      "summary": "Loecsen · Rus tilidagi kundalik iboralar audio bilan, boşlovçilar uçun.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://www.loecsen.com/en/learn-russian",
+      "skills": [
         "russian"
+      ],
+      "is_free": true,
+      "purposes": [
+        "everyday"
+      ]
+    },
+    {
+      "external_id": "L07",
+      "title": "Beginning Graphic Design",
+      "summary": "LearnFree · Grafik dizayn asoslari: rang, şrift, kompozitsiya va logotip.",
+      "description": "Kurs ingliz tilida. Davomiyligi: bir neça soat. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "design",
+      "external_url": "https://www.learnfree.org/series/beginning-graphic-design",
+      "skills": [
+        "ui-design"
+      ],
+      "is_free": true
+    },
+    {
+      "external_id": "L08",
+      "title": "Microsoft Office tutorials",
+      "summary": "LearnFree · Word, Excel va PowerPoint noldan, qisqa amaliy darslar.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "data",
+      "external_url": "https://www.learnfree.org/explore/microsoft-office-tutorials",
+      "skills": [
+        "excel"
+      ],
+      "is_free": true
+    },
+    {
+      "external_id": "L09",
+      "title": "Loecsen",
+      "summary": "Loecsen · 50 ga yaqin tildagi kundalik iboralar audio bilan, noldan.",
+      "description": "Kurs ingliz tilida. Davomiyligi: öz sur'atingizda. Bepul.",
+      "language": "en",
+      "level": "BEGINNER",
+      "is_certified": false,
+      "category": "languages",
+      "external_url": "https://www.loecsen.com/en",
+      "skills": [
+        "korean",
+        "german",
+        "turkish",
+        "arabic",
+        "chinese"
+      ],
+      "is_free": true,
+      "purposes": [
+        "everyday"
       ]
     }
   ]

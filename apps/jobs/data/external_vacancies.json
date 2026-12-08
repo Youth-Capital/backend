@@ -9,7 +9,11 @@
     "pay": "от 4 млн",
     "fit": "FITS",
     "note": "Опыт не нужен. Нужен русский язык.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -21,7 +25,11 @@
     "pay": "2–8 млн (сдельно)",
     "fit": "FITS",
     "note": "18–28 лет. Опыт не указан.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -33,7 +41,11 @@
     "pay": "6 млн",
     "fit": "FITS",
     "note": "Гибкий график для студентов, бесплатное обучение. Работа в полях, по домам.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -45,7 +57,12 @@
     "pay": "3–6 млн + KPI",
     "fit": "FITS",
     "note": "Без опыта тоже рассматривают. Нужен amoCRM.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "part_time",
+      "full_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -57,7 +74,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "Опыт не нужен. 4 места, 20–40 лет.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -69,7 +90,10 @@
     "pay": "около 300 тыс за смену",
     "fit": "FITS",
     "note": "18+. Нужен Android.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -81,7 +105,10 @@
     "pay": "3–6 млн",
     "fit": "FITS",
     "note": "16–25 лет, опыт не нужен, бесплатное обучение. Нужен русский.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "HABR",
@@ -93,7 +120,13 @@
     "pay": "Не оплачивается",
     "fit": "FITS",
     "note": "Без опыта, образование не важно. Стажировка ради портфолио.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "software-developer",
+    "work_types": [
+      "part_time",
+      "remote",
+      "internship"
+    ]
   },
   {
     "source": "CLOZ",
@@ -105,7 +138,13 @@
     "pay": "3,5–8 млн со второго месяца",
     "fit": "CAVEATS",
     "note": "Опыт не нужен, но смена полная. Нужны узбекский и русский.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time",
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "CLOZ",
@@ -117,7 +156,12 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Берут студентов и без опыта, но смена длинная.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "office-administrator",
+    "work_types": [
+      "part_time",
+      "full_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -129,7 +173,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Коммерческий опыт не требуется, берут студентов последнего курса — но нужен последний курс или высшее, и это полная занятость. Самая сильная IT-позиция для junior за неделю.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "cybersecurity-specialist",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -141,7 +189,12 @@
     "pay": "По договорённости",
     "fit": "CAVEATS",
     "note": "Python (aiogram) либо Node и React. Нужно портфолио ботов, оплата не названа.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "software-developer",
+    "work_types": [
+      "part_time",
+      "remote"
+    ]
   },
   {
     "source": "CLOZ",
@@ -153,7 +206,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Опыт не указан, но нужно портфолио и полная занятость.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "ux-ui-designer",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "OLX",
@@ -177,7 +234,11 @@
     "pay": "2,8–3 млн",
     "fit": "CAVEATS",
     "note": "Работодатель не назван — уточнять при звонке.",
-    "collected_on": "2026-11-13"
+    "collected_on": "2026-11-13",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -189,7 +250,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -201,7 +266,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -213,7 +282,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -225,7 +298,10 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -237,7 +313,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "office-administrator",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -249,7 +329,10 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -261,7 +344,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "Нужны русский и казахский.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -273,7 +360,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -285,7 +376,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "software-developer",
+    "work_types": [
+      "remote"
+    ]
   },
   {
     "source": "CLOZ",
@@ -297,7 +392,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -309,7 +408,8 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher"
   },
   {
     "source": "CLOZ",
@@ -321,7 +421,8 @@
     "pay": "",
     "fit": "FITS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher"
   },
   {
     "source": "CLOZ",
@@ -333,7 +434,8 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Нужен английский B2.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "customer-support-specialist"
   },
   {
     "source": "CLOZ",
@@ -345,7 +447,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -357,7 +463,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Нужен год опыта.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -369,7 +479,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Полный день.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -381,7 +495,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Полный день.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "CLOZ",
@@ -405,7 +523,8 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Только девушки.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "sales-manager"
   },
   {
     "source": "CLOZ",
@@ -417,7 +536,12 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Нужен уровень B2+.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time",
+      "remote"
+    ]
   },
   {
     "source": "OLX",
@@ -429,7 +553,12 @@
     "pay": "100–200 у.е.",
     "fit": "FITS",
     "note": "Опыт не требуется. Практика на реальном проекте, перспектива инкубации в IT Park.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "software-developer",
+    "work_types": [
+      "part_time",
+      "remote"
+    ]
   },
   {
     "source": "OLX",
@@ -441,7 +570,12 @@
     "pay": "2–6 млн",
     "fit": "FITS",
     "note": "Опыт приветствуется, но не обязателен. Нужен русский, английский — плюс.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "part_time",
+      "remote"
+    ]
   },
   {
     "source": "OLX",
@@ -453,7 +587,11 @@
     "pay": "4–15 млн",
     "fit": "FITS",
     "note": "Диплом не требуется, сертификат или SAT Math 750+ — плюс. Нужны русский и узбекский, свой ноутбук.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -465,7 +603,11 @@
     "pay": "250 тыс – 2,5 млн",
     "fit": "FITS",
     "note": "Требования и опыт не указаны — уточнять по телефону.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -477,7 +619,11 @@
     "pay": "1,5–8 млн",
     "fit": "FITS",
     "note": "Всему обучим, оплата проезда и обучения. Вилка широкая — уточните, сколько фикс и сколько процент.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -489,7 +635,10 @@
     "pay": "7–15 млн (заявлено)",
     "fit": "FITS",
     "note": "Без опыта, обучение, форма и сумка бесплатно.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -501,7 +650,10 @@
     "pay": "",
     "fit": "FITS",
     "note": "Нужен свой транспорт — скутер или мопед. Регистрация онлайн.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -525,7 +677,10 @@
     "pay": "500 тыс – 3 млн",
     "fit": "FITS",
     "note": "Ищут парней. Сезонная работа на декабрь.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -537,7 +692,11 @@
     "pay": "3–10 млн и бонус",
     "fit": "CAVEATS",
     "note": "Берут со второго курса, но просят год опыта и возраст 20+.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -549,7 +708,10 @@
     "pay": "5–7 млн",
     "fit": "CAVEATS",
     "note": "Смена удобная, но требуется опыт работы в фастфуде.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -561,7 +723,10 @@
     "pay": "300 у.е.",
     "fit": "CAVEATS",
     "note": "Диплом не нужен и студентов приветствуют, но смена полная и требуется английский C1.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "OLX",
@@ -573,7 +738,10 @@
     "pay": "200 тыс за каждого приведённого ученика",
     "fit": "CAVEATS",
     "note": "Оплата только сдельная, фикса нет.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "OLX",
@@ -585,7 +753,12 @@
     "pay": "2–10 млн",
     "fit": "CAVEATS",
     "note": "Нужен опыт с детьми и уровень B2. Берут только девушек 21–35.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time",
+      "remote"
+    ]
   },
   {
     "source": "OLX",
@@ -597,7 +770,12 @@
     "pay": "250–700 тыс",
     "fit": "CAVEATS",
     "note": "Требуется IELTS 7.0.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "teacher",
+    "work_types": [
+      "part_time",
+      "remote"
+    ]
   },
   {
     "source": "HABR",
@@ -609,7 +787,13 @@
     "pay": "Не оплачивается",
     "fit": "FITS",
     "note": "Образование и локация не важны, опыт не требуется. Нужны базовые HTML, CSS, JS и Git.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "frontend-developer",
+    "work_types": [
+      "part_time",
+      "remote",
+      "internship"
+    ]
   },
   {
     "source": "HABR",
@@ -621,7 +805,13 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Офис в Москве — уточните, берут ли из Узбекистана.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "software-developer",
+    "work_types": [
+      "part_time",
+      "remote",
+      "internship"
+    ]
   },
   {
     "source": "HABR",
@@ -633,7 +823,13 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Офис в Москве — уточните, берут ли из Узбекистана.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "software-developer",
+    "work_types": [
+      "part_time",
+      "remote",
+      "internship"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -645,7 +841,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "Объявление опубликовано в канале @unilance.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "software-developer",
+    "work_types": [
+      "internship"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -657,7 +857,11 @@
     "pay": "",
     "fit": "FITS",
     "note": "Объявление опубликовано в канале @unilance.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "data-analyst",
+    "work_types": [
+      "internship"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -669,7 +873,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Без оплаты. Объявление опубликовано в канале @unilance.",
-    "collected_on": "2026-11-06"
+    "collected_on": "2026-11-06",
+    "profession": "software-developer",
+    "work_types": [
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -691,6 +899,11 @@
         "code": "ru",
         "level": "C2"
       }
+    ],
+    "profession": "data-analyst",
+    "work_types": [
+      "full_time",
+      "internship"
     ]
   },
   {
@@ -703,7 +916,10 @@
     "pay": "от 4 000 000 до 6 000 000 сум на руки",
     "fit": "CAVEATS",
     "note": "Установка и настройка систем «умный дом» (Home Assistant, Zigbee) у клиентов. Нужны основы Python и Linux.",
-    "collected_on": "2026-12-08"
+    "collected_on": "2026-12-08",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -721,6 +937,11 @@
         "code": "ru",
         "level": "C2"
       }
+    ],
+    "profession": "software-developer",
+    "work_types": [
+      "full_time",
+      "internship"
     ]
   },
   {
@@ -743,6 +964,10 @@
         "code": "en",
         "level": "A1"
       }
+    ],
+    "profession": "office-administrator",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -755,7 +980,11 @@
     "pay": "от 5 000 000 сум на руки",
     "fit": "CAVEATS",
     "note": "Дополнительные занятия по веб-разработке и помощь школьникам. Нужны HTML, CSS, JavaScript.",
-    "collected_on": "2026-12-08"
+    "collected_on": "2026-12-08",
+    "profession": "teacher",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -773,6 +1002,10 @@
         "code": "en",
         "level": "C1"
       }
+    ],
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -785,7 +1018,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Продажа сайтов и приложений малому бизнесу по готовой базе клиентов.",
-    "collected_on": "2026-12-08"
+    "collected_on": "2026-12-08",
+    "profession": "sales-manager",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -797,7 +1034,10 @@
     "pay": "до 5 000 000 сум на руки",
     "fit": "CAVEATS",
     "note": "Пеший сбор и проверка данных для карт 2ГИС. Обучают с нуля.",
-    "collected_on": "2026-12-08"
+    "collected_on": "2026-12-08",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -815,6 +1055,10 @@
         "code": "ru",
         "level": "C1"
       }
+    ],
+    "profession": "ux-ui-designer",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -837,6 +1081,10 @@
         "code": "ru",
         "level": "C2"
       }
+    ],
+    "profession": "sales-manager",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -849,7 +1097,12 @@
     "pay": "от 200 до 500 $",
     "fit": "CAVEATS",
     "note": "Стажировка на реальных проектах. Нужны уверенные HTML, CSS, JavaScript и небольшой проект на Vue или Nuxt. Контакт для отклика — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "frontend-developer",
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -867,6 +1120,10 @@
         "code": "en",
         "level": "A2"
       }
+    ],
+    "profession": "frontend-developer",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -879,7 +1136,11 @@
     "pay": "от 2 000 000 до 8 000 000 сум",
     "fit": "FITS",
     "note": "Преподавание компьютерной грамотности и основ веб-разработки. Время согласуют под расписание уроков. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "teacher",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -891,7 +1152,10 @@
     "pay": "от 200 $",
     "fit": "CAVEATS",
     "note": "Сборка и настройка дронов, участие в исследовательских проектах. Пригодятся Python, C++, ArduPilot. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -903,7 +1167,10 @@
     "pay": "от 500 $",
     "fit": "CAVEATS",
     "note": "Внедрение медицинской информационной системы в клиниках, 2 места. Пригодится Odoo. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -915,7 +1182,11 @@
     "pay": "от 2 000 000 до 3 500 000 сум",
     "fit": "FITS",
     "note": "Помощник на занятиях по робототехнике для детей. Неполный день, можно совмещать с учёбой. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "teacher",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -932,6 +1203,10 @@
       {
         "code": "ru"
       }
+    ],
+    "profession": "teacher",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -944,7 +1219,11 @@
     "pay": "от 5 до 7 $",
     "fit": "CAVEATS",
     "note": "Тестирование, работа в офисе. Оплата в посте указана как $5–7 — вероятно, за час, уточните у работодателя.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "software-developer",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -956,7 +1235,11 @@
     "pay": "от 200 $",
     "fit": "CAVEATS",
     "note": "Дизайнер в типографии. Нужны CorelDRAW, Illustrator, Photoshop. К окладу — KPI, обед за счёт компании. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "ux-ui-designer",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -976,6 +1259,10 @@
       {
         "code": "ru"
       }
+    ],
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -994,6 +1281,10 @@
         "code": "en",
         "level": "B1"
       }
+    ],
+    "profession": "software-developer",
+    "work_types": [
+      "part_time"
     ]
   },
   {
@@ -1012,6 +1303,10 @@
         "code": "ru",
         "level": "C1"
       }
+    ],
+    "profession": "accountant",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -1033,6 +1328,10 @@
         "code": "ru",
         "level": "C1"
       }
+    ],
+    "profession": "accountant",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -1045,7 +1344,11 @@
     "pay": "",
     "fit": "CAVEATS",
     "note": "Анализ P&L, движения денег и баланса компаний-клиентов, постановка управленческого учёта.",
-    "collected_on": "2026-12-08"
+    "collected_on": "2026-12-08",
+    "profession": "accountant",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1057,7 +1360,12 @@
     "pay": "от 3 000 000 до 4 000 000 сум (до налогов)",
     "fit": "CAVEATS",
     "note": "Обучение B2B-продажам и работе с партнёрами с переходом на самостоятельную работу.",
-    "collected_on": "2026-12-08"
+    "collected_on": "2026-12-08",
+    "profession": "sales-manager",
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1069,7 +1377,11 @@
     "pay": "от 5 000 000 сум (до налогов)",
     "fit": "CAVEATS",
     "note": "Помощь маркетологу онлайн-школы: контент, реклама, запуск кампаний. Обучают.",
-    "collected_on": "2026-12-08"
+    "collected_on": "2026-12-08",
+    "profession": "digital-marketer",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -1081,7 +1393,12 @@
     "pay": "Оплачиваемая стажировка",
     "fit": "CAVEATS",
     "note": "Оплачиваемая стажировка: создание контента. Подойдёт выпускникам курсов SMM и таргета. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "smm-specialist",
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -1093,7 +1410,11 @@
     "pay": "от 1 000 000 до 2 000 000 сум + KPI",
     "fit": "FITS",
     "note": "Звонки заинтересованным клиентам и продажа IT-услуг. Небольшой оклад плюс KPI. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "sales-manager",
+    "work_types": [
+      "part_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -1105,7 +1426,11 @@
     "pay": "от 4 000 000 до 12 000 000 сум",
     "fit": "CAVEATS",
     "note": "Продажи с высоким процентом бонусов, обед 50/50. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "sales-manager",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -1117,7 +1442,11 @@
     "pay": "от 3 500 000 до 4 000 000 сум",
     "fit": "CAVEATS",
     "note": "Встреча пациентов, запись в CRM, приём оплаты в стоматологии. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "office-administrator",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "TELEGRAM",
@@ -1134,6 +1463,10 @@
       {
         "code": "ru"
       }
+    ],
+    "profession": "smm-specialist",
+    "work_types": [
+      "full_time"
     ]
   },
   {
@@ -1146,7 +1479,11 @@
     "pay": "от 5 000 000 до 6 000 000 сум",
     "fit": "CAVEATS",
     "note": "Съёмка на телефон и ведение соцсетей компании вентиляционных систем. Контакт — в посте.",
-    "collected_on": "2026-11-16"
+    "collected_on": "2026-11-16",
+    "profession": "smm-specialist",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1165,7 +1502,11 @@
         "level": "C2"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "software-developer",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1188,7 +1529,13 @@
         "level": "C1"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "frontend-developer",
+    "work_types": [
+      "full_time",
+      "remote",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1210,7 +1557,11 @@
         "code": "en"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1233,7 +1584,12 @@
         "level": "C2"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "office-administrator",
+    "work_types": [
+      "part_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1260,7 +1616,10 @@
         "level": "C1"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1283,7 +1642,10 @@
         "level": "C1"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1302,7 +1664,11 @@
         "level": "C2"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "work_types": [
+      "full_time",
+      "remote"
+    ]
   },
   {
     "source": "HH",
@@ -1325,7 +1691,11 @@
         "level": "C2"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "office-administrator",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1338,7 +1708,12 @@
     "fit": "CAVEATS",
     "note": "Ведение CRM, отчёты по продажам, коммерческие предложения. Берут студентов последнего курса.",
     "collected_on": "2026-11-16",
-    "is_active": false
+    "is_active": false,
+    "profession": "sales-manager",
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1365,7 +1740,11 @@
         "level": "B2"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1388,7 +1767,10 @@
         "level": "C2"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1401,7 +1783,12 @@
     "fit": "CAVEATS",
     "note": "Привлечение корпоративных клиентов на платформу Semeto. Берут студентов и начинающих.",
     "collected_on": "2026-11-16",
-    "is_active": false
+    "is_active": false,
+    "profession": "sales-manager",
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1414,7 +1801,11 @@
     "fit": "CAVEATS",
     "note": "Анализ продаж, возвратов и остатков магазинов DNS. Нужен Excel.",
     "collected_on": "2026-11-16",
-    "is_active": false
+    "is_active": false,
+    "profession": "data-analyst",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1437,7 +1828,11 @@
         "level": "C1"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "office-administrator",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1455,7 +1850,12 @@
         "code": "en"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "office-administrator",
+    "work_types": [
+      "part_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1473,7 +1873,11 @@
         "code": "en"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1486,7 +1890,11 @@
     "fit": "CAVEATS",
     "note": "Онлайн-консультации и заказы на Uzum для розничной сети.",
     "collected_on": "2026-11-16",
-    "is_active": false
+    "is_active": false,
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1509,7 +1917,11 @@
         "level": "C1"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1522,7 +1934,11 @@
     "fit": "CAVEATS",
     "note": "Подключение магазинов к рассрочке Alif.",
     "collected_on": "2026-11-16",
-    "is_active": false
+    "is_active": false,
+    "profession": "customer-support-specialist",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1535,7 +1951,12 @@
     "fit": "CAVEATS",
     "note": "Помощь директору нескольких компаний и участие в запуске новых проектов.",
     "collected_on": "2026-11-16",
-    "is_active": false
+    "is_active": false,
+    "profession": "office-administrator",
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1558,7 +1979,11 @@
         "level": "C1"
       }
     ],
-    "is_active": false
+    "is_active": false,
+    "profession": "sales-manager",
+    "work_types": [
+      "full_time"
+    ]
   },
   {
     "source": "HH",
@@ -1571,7 +1996,12 @@
     "fit": "CAVEATS",
     "note": "Обучение на руководителя отдела продаж в компании-разработчике.",
     "collected_on": "2026-11-16",
-    "is_active": false
+    "is_active": false,
+    "profession": "sales-manager",
+    "work_types": [
+      "full_time",
+      "internship"
+    ]
   },
   {
     "source": "HH",
@@ -1584,6 +2014,10 @@
     "fit": "CAVEATS",
     "note": "Excel, отчёты и документы, помощь в организации работы команды.",
     "collected_on": "2026-11-16",
-    "is_active": false
+    "is_active": false,
+    "profession": "office-administrator",
+    "work_types": [
+      "full_time"
+    ]
   }
 ]

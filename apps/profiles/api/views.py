@@ -366,6 +366,9 @@ class StudentDashboardView(APIView):
         intake_completed = IntakeSession.objects.filter(
             user=user, status=IntakeStatus.COMPLETED
         ).exists()
+        from apps.matching.eligibility import suitable_openings
+
+        intake = (profile.intake if profile else None) or {}
         intake_started = IntakeSession.objects.filter(
             user=user, status=IntakeStatus.IN_PROGRESS
         ).exists()
@@ -388,6 +391,13 @@ class StudentDashboardView(APIView):
                 }
                 if profile and profile.target_name
                 else None,
+                # What the intake ended on: a course for somebody who came for
+                # a language or a skill, who has no profession to be shown.
+                "goal": intake.get("primary_goal"),
+                "path": intake.get("pick"),
+                "openings": suitable_openings(user)
+                if intake.get("primary_goal") == "job"
+                else [],
                 "career_progress": career_progress,
                 "stats": {
                     "profile_completion": profile.profile_completion if profile else 0,
@@ -445,6 +455,19 @@ class StudentDashboardView(APIView):
                 ],
             }
         )
+
+
+@extend_schema(tags=["profile"])
+class MatchScoresView(APIView):
+    """Whether to show this learner match percentages yet."""
+
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    @extend_schema(responses={200: dict})
+    def get(self, request):
+        from ..services import match_scores_ready
+
+        return Response({"ready": match_scores_ready(request.user)})
 
 
 @extend_schema(tags=["profile"])

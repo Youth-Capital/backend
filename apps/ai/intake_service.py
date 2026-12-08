@@ -1,433 +1,589 @@
-"""Running an intake interview and turning it into a profile.
+"""Running the intake and turning its answers into a profile.
 
-The write step is deliberately conservative. Everything a person types about
-themselves lands as **self-declared** evidence (0.35 confidence), never as
-anything stronger — an interview is a claim, not a demonstration. What it buys
-is a starting point: a target profession, a first skill list, and enough
-context for the plan and the recommender to say something specific instead of
-greeting an empty dashboard.
+Two steps on purpose. The last answer *applies* the intake: the profile is
+written, because the three options on the result screen are worked out from
+it. Picking one of them *completes* it, and only then is onboarding over —
+somebody who closes the tab on the result screen comes back to it, not to a
+dashboard with nothing chosen.
+
+What a person says about themselves is self-declared evidence and never
+anything stronger: an answer is a claim, not a demonstration.
 """
 
 from __future__ import annotations
 
+from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 
 from apps.common.enums import EvidenceSource
 from apps.common.spoken_languages import LANGUAGE_LEVEL_SCORES, LANGUAGE_SKILL_SLUGS
-from apps.experience.models import ExperienceType
 from apps.profiles.models import (
-    Education,
     EducationStatus,
+    EmploymentStatus,
     StudentProfile,
     WeeklyHours,
 )
-from apps.taxonomy.models import Profession, Skill, SkillCategory
+from apps.taxonomy.models import Profession, Region, Skill, SkillCategory
 
 from .intake import (
     BY_ID,
+    GOAL_EXPLORE,
+    GOAL_JOB,
+    GOAL_LANGUAGE,
+    GOAL_SKILL,
+    LANGUAGE_ROWS,
+    PROFESSION,
+    REGION,
+    TASHKENT,
+    VERSION,
     InterviewState,
     question_payload,
     validate_answer,
 )
-from .models import IntakeSession, IntakeStatus
+from .intake_result import build_options, interest_slugs
+from .models import AIRecommendation, IntakeSession, IntakeStatus
 
-#: Interview answer → profile column. Only statuses the profile actually has.
-EDUCATION_MAP = {
-    "SCHOOL": EducationStatus.SCHOOL,
-    "COLLEGE": EducationStatus.COLLEGE,
-    "UNIVERSITY": EducationStatus.UNIVERSITY,
-    "GRADUATE": EducationStatus.GRADUATE,
-    "NONE": EducationStatus.NONE,
+#: "working" is not here: it says nothing about education.
+EDUCATION = {
+    "school": EducationStatus.SCHOOL,
+    "college": EducationStatus.COLLEGE,
+    "university": EducationStatus.UNIVERSITY,
+    "graduate": EducationStatus.GRADUATE,
+    "not_studying": EducationStatus.NONE,
 }
 
-#: Still studying, as opposed to finished or never started. Decides whether the
-#: education record the interview writes is marked as current.
-STUDYING_NOW = frozenset(
-    {EducationStatus.SCHOOL, EducationStatus.COLLEGE, EducationStatus.UNIVERSITY}
+HOURS = {
+    "lt3": WeeklyHours.UNDER_3,
+    "3_7": WeeklyHours.THREE_TO_7,
+    "8_15": WeeklyHours.EIGHT_TO_15,
+    "gt15": WeeklyHours.OVER_15,
+}
+
+#: The goal in the codes `profile.goals` has held since before this version.
+PROFILE_GOAL = {
+    GOAL_LANGUAGE: "LEARN_NEW",
+    GOAL_SKILL: "LEARN_NEW",
+    GOAL_JOB: "FIND_JOB",
+    GOAL_EXPLORE: "CHOOSE_CAREER",
+}
+
+#: Answers with no profile column of their own, kept in `profile.intake`.
+#: `target_role` is what they named; `target_profession` is what they picked.
+KEPT = (
+    "primary_goal",
+    "target_language",
+    "target_language_other",
+    "target_language_level",
+    "language_purpose",
+    "skill_area",
+    "skill_area_other",
+    "skill_start_level",
+    "task_preferences",
+    "target_role",
+    "can_commute_tashkent",
+    "work_types",
 )
 
-#: The interview's experience answers, in the words the experience table uses.
-#:
-#: Translated here rather than by every reader: "a job" and "a certificate" are
-#: this question's names for what the rest of the product calls WORK and
-#: ACHIEVEMENT. "None" maps to nothing, because it is the absence of all of
-#: them rather than a kind of its own.
-DECLARED_EXPERIENCE = {
-    "JOB": ExperienceType.WORK,
-    "INTERNSHIP": ExperienceType.INTERNSHIP,
-    "PROJECT": ExperienceType.PROJECT,
-    "FREELANCE": ExperienceType.FREELANCE,
-    "VOLUNTEER": ExperienceType.VOLUNTEER,
-    "HACKATHON": ExperienceType.HACKATHON,
-    "COMPETITION": ExperienceType.COMPETITION,
-    "CERTIFICATE": ExperienceType.ACHIEVEMENT,
-}
+#: Asked when the jobs page is first opened, unless sign-up already did.
+ASKED_WITH_JOBS = ("languages", "workplace")
 
-#: The orientation survey's areas, as the interest categories this interview
-#: would otherwise ask for a second time.
-#:
-#: Four of the survey's eleven areas — science, engineering, medicine,
-#: education — have no category on this side. Somebody who picked only those
-#: is asked after all, which is right: nothing this question would learn has
-#: been learned yet.
-ORIENTATION_INTERESTS = {
-    "IT": "technology",
-    "BUSINESS": "business",
-    "DESIGN": "design",
-    "MARKETING": "marketing",
-    "FINANCE": "finance",
-    "MANAGEMENT": "business",
-    "SOCIAL": "civic",
-}
-
-#: The survey's goal for the year, as this interview's goal code.
-ORIENTATION_GOAL = {
-    "NEW_SKILL": "LEARN_NEW",
-    "JOB": "FIND_JOB",
-    "OWN_PROJECT": "EXPERIENCE",
-    "STUDY": "LEARN_NEW",
-    "FIND_DIRECTION": "CHOOSE_CAREER",
-    "EARN": "FIND_JOB",
+#: Survey and first-version goals that mean one of the four goals here. The
+#: ones that could mean several are left out, and the question is asked.
+KNOWN_GOAL = {
+    "JOB": GOAL_JOB,
+    "EARN": GOAL_JOB,
+    "FIND_JOB": GOAL_JOB,
+    "INTERNSHIP": GOAL_JOB,
+    "FIND_DIRECTION": GOAL_EXPLORE,
+    "CHOOSE_CAREER": GOAL_EXPLORE,
 }
 
 
-def answers_from_orientation(profile) -> dict:
-    """What the survey has already been told, written as interview answers.
+# ---------------------------------------------------------------------------
+# Never re-ask
+# ---------------------------------------------------------------------------
+def coarse_level(level: str) -> str:
+    """A stored language level as one of the four the intake offers."""
+    score = LANGUAGE_LEVEL_SCORES.get(level, 0)
+    if score >= LANGUAGE_LEVEL_SCORES["C1"]:
+        return "fluent"
+    if score >= LANGUAGE_LEVEL_SCORES["B1"]:
+        return "conversational"
+    return "basic" if score else "none"
 
-    A new learner answers the orientation survey and then, minutes later, was
-    asked by this interview what interests them and what they want from the
-    year — both of which they had just said. Seeding the session with those
-    answers is the whole of not asking twice: the questions are already
-    answered, so the interview walks past them, the progress count stays
-    honest, and `complete()` writes them like any other answer.
+
+def known_answers(profile, earlier: dict | None = None) -> dict:
+    """What the learner has already told the platform, as answers here.
+
+    `earlier` holds the answers of an unfinished interview from before this
+    version. Somebody half-way through the old one is not started over.
     """
-    reading = getattr(profile, "orientation", None) or {}
-    seeded: dict = {}
+    earlier = earlier or {}
+    known: dict = {}
+    if profile is None:
+        return known
 
-    interests = [
-        ORIENTATION_INTERESTS[code]
-        for code in reading.get("interests") or []
-        if code in ORIENTATION_INTERESTS
+    status = earlier.get("education_status")
+    if not status and profile.education_status != EducationStatus.NONE:
+        status = profile.education_status
+    for code, value in EDUCATION.items():
+        if value == status:
+            known["status"] = {"status": code}
+            if code == "university" and profile.study_year:
+                known["status"]["study_year"] = _year_code(profile.study_year)
+
+    said = earlier.get("goals") or [
+        (profile.orientation or {}).get("near_term_goal") or ""
     ]
-    if interests:
-        # Deduplicated with the order kept: management and business are one
-        # category here, and picking both must not store it twice.
-        seeded["interests"] = list(dict.fromkeys(interests))
+    goals = {KNOWN_GOAL.get(code) for code in said}
+    if len(goals) == 1 and None not in goals:
+        known["primary_goal"] = {"primary_goal": goals.pop()}
 
-    goal = ORIENTATION_GOAL.get(reading.get("near_term_goal"))
-    if goal:
-        seeded["goals"] = [goal]
+    if earlier.get("target_profession"):
+        known["tasks"] = {"target_role": earlier["target_profession"]}
 
-    return seeded
+    rows = {
+        entry["code"]: coarse_level(entry.get("level", ""))
+        for entry in earlier.get("languages") or profile.languages or []
+        if isinstance(entry, dict) and entry.get("code") in LANGUAGE_SKILL_SLUGS
+    }
+    if rows:
+        known["languages"] = {
+            "languages": {code: "none" for code in LANGUAGE_ROWS} | rows
+        }
+
+    hours = earlier.get("hours_per_week") or profile.weekly_hours
+    for code, value in HOURS.items():
+        if value == hours:
+            known["hours_per_week"] = {"hours_per_week": code}
+    return known
+
+
+def _year_code(year: int) -> str:
+    return str(year) if year < 4 else "4+"
 
 
 def get_or_start(user) -> IntakeSession:
-    """The learner's live interview, created on first ask.
+    """The learner's live intake, created on first ask.
 
     One active session per user is enforced by a database constraint, so a
-    double-click on "start" cannot produce two half-finished interviews.
+    double-click on "start" cannot produce two half-finished ones.
     """
-    session = IntakeSession.objects.filter(
-        user=user, status=IntakeStatus.IN_PROGRESS
-    ).first()
-    if session:
+    sessions = IntakeSession.objects.filter(user=user)
+    session = sessions.filter(status=IntakeStatus.IN_PROGRESS).first()
+    profile = StudentProfile.objects.filter(user=user).first()
+
+    if session is not None:
+        if session.version != VERSION:
+            session.answers = known_answers(profile, session.answers)
+            session.version = VERSION
+            session.save(update_fields=["answers", "version", "updated_at"])
         return session
 
-    from .services import get_ai_service
-
-    profile = StudentProfile.objects.filter(user=user).first()
+    # Coming back to change the goal opens on the answers given last time.
+    last = sessions.filter(status=IntakeStatus.COMPLETED, version=VERSION).first()
     return IntakeSession.objects.create(
         user=user,
-        provider=get_ai_service().provider,
-        answers=answers_from_orientation(profile),
+        version=VERSION,
+        answers=dict(last.answers) if last else known_answers(profile),
     )
 
 
+# ---------------------------------------------------------------------------
+# Walking the questions
+# ---------------------------------------------------------------------------
 def state_for(session: IntakeSession) -> InterviewState:
     return InterviewState(answers=dict(session.answers or {}))
 
 
+def _options() -> dict:
+    """Choices that come from the database, by field kind."""
+    regions = Region.objects.filter(is_active=True, parent__isnull=True)
+    professions = Profession.objects.filter(is_active=True)
+    return {
+        PROFESSION: [
+            {"value": str(row.id), "label": row.name}
+            for row in sorted(professions, key=lambda row: row.name)
+        ],
+        # Tashkent first: it is the answer most people give.
+        REGION: [
+            {"value": row.code, "label": row.name}
+            for row in sorted(regions, key=lambda row: (row.code != TASHKENT, row.name))
+        ],
+    }
+
+
 def describe(session: IntakeSession) -> dict:
-    """Everything the client needs to render the current step."""
+    """Everything the client needs to draw the current step and go back."""
     state = state_for(session)
     question = state.next_question()
     answered, total = state.progress()
+    options = _options()
 
-    payload = None
-    if question is not None:
-        professions = None
-        if question.id == "target_profession":
-            professions = Profession.objects.filter(is_active=True).order_by("name_uz")
-        payload = question_payload(question, profession_choices=professions)
+    if session.status == IntakeStatus.IN_PROGRESS and question is not None:
+        _stamp(session, question.id, "shown")
 
     return {
         "session_id": str(session.id),
         "status": session.status,
-        "question": payload,
+        "question": question.id if question else None,
+        "path": [
+            question_payload(item, state.goal, options=options) for item in state.path()
+        ],
         "answered": answered,
         "total": total,
         "answers": session.answers,
-        "applied": session.applied,
+        "goal": state.goal,
+        "result": build_options(session.user) if state.is_complete() else None,
     }
+
+
+def _stamp(session, question_id: str, event: str, **extra) -> None:
+    """Log when a question was shown or answered. The first showing is kept."""
+    entry = dict(session.timings.get(question_id) or {})
+    if event == "shown" and "shown" in entry:
+        return
+    entry |= {event: timezone.now().isoformat(), **extra}
+    session.timings = {**session.timings, question_id: entry}
+    session.save(update_fields=["timings", "updated_at"])
+
+
+def _question_on_path(session, question_id):
+    question = BY_ID.get(question_id)
+    if question is None:
+        raise ValueError("unknown_question")
+    if question not in state_for(session).path():
+        raise ValueError("question_not_applicable")
+    return question
+
+
+def _check_references(answer: dict) -> None:
+    """Professions and regions exist in the database, not in the bank."""
+    role, city = answer.get("target_role"), answer.get("city")
+    try:
+        known = not role or Profession.objects.filter(id=role, is_active=True).exists()
+    except ValidationError:
+        # Not a UUID at all.
+        known = False
+    if not known or (
+        city and not Region.objects.filter(code=city, is_active=True).exists()
+    ):
+        raise ValueError("invalid_choice")
 
 
 @transaction.atomic
 def submit(session: IntakeSession, question_id: str, value) -> IntakeSession:
-    """Record one answer, validating it against that question's own rules."""
-    question = BY_ID.get(question_id)
-    if question is None:
-        raise ValueError("unknown_question")
-
-    state = state_for(session)
-    if not question.is_applicable(state.answers):
-        # Answering a branch that does not apply would poison later branching.
-        raise ValueError("question_not_applicable")
-
-    cleaned = validate_answer(question, value)
-
-    answers = dict(session.answers or {})
-    answers[question_id] = cleaned
-    session.answers = answers
-    session.save(update_fields=["answers", "updated_at"])
-    return session
-
-
-def skip(session: IntakeSession, question_id: str) -> IntakeSession:
-    """Explicitly pass on an optional question so the interview can move on."""
-    question = BY_ID.get(question_id)
-    if question is None:
-        raise ValueError("unknown_question")
-    if question.required:
-        raise ValueError("question_required")
-
-    answers = dict(session.answers or {})
-    answers[question_id] = [] if question.kind in {"MULTI", "SKILLS"} else ""
-    session.answers = answers
-    session.save(update_fields=["answers", "updated_at"])
-    return session
+    question = _question_on_path(session, question_id)
+    cleaned = validate_answer(question, value, goal=state_for(session).goal)
+    _check_references(cleaned)
+    return _record(session, question_id, cleaned)
 
 
 @transaction.atomic
-def complete(session: IntakeSession) -> IntakeSession:
-    """Write the interview onto the profile and close it."""
-    state = state_for(session)
-    if not state.is_complete():
-        raise ValueError("interview_incomplete")
+def skip(session: IntakeSession, question_id: str) -> IntakeSession:
+    question = _question_on_path(session, question_id)
+    if question.required:
+        raise ValueError("question_required")
+    return _record(session, question_id, {})
 
+
+def _record(session, question_id: str, answer: dict) -> IntakeSession:
+    session.answers = {**(session.answers or {}), question_id: answer}
+    session.save(update_fields=["answers", "updated_at"])
+    _stamp(session, question_id, "answered", skipped=not answer)
+
+    state = state_for(session)
+    if state.is_complete():
+        if session.seconds is None:
+            session.seconds = _elapsed(session)
+            session.save(update_fields=["seconds", "updated_at"])
+        _apply(session, state)
+    return session
+
+
+def _elapsed(session) -> int:
+    shown = [
+        parse_datetime(entry["shown"])
+        for entry in session.timings.values()
+        if entry.get("shown")
+    ]
+    return round((timezone.now() - min(shown)).total_seconds()) if shown else 0
+
+
+# ---------------------------------------------------------------------------
+# Onto the profile
+# ---------------------------------------------------------------------------
+def _apply(session, state: InterviewState) -> StudentProfile:
     profile = StudentProfile.objects.filter(user=session.user).first()
     if profile is None:
         raise ValueError("no_student_profile")
 
-    answers = state.answers
-    applied: dict = {}
+    before = profile.intake or {}
+    values = state.values()
+    profile.intake = {key: values[key] for key in KEPT if key in values}
+    # The pick belongs to its goal. A new goal needs a new one, and the old
+    # must not stand in for it meanwhile.
+    if before.get("primary_goal") == state.goal and "pick" in before:
+        profile.intake["pick"] = before["pick"]
+    # Learned on the jobs page, and not asked on this path.
+    for key in ("can_commute_tashkent", "work_types"):
+        if state.goal != GOAL_JOB and key in before:
+            profile.intake[key] = before[key]
+    profile.intake |= {"version": VERSION, "seconds": session.seconds}
 
-    # -- plain profile columns --------------------------------------------
-    education = answers.get("education_status")
-    if education in EDUCATION_MAP:
-        profile.education_status = EDUCATION_MAP[education]
-        applied["education_status"] = profile.education_status
-
-    institution = (answers.get("institution") or "").strip()[:200]
-    if institution:
-        profile.institution = institution
-        applied["institution"] = profile.institution
-
-    field_of_study = (answers.get("field_of_study") or "").strip()[:160]
-
-    about = (answers.get("about") or "").strip()
-    if about and not profile.bio:
-        # Only fills an empty bio — never overwrites something the person
-        # already wrote about themselves.
-        profile.bio = about[:2000]
-        applied["bio"] = True
-
-    # Three answers that were asked of everybody and read by nothing until
-    # now. The interview validated them against its own choices when they were
-    # given, so what arrives here is already one of the codes; the check is
-    # for sessions that predate a change to the list.
-    hours = answers.get("hours_per_week")
-    if hours in WeeklyHours.values:
-        profile.weekly_hours = hours
-        applied["weekly_hours"] = hours
-
-    goals = [code for code in answers.get("goals") or [] if isinstance(code, str)]
-    if goals:
-        profile.goals = goals
-        applied["goals"] = goals
-
-    experience = [
-        DECLARED_EXPERIENCE[code]
-        for code in answers.get("experience_kinds") or []
-        if code in DECLARED_EXPERIENCE
-    ]
-    if experience:
-        profile.declared_experience = experience
-        applied["declared_experience"] = experience
-
-    languages = answers.get("languages") or []
-    if languages:
-        profile.languages = languages
-        applied["languages"] = languages
-
-    target_id = answers.get("target_profession")
-    if target_id:
-        profession = Profession.objects.filter(id=target_id).first()
-        if profession is not None:
-            profile.target_profession = profession
-            applied["target_profession"] = profession.name
-
-    # Finishing the interview *is* finishing onboarding: it is the only thing
-    # that asks these questions, and the sign-in redirect reads this column to
-    # decide where a learner lands. Without it every visit went back to the
-    # interview — and since a completed session is no longer "in progress",
-    # back to question one of a brand new one.
-    profile.onboarding_completed_at = profile.onboarding_completed_at or timezone.now()
-
+    _write_columns(profile, values)
     profile.save()
 
-    # -- what and where they study, as a record -----------------------------
-    #
-    # `profile.institution` is a single column: it is what the completion
-    # score counts and all the CV and the profile ever had. The interview also
-    # asks what they study, which had nowhere to go at all — so both answers
-    # are written as an education row: the shape the CV already builds its
-    # education section from, and the one the profile page lists.
-    #
-    # Blanks are filled, answers are never overwritten: somebody who has
-    # already written their degree and dates by hand has said more than this
-    # interview asks, and a second run of it must not flatten that.
-    if institution:
-        record, created = Education.objects.get_or_create(
-            user=session.user,
-            institution=institution,
-            defaults={
-                "field_of_study": field_of_study,
-                "is_current": profile.education_status in STUDYING_NOW,
-            },
-        )
-        if not created and field_of_study and not record.field_of_study:
-            record.field_of_study = field_of_study
-            record.save(update_fields=["field_of_study", "updated_at"])
-        applied["education_record"] = str(record.id)
-
-    # -- interests ---------------------------------------------------------
-    slugs = answers.get("interests") or []
+    slugs = interest_slugs(profile.intake)
     if slugs:
-        categories = list(SkillCategory.objects.filter(slug__in=slugs))
-        profile.interests.set(categories)
-        applied["interests"] = [category.slug for category in categories]
+        profile.interests.set(SkillCategory.objects.filter(slug__in=slugs))
 
-    # -- skills, as self-declared evidence ---------------------------------
-    #
-    # Languages go in as skills too, because that is how a vacancy asks for
-    # them. Last, so that the level given to the language question wins if the
-    # same language was also picked from the skill search.
-    applied["skills"] = _record_skills(
-        session, (answers.get("skills") or []) + _language_skills(languages)
-    )
+    # `session.user` may hold a copy of the profile read before this was
+    # written, and the result screen is worked out from it.
+    session.user.student_profile = profile
+    return profile
 
-    # -- suggestion when the person does not know what they want -----------
-    if answers.get("knows_profession") == "NO":
-        applied["suggested_professions"] = suggest_professions(session.user, slugs)
+
+def _write_columns(profile, values: dict) -> None:
+    """The answers the profile has had columns for all along.
+
+    Only what was answered: a skipped question is not an instruction to forget
+    what the profile already says.
+    """
+    status = values.get("status")
+    if status in EDUCATION:
+        profile.education_status = EDUCATION[status]
+    if status:
+        year = values.get("study_year")
+        profile.study_year = int(year.rstrip("+")) if year else None
+        if status == "working":
+            profile.employment_status = EmploymentStatus.EMPLOYED
+        elif values.get("primary_goal") == GOAL_JOB:
+            profile.employment_status = EmploymentStatus.LOOKING
+
+    if values.get("primary_goal"):
+        profile.goals = [PROFILE_GOAL[values["primary_goal"]]]
+    if values.get("hours_per_week"):
+        profile.weekly_hours = HOURS[values["hours_per_week"]]
+    if values.get("languages"):
+        profile.languages = _merge_languages(profile.languages, values["languages"])
+
+    if values.get("city"):
+        region = Region.objects.get(code=values["city"])
+        if profile.region_id != region.id:
+            profile.region = region
+            # Free text about the place they are no longer in.
+            profile.city = ""
+
+
+def _merge_languages(stored, answered: dict[str, str]) -> list[dict]:
+    """The answer, without losing what the profile says more precisely.
+
+    A language not among the rows stays, and "B2" stays "B2" for somebody who
+    has just said they can hold a conversation in it.
+    """
+    before = {
+        entry["code"]: entry
+        for entry in stored or []
+        if isinstance(entry, dict) and entry.get("code")
+    }
+    merged = [
+        before[code]
+        if code in before and coarse_level(before[code].get("level", "")) == level
+        else {"code": code, "level": level}
+        for code, level in answered.items()
+        if level != "none"
+    ]
+    return merged + [entry for code, entry in before.items() if code not in answered]
+
+
+@transaction.atomic
+def complete(session: IntakeSession, pick: str | None = None) -> IntakeSession:
+    """Take one of the three options and finish onboarding with it.
+
+    `pick` is the id of an option. It may be missing only when there was
+    nothing to offer, which is an empty catalogue rather than an answer.
+    """
+    state = state_for(session)
+    if not state.is_complete():
+        raise ValueError("interview_incomplete")
+    profile = _apply(session, state)
+
+    options = build_options(session.user)
+    chosen = next((item for item in options if item["id"] == str(pick or "")), None)
+    if options and chosen is None:
+        raise ValueError("invalid_choice" if pick else "pick_required")
+
+    now = timezone.now()
+    if chosen:
+        profile.intake["pick"] = {key: chosen[key] for key in ("kind", "id", "title")}
+        if chosen["kind"] == "profession":
+            profile.target_profession = Profession.objects.get(id=chosen["id"])
+            profile.custom_profession = ""
+    profile.intake["completed_at"] = now.isoformat()
+    # The sign-in redirect reads this to decide where a learner lands.
+    profile.onboarding_completed_at = profile.onboarding_completed_at or now
+    profile.save()
+
+    declared = dict(state.values().get("languages") or {})
+    if profile.intake.get("target_language") in LANGUAGE_SKILL_SLUGS:
+        declared[profile.intake["target_language"]] = profile.intake[
+            "target_language_level"
+        ]
+    recorded = _record_languages(session.user, declared, session.id)
 
     session.status = IntakeStatus.COMPLETED
-    session.completed_at = timezone.now()
-    session.applied = applied
+    session.completed_at = now
+    session.applied = {"pick": profile.intake.get("pick"), "skills": recorded}
     session.save(update_fields=["status", "completed_at", "applied", "updated_at"])
 
-    # One recompute at the end rather than per skill: the chain is
-    # skill → knowledge → capital → matches, and running it seven times for a
-    # seven-skill interview would do the same work seven times.
-    from apps.common.recompute import schedule_recompute
+    _refresh_feeds(session.user)
 
-    schedule_recompute(session.user)
+    from apps.analytics.services import track
 
-    # The chain above only marks existing matches stale. A vacancy that became
-    # reachable through an answer just given has no match to mark, so the pool
-    # is scored here and the first visit to the jobs page is already right.
-    from apps.matching.services import recompute_matches_for_student
-
-    session.user.student_profile = profile
-    recompute_matches_for_student(session.user, limit=50)
-
+    track(
+        session.user,
+        "onboarding_completed",
+        {"goal": state.goal, "intake_seconds": session.seconds, "version": VERSION},
+    )
     return session
 
 
-def _language_skills(languages: list[dict]) -> list[dict]:
-    """Spoken languages as skill entries, for those the taxonomy knows."""
-    scores = {
-        LANGUAGE_SKILL_SLUGS[entry["code"]]: LANGUAGE_LEVEL_SCORES[entry["level"]]
-        for entry in languages
-    }
-    return [
-        {"skill": skill.id, "level": scores[skill.slug]}
-        for skill in Skill.objects.filter(slug__in=scores)
-    ]
+def _refresh_feeds(user) -> None:
+    """Make the first dashboard reflect the answers rather than precede them."""
+    from apps.common.recompute import schedule_recompute
+    from apps.matching.services import recompute_matches_for_student
+
+    # Stored suggestions are reused until there are none, so those from before
+    # the goal was known would outlive it. A dismissal is an answer and stays.
+    AIRecommendation.objects.filter(user=user, status__in=["NEW", "SEEN"]).delete()
+    schedule_recompute(user)
+    # The chain above only marks existing matches stale. A vacancy that became
+    # reachable through an answer just given has no match to mark.
+    recompute_matches_for_student(user, limit=50)
 
 
-def _record_skills(session, entries: list[dict]) -> list[str]:
-    """Write declared skills as SELF evidence, tagged with this interview.
+def _record_languages(user, declared: dict[str, str], ref_id) -> list[str]:
+    """Languages as SELF evidence, because a vacancy asks for them as skills.
 
-    The reference matters: without ref_type *and* ref_id the evidence row is
-    stored untagged, so re-running an interview could not update its own
-    earlier claims and would instead sit next to them.
+    Tagged with where the claim was made, so that making it again updates it
+    instead of leaving a second one beside it.
     """
     from apps.profiles.services import record_skill_evidence
 
-    recorded = []
-    for entry in entries:
-        skill = Skill.objects.filter(id=entry.get("skill")).first()
-        if skill is None:
-            continue
+    scores = {
+        LANGUAGE_SKILL_SLUGS[code]: LANGUAGE_LEVEL_SCORES[level]
+        for code, level in declared.items()
+        if level != "none"
+    }
+    skills = list(Skill.objects.filter(slug__in=scores))
+    for skill in skills:
         record_skill_evidence(
-            user=session.user,
+            user=user,
             skill=skill,
             source=EvidenceSource.SELF,
-            score=entry.get("level", 40),
+            score=scores[skill.slug],
             ref_type="IntakeSession",
-            ref_id=session.id,
-            note="Declared during intake interview",
+            ref_id=ref_id,
+            note="Declared during intake",
         )
-        if skill.slug not in recorded:
-            recorded.append(skill.slug)
-    return recorded
+    return sorted(skill.slug for skill in skills)
 
 
-def suggest_professions(user, interest_slugs: list[str], limit: int = 3) -> list[dict]:
-    """Professions worth looking at when the answer was "I'm not sure".
+# ---------------------------------------------------------------------------
+# Asked later, when the jobs page needs them
+# ---------------------------------------------------------------------------
+def describe_for_jobs(profile) -> dict:
+    """The job questions this learner was never asked, if any."""
+    intake = profile.intake or {}
+    asked = {
+        "languages": bool(profile.languages),
+        "workplace": bool(intake.get("work_types")),
+    }
+    pending = [BY_ID[item] for item in ASKED_WITH_JOBS if not asked[item]]
 
-    Ranked by how much of the profession's required-skill set sits inside the
-    categories the person said interested them. Crude on purpose: this is a
-    conversation starter shown as suggestions, not the matching engine.
+    answers: dict = {}
+    if profile.region_id:
+        answers["workplace"] = {"city": profile.region.code}
+    if intake.get("target_language") in LANGUAGE_ROWS:
+        answers["languages"] = {
+            "languages": {intake["target_language"]: intake["target_language_level"]}
+        }
+    options = _options() if pending else {}
+    return {
+        "questions": [
+            question_payload(item, GOAL_JOB, options=options) for item in pending
+        ],
+        "answers": answers,
+    }
+
+
+@transaction.atomic
+def answer_for_jobs(user, question_id: str, value) -> StudentProfile:
+    if question_id not in ASKED_WITH_JOBS:
+        raise ValueError("unknown_question")
+    profile = StudentProfile.objects.filter(user=user).first()
+    if profile is None:
+        raise ValueError("no_student_profile")
+
+    cleaned = validate_answer(BY_ID[question_id], value, goal=GOAL_JOB)
+    _check_references(cleaned)
+    _write_columns(profile, cleaned)
+    profile.intake = {
+        **(profile.intake or {}),
+        **{key: cleaned[key] for key in KEPT if key in cleaned},
+    }
+    profile.save()
+    user.student_profile = profile
+
+    if "languages" in cleaned:
+        _record_languages(user, cleaned["languages"], profile.id)
+    _refresh_feeds(user)
+    return profile
+
+
+# ---------------------------------------------------------------------------
+# The profile object the spec gives the AI agent
+# ---------------------------------------------------------------------------
+def intake_object(profile) -> dict:
+    """One learner, in the spec's field names. Not asked means null.
+
+    Put together on reading, because region, hours and languages can be edited
+    elsewhere and a stored copy would go on saying what they used to be.
     """
-    if not interest_slugs:
-        return []
-
-    professions = (
-        Profession.objects.filter(is_active=True)
-        .prefetch_related("skill_links__skill__category")
-        .distinct()
+    kept = profile.intake or {}
+    status = next(
+        (code for code, v in EDUCATION.items() if v == profile.education_status), None
     )
-
-    scored = []
-    for profession in professions:
-        links = list(profession.skill_links.all())
-        if not links:
-            continue
-        hits = sum(
-            1
-            for link in links
-            if link.skill.category and link.skill.category.slug in interest_slugs
-        )
-        if hits:
-            scored.append(
-                {
-                    "id": str(profession.id),
-                    "name": profession.name,
-                    "overlap": round(hits / len(links) * 100),
-                }
-            )
-
-    scored.sort(key=lambda row: row["overlap"], reverse=True)
-    return scored[:limit]
+    if (
+        status == "not_studying"
+        and profile.employment_status == EmploymentStatus.EMPLOYED
+    ):
+        status = "working"
+    commute = kept.get("can_commute_tashkent")
+    return {
+        "status": status,
+        "study_year": _year_code(profile.study_year) if profile.study_year else None,
+        **{key: kept.get(key) for key in KEPT},
+        "task_preferences": kept.get("task_preferences") or [],
+        "target_role": str(profile.target_profession_id)
+        if profile.target_profession_id
+        else None,
+        "languages": {
+            entry["code"]: coarse_level(entry.get("level", ""))
+            for entry in profile.languages or []
+            if isinstance(entry, dict) and entry.get("code")
+        },
+        "city": profile.region.code if profile.region_id else None,
+        "can_commute_tashkent": None if commute is None else commute == "yes",
+        "work_types": kept.get("work_types") or [],
+        "hours_per_week": next(
+            (code for code, value in HOURS.items() if value == profile.weekly_hours),
+            None,
+        ),
+        "intake_version": kept.get("version"),
+        "intake_completed_at": kept.get("completed_at"),
+        "intake_seconds": kept.get("seconds"),
+    }

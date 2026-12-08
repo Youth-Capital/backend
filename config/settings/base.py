@@ -467,6 +467,13 @@ EXTERNAL_COURSE_PLATFORMS = {
     "course.elementsofai.com": "Elements of AI",
     "scratchfoundation.org": "Scratch",
     "ibratfarzandlari.uz": "Ibrat Farzandlari",
+    "ielts.org": "IELTS",
+    "bbc.co.uk": "BBC Learning English",
+    "learngerman.dw.com": "Deutsche Welle",
+    "howtostudykorean.com": "How to Study Korean",
+    "turkce.yee.org.tr": "Yunus Emre Enstitüsü",
+    "loecsen.com": "Loecsen",
+    "learnfree.org": "LearnFree",
 }
 
 # The job boards an external vacancy may point at, and the source it counts as.

@@ -310,6 +310,14 @@ class IntakeSession(BaseModel):
     provider = models.CharField(max_length=32, default=AIProvider.RULE_BASED)
     completed_at = models.DateTimeField(null=True, blank=True)
 
+    #: Which set of questions the answers belong to.
+    version = models.CharField(max_length=8, default="v1")
+    #: {question_id: {"shown": ISO time, "answered": ISO time, "skipped": bool}}.
+    #: A question shown and never answered is where somebody quit.
+    timings = models.JSONField(default=dict, blank=True)
+    #: First question shown to last question answered.
+    seconds = models.PositiveIntegerField(null=True, blank=True)
+
     class Meta:
         db_table = "ai_intake_session"
         ordering = ("-created_at",)

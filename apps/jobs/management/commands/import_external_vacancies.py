@@ -17,9 +17,11 @@ from pathlib import Path
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from apps.ai.intake import WORK_TYPES
 from apps.common.spoken_languages import LANGUAGE_LEVEL_SCORES, LANGUAGE_SKILL_SLUGS
 from apps.jobs.external import clean_vacancy_url, source_for
 from apps.jobs.models import ExternalFit, ExternalVacancy, VacancySource
+from apps.taxonomy.models import Profession
 
 DEFAULT_SOURCE = Path(__file__).resolve().parents[2] / "data" / "external_vacancies.json"
 
@@ -68,6 +70,7 @@ class Command(BaseCommand):
         if not isinstance(rows, list):
             raise CommandError(f"{path} must hold a list of listings.")
 
+        professions = {row.slug: row for row in Profession.objects.all()}
         seen: set[str] = set()
         created = updated = 0
 
@@ -119,11 +122,19 @@ class Command(BaseCommand):
                 ):
                     raise CommandError(f"{where} ({title}): unknown language {entry!r}.")
 
+            work_types = row.get("work_types") or []
+            if set(work_types) - set(WORK_TYPES):
+                raise CommandError(f"{where} ({title}): unknown work type in {work_types}.")
+
             defaults = {field: row.get(field, "") or "" for field in FIELDS}
             defaults.update(
                 source=derived,
                 fit=fit,
                 languages=languages,
+                work_types=work_types,
+                # Absent from the catalogue means unlabelled, not refused: the
+                # listing is still worth showing to somebody browsing.
+                profession=professions.get(row.get("profession") or ""),
                 collected_on=row["collected_on"],
                 is_active=bool(row.get("is_active", True)),
             )
