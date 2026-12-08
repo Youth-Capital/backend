@@ -33,6 +33,12 @@ LANGUAGE_LEVEL_SCORES: dict[str, int] = {
     "C1": 85,
     "C2": 95,
     "native": 100,
+    # The three levels the intake offers, for people who do not know the
+    # letters. "Can talk" is the start of holding a conversation, so it does
+    # not pass for a B2 a posting asks for.
+    "basic": 30,
+    "conversational": 50,
+    "fluent": 95,
 }
 
 

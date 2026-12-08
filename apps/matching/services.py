@@ -96,12 +96,15 @@ def vacancy_pool_for_student(student):
     target profession nor an interest: filtering on a signal that does not
     exist would hand them an empty page.
     """
+    from .eligibility import ruled_out_vacancies
     from .relevance import RelevanceContext
 
     skill_ids = list(
         UserSkill.objects.filter(user=student).values_list("skill_id", flat=True)
     )
-    queryset = Vacancy.objects.filter(status=ModerationStatus.PUBLISHED)
+    queryset = Vacancy.objects.filter(status=ModerationStatus.PUBLISHED).exclude(
+        id__in=ruled_out_vacancies(student)
+    )
     if not skill_ids:
         return queryset.none()
 

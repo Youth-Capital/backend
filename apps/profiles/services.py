@@ -321,6 +321,20 @@ def recalculate_profile_completion(profile: StudentProfile) -> int:
     return score
 
 
+def match_scores_ready(user) -> bool:
+    """Whether a match percentage would say anything about this person yet.
+
+    Until a test or a course is finished there is nothing to measure, and what
+    the engine returns is a column of zeroes that reads as a verdict.
+    """
+    from apps.learning.models import EnrollmentStatus
+
+    return (
+        user.test_attempts.filter(submitted_at__isnull=False).exists()
+        or user.enrollments.filter(status=EnrollmentStatus.COMPLETED).exists()
+    )
+
+
 def touch_activity(user) -> None:
     """Update last_activity_at, throttled to at most once an hour.
 

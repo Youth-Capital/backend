@@ -338,7 +338,7 @@ def _components(result) -> dict:
 
 
 def _match_explain(user) -> Answer:
-    from apps.matching.languages import recommendable_matches
+    from apps.matching.eligibility import recommendable_matches
 
     best = (
         recommendable_matches(user)
@@ -676,7 +676,7 @@ def _student_briefing(user) -> Answer:
     """
     from apps.capital.services import get_capital_overview
     from apps.learning.models import Enrollment, EnrollmentStatus
-    from apps.matching.languages import recommendable_matches
+    from apps.matching.eligibility import recommendable_matches
     from apps.profiles.models import UserSkill
 
     profile = getattr(user, "student_profile", None)
@@ -867,7 +867,7 @@ def _jobs(user) -> Answer:
     open depends on the deadline as well as the status, and that rule lives on
     the model.
     """
-    from apps.matching.languages import recommendable_matches
+    from apps.matching.eligibility import recommendable_matches
 
     rows = []
     for match in (

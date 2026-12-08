@@ -10,6 +10,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 from django.db import transaction
+from django.db.models import F
 from django.utils import timezone
 
 from apps.common.enums import Priority
@@ -223,6 +224,11 @@ def _build_tasks(user, profession, plan, milestones) -> list[Task]:
         )
         order += 1
 
+    language_task = _language_task(user, profession, plan, milestones, order)
+    if language_task is not None:
+        tasks.append(language_task)
+        order += 1
+
     for index, entry in enumerate(weakest):
         milestone = milestones[min(index // 3, len(milestones) - 1)] if milestones else None
         due = plan.start_date + timedelta(days=7 * (index + 1))
@@ -231,7 +237,8 @@ def _build_tasks(user, profession, plan, milestones) -> list[Task]:
             Course.objects.filter(
                 skill_links__skill_id=entry["skill_id"], status="PUBLISHED"
             )
-            .order_by("-rating_avg", "-enrollment_count")
+            # Free first; a course nobody has checked comes after those.
+            .order_by(F("is_free").desc(nulls_last=True), "-rating_avg", "-enrollment_count")
             .first()
         )
 
@@ -290,6 +297,42 @@ def _build_tasks(user, profession, plan, milestones) -> list[Task]:
             )
         )
     return tasks
+
+
+def _language_task(user, profession, plan, milestones, order) -> Task | None:
+    """A language course, when a language is what keeps open jobs closed."""
+    from apps.ai.intake_result import language_courses
+    from apps.common.spoken_languages import LANGUAGE_SKILL_SLUGS
+    from apps.learning.models import Course
+    from apps.matching.eligibility import language_gap
+    from apps.taxonomy.models import Skill
+
+    code = language_gap(user, profession)
+    if code is None:
+        return None
+    skill = Skill.objects.filter(slug=LANGUAGE_SKILL_SLUGS[code]).first()
+    courses = language_courses(Course.objects.filter(status="PUBLISHED"), code)
+    if skill is None or not courses:
+        return None
+
+    course = courses[0]
+    task = Task.objects.create(
+        user=user,
+        plan=plan,
+        milestone=milestones[0] if milestones else None,
+        title=course.title,
+        description=f"plan.desc.language_for_jobs::skill={skill.name}",
+        type=TaskType.COURSE,
+        ref_type="Course",
+        ref_id=course.id,
+        priority=Priority.HIGH,
+        due_date=plan.start_date + timedelta(days=7),
+        estimated_minutes=course.duration_minutes or 120,
+        order=order,
+        source=plan.source,
+    )
+    task.related_skills.add(skill)
+    return task
 
 
 def recalculate_plan_progress(plan: DevelopmentPlan) -> DevelopmentPlan:

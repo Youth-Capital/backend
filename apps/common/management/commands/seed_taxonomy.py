@@ -274,6 +274,40 @@ PROFESSIONS = [
          ("sales", "REQUIRED", 55), ("financial-literacy", "REQUIRED", 55),
          ("leadership", "PREFERRED", 55), ("communication", "PREFERRED", 60),
      ]),
+    # The pilot's roles and the rest of the intake's task cards: without these
+    # a card such as "helping customers" led to no profession at all. The slugs
+    # are the ones apps/ai/intake_result.py maps the cards to.
+    ("customer-support-specialist", ("Mijozlarni qöllab-quvvatlaş mutaxassisi",
+     "Специалист поддержки клиентов", "Customer Support Specialist"), "business",
+     DemandLevel.HIGH, None, [
+         ("communication", "REQUIRED", 60), ("problem-solving", "REQUIRED", 55),
+         ("adaptability", "REQUIRED", 50), ("emotional-intelligence", "PREFERRED", 50),
+     ]),
+    ("sales-manager", ("Sotuv menejeri", "Менеджер по продажам", "Sales Manager"), "business",
+     DemandLevel.HIGH, None, [
+         ("sales", "REQUIRED", 60), ("communication", "REQUIRED", 60),
+         ("presentation", "PREFERRED", 50), ("excel", "PREFERRED", 40),
+     ]),
+    ("office-administrator", ("Ofis administratori", "Офис-администратор", "Office Administrator"),
+     "business", DemandLevel.MEDIUM, None, [
+         ("excel", "REQUIRED", 50), ("time-management", "REQUIRED", 55),
+         ("communication", "REQUIRED", 55), ("project-management", "PREFERRED", 40),
+     ]),
+    ("smm-specialist", ("SMM mutaxassisi", "SMM-специалист", "SMM Specialist"), "marketing",
+     DemandLevel.HIGH, None, [
+         ("smm", "REQUIRED", 60), ("content-marketing", "REQUIRED", 55),
+         ("ui-design", "PREFERRED", 40), ("analytics-marketing", "PREFERRED", 45),
+     ]),
+    ("teacher", ("Öqituvçi", "Преподаватель", "Teacher"), None,
+     DemandLevel.HIGH, None, [
+         ("communication", "REQUIRED", 65), ("presentation", "REQUIRED", 60),
+         ("emotional-intelligence", "REQUIRED", 50), ("leadership", "PREFERRED", 45),
+     ]),
+    ("translator", ("Tarjimon", "Переводчик", "Translator"), "languages",
+     DemandLevel.MEDIUM, None, [
+         ("english", "REQUIRED", 80), ("russian", "REQUIRED", 70),
+         ("uzbek", "REQUIRED", 70), ("communication", "PREFERRED", 50),
+     ]),
 ]
 
 

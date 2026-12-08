@@ -14,9 +14,31 @@ nobody takes a course on OLX, and nobody is hired through Coursera.
 
 from __future__ import annotations
 
+import re
 from urllib.parse import urlparse
 
 from django.conf import settings
+
+
+#: A condition on who the person is — "только девушки", "18–28 лет" — rather
+#: than on what they can do. Nobody can work towards being a different age, so
+#: such a listing is not recommended and the jobs page leaves it out.
+#:
+#: Read from the text because that is the only place it is written. Narrow on
+#: purpose: an age needs its unit word, and a bare "18+" refuses a currency
+#: after it, so "2–8 млн" and "500 тыс – 3 млн" are pay, not people.
+_PERSON = re.compile(
+    r"\d{2}\s*[-–—]\s*\d{2}\s*(?:лет|год|yosh|yil)|\bдо\s+\d{2}\s+лет"
+    r"|\bот\s+\d{2}\s+лет|\bвозраст\b|\byoshdan\b|\byoshgacha\b"
+    r"|(?:^|[^\d.,])(?:1[6-9]|[2-5]\d)\s*\+(?!\s*(?:млн|тыс|ming|mln|so|сум|sum))"
+    r"|девушк|парн|женщин|мужчин|qizlar|yigitlar|ayollar|erkaklar"
+    r"|\bgirls\b|\bboys\b|\bfemale\b|\bmale\b",
+    re.IGNORECASE,
+)
+
+
+def restricts_person(*texts: str) -> bool:
+    return bool(_PERSON.search(" ".join(text for text in texts if text)))
 
 
 def _domain(host: str) -> str:

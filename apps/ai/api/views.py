@@ -355,12 +355,12 @@ class AIRequestLogViewSet(viewsets.ReadOnlyModelViewSet):
 # Intake interview
 # ---------------------------------------------------------------------------
 class IntakeView(APIView):
-    """The getting-to-know-you interview.
+    """The five sign-up questions and the three options they end on.
 
-    GET returns the current question and progress; POST records one answer and
-    returns the next. The client never decides what comes next — branching
-    lives on the server so a refreshed tab or a second device resumes exactly
-    where the person left off.
+    GET returns the path, the answers so far and the next question; POST
+    records one — `answer`, `skip` — or takes an option with `complete`.
+    Branching lives on the server, so a refreshed tab or a second device
+    resumes exactly where the person left off.
     """
 
     permission_classes = [IsAuthenticated, IsStudent]
@@ -387,7 +387,7 @@ class IntakeView(APIView):
             elif action_name == "skip":
                 skip(session, request.data.get("question"))
             elif action_name == "complete":
-                complete(session)
+                complete(session, request.data.get("pick"))
             else:
                 raise ValueError("unknown_action")
         except ValueError as error:
@@ -395,6 +395,36 @@ class IntakeView(APIView):
 
         session.refresh_from_db()
         return Response(describe(session))
+
+
+class JobQuestionsView(APIView):
+    """The job questions sign-up skipped, asked when jobs are first opened."""
+
+    permission_classes = [IsAuthenticated, IsStudent]
+
+    def _state(self, user):
+        from ..intake_service import describe_for_jobs
+
+        profile = getattr(user, "student_profile", None)
+        if profile is None:
+            return Response({"questions": [], "answers": {}})
+        return Response(describe_for_jobs(profile))
+
+    @extend_schema(responses={200: dict})
+    def get(self, request):
+        return self._state(request.user)
+
+    @extend_schema(request=dict, responses={200: dict})
+    def post(self, request):
+        from ..intake_service import answer_for_jobs
+
+        try:
+            answer_for_jobs(
+                request.user, request.data.get("question"), request.data.get("value")
+            )
+        except ValueError as error:
+            raise DomainError(str(error), code=str(error))
+        return self._state(request.user)
 
 
 # ---------------------------------------------------------------------------

@@ -38,8 +38,8 @@ is inferred from free text and nothing is guessed:
      only signal a learner who has not picked a target profession has.
 
 Languages work differently from those three. A required language the learner
-does not speak rules the vacancy out whatever else matches, and one they do
-speak lifts a vacancy that was already relevant — but never makes an irrelevant
+does not speak well enough rules the vacancy out whatever else matches, and one
+they do speak lifts a vacancy that was already relevant — but never makes an irrelevant
 one relevant, or speaking English would bring back every job that wants it.
 
 THE COLD START IS THE PART THAT MATTERS
@@ -58,7 +58,7 @@ from dataclasses import dataclass, field
 from apps.common.enums import RequirementLevel
 from apps.common.spoken_languages import LANGUAGE_SKILL_SLUGS
 
-from .languages import spoken_slugs
+from .languages import spoken_levels
 
 #: A vacancy in the profession the learner named. Nothing else is this strong:
 #: they typed it into their own profile.
@@ -119,13 +119,14 @@ def _vacancy_category_ids(vacancy) -> set:
     )
 
 
-def _vacancy_languages(vacancy) -> dict[str, str]:
-    """Language skills this vacancy asks for, with how firmly."""
-    return dict(
-        vacancy.skill_links.filter(
+def _vacancy_languages(vacancy) -> dict[str, tuple[str, int]]:
+    """Language skills this vacancy asks for: how firmly, and at what level."""
+    return {
+        slug: (requirement, level)
+        for slug, requirement, level in vacancy.skill_links.filter(
             skill__slug__in=LANGUAGE_SKILL_SLUGS.values()
-        ).values_list("skill__slug", "requirement")
-    )
+        ).values_list("skill__slug", "requirement", "min_knowledge_score")
+    }
 
 
 def for_student(student, vacancy) -> Relevance:
@@ -157,12 +158,12 @@ class RelevanceContext:
         target_profession,
         target_skill_ids,
         interest_category_ids,
-        languages: set[str] | None = None,
+        languages: dict[str, int] | None = None,
     ):
         self.target_profession = target_profession
         self.target_skill_ids = target_skill_ids
         self.interest_category_ids = interest_category_ids
-        #: None when they were never asked — see `languages.spoken_slugs`.
+        #: None when they were never asked — see `languages.spoken_levels`.
         self.languages = languages
 
     @classmethod
@@ -180,7 +181,7 @@ class RelevanceContext:
             interest_category_ids=set(
                 profile.interests.values_list("id", flat=True)
             ),
-            languages=spoken_slugs(student),
+            languages=spoken_levels(student),
         )
 
     @property
@@ -194,10 +195,15 @@ class RelevanceContext:
 
     def score_vacancy(self, vacancy) -> Relevance:
         wanted = _vacancy_languages(vacancy) if self.languages is not None else {}
+        spoken = sorted(
+            slug
+            for slug, (_, level) in wanted.items()
+            if self.languages.get(slug, -1) >= level
+        )
         missing = sorted(
             slug
-            for slug, requirement in wanted.items()
-            if requirement == RequirementLevel.REQUIRED and slug not in self.languages
+            for slug, (requirement, _) in wanted.items()
+            if requirement == RequirementLevel.REQUIRED and slug not in spoken
         )
         if missing:
             return Relevance(
@@ -273,7 +279,6 @@ class RelevanceContext:
                 )
 
         # 4. A language they speak, for a job that already made the cut.
-        spoken = sorted(slug for slug in wanted if slug in self.languages)
         if spoken and score >= RELEVANT_ENOUGH:
             score = min(TARGET_PROFESSION_SCORE - 1, score + LANGUAGE_BONUS)
             # Ahead of the category reason, which is the vaguer of the two and

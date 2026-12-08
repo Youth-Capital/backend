@@ -183,7 +183,10 @@ def _profile(user) -> dict:
     profile = getattr(user, "student_profile", None)
     if profile is None:
         return {}
+    from .intake_service import intake_object
+
     return {
+        "intake": intake_object(profile),
         "education_status": profile.education_status,
         "study_year": profile.study_year,
         "employment_status": profile.employment_status,

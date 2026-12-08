@@ -1,377 +1,365 @@
-"""The intake interview a new learner answers before seeing a dashboard.
+"""The intake: five questions a new learner answers before the dashboard.
 
-Why an engine and not just a chat prompt
-----------------------------------------
-The *schema* is fixed by code, not by the model. Everything downstream —
-matching, the capital index, the development plan — needs specific fields to
-exist with specific types. An LLM free-forming its own structure would break
-all three, silently.
+Onboarding Intake Spec v2. Two questions are for everybody; the second one —
+what brought you here — decides the other three. Whatever the first feed does
+not need is asked later, by the feature it belongs to.
 
-So the split is:
+The *schema* is fixed here, not by a model or the client: matching, the plan
+and the recommender need these fields with these values. A question is a small
+group of fields, because several of them are two taps that belong together —
+a language and the level in it, a region and whether Tashkent is in reach.
 
-* this module decides **what must be learned** and in what order;
-* the AI provider decides **how it is asked** — rephrasing, probing a vague
-  answer, reacting to what the person just said.
-
-With the rule-based provider (no API key, the default) that second part is
-absent and the result is an adaptive questionnaire: still branching, still
-skipping what does not apply, just not conversational. With an LLM configured
-the same question set becomes a real conversation. Nothing downstream changes
-either way, which is the point.
+Answers are kept per question as {field: value}. An empty object means the
+question was skipped.
 """
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
-from typing import Any, Callable
+from dataclasses import dataclass, field
+from typing import Any
 
-from apps.common.spoken_languages import LANGUAGE_LEVEL_SCORES, LANGUAGE_SKILL_SLUGS
+from apps.common.spoken_languages import LANGUAGE_SKILL_SLUGS
 
-# --------------------------------------------------------------------------
-# Question shapes
-# --------------------------------------------------------------------------
-TEXT = "TEXT"
+VERSION = "v2"
+
+# -- field kinds -------------------------------------------------------------
 SINGLE = "SINGLE"
 MULTI = "MULTI"
-SKILLS = "SKILLS"
+TEXT = "TEXT"
+PROFESSION = "PROFESSION"
+REGION = "REGION"
 LANGUAGES = "LANGUAGES"
-SCALE = "SCALE"
+
+TEXT_LIMIT = 80
+
+# -- codes other modules read ------------------------------------------------
+GOAL_LANGUAGE = "language"
+GOAL_SKILL = "skill"
+GOAL_JOB = "job"
+GOAL_EXPLORE = "explore"
+
+TASKS = (
+    "support",
+    "sales",
+    "smm",
+    "numbers",
+    "admin",
+    "it",
+    "design",
+    "teaching",
+    "translation",
+)
+WORK_TYPES = ("part_time", "full_time", "remote", "internship")
+SPOKEN_LEVELS = ("none", "basic", "conversational", "fluent")
+#: Rows everybody is shown; another language can be added to them.
+LANGUAGE_ROWS = ("uz", "ru", "en")
+TASHKENT = "TAS"
 
 
 @dataclass(frozen=True)
-class Choice:
-    value: str
-    label_key: str
+class Field:
+    """One control inside a question. Labels are i18n keys, never sentences."""
+
+    id: str
+    kind: str
+    choices: tuple[str, ...] = ()
+    required: bool = True
+    max_choices: int = 0
+    #: (other field, values): shown only when that field has one of them.
+    shown_if: tuple[str, tuple[str, ...]] | None = None
+    #: (other field, values): hidden until that field has some *other* value.
+    shown_unless: tuple[str, tuple[str, ...]] | None = None
+    #: Goals this field exists for; empty means all of the question's.
+    goals: tuple[str, ...] = ()
+
+    def is_shown(self, answer: dict) -> bool:
+        if self.shown_if:
+            other, values = self.shown_if
+            return answer.get(other) in values
+        if self.shown_unless:
+            other, values = self.shown_unless
+            return bool(answer.get(other)) and answer[other] not in values
+        return True
 
 
 @dataclass(frozen=True)
 class Question:
-    """One thing to learn.
-
-    `label_key` is an i18n key rather than a sentence: the interview runs in
-    Uzbek, Russian and English, and a question bank written in one of them
-    would quietly become the source of truth for the other two.
-    """
-
     id: str
-    kind: str
-    label_key: str
-    hint_key: str = ""
-    choices: tuple[Choice, ...] = ()
-    required: bool = True
-    #: Receives all answers so far; return False to skip this question.
-    applies: Callable[[dict], bool] | None = None
-    #: The question whose answer decides `applies`. Needed for honest progress:
-    #: before it is answered the branch is *undecided*, not excluded.
-    depends_on: str = ""
-    max_choices: int = 0
-    placeholder_key: str = ""
+    fields: tuple[Field, ...]
+    required: bool = False
+    hint: bool = False
+    #: Goals whose path this question is on; empty means everybody.
+    goals: tuple[str, ...] = ()
+    #: Fields that answer the question instead of each other.
+    one_of: tuple[str, ...] = ()
 
-    def is_applicable(self, answers: dict) -> bool:
-        return self.applies is None or self.applies(answers)
+    def fields_for(self, goal: str) -> list[Field]:
+        return [f for f in self.fields if not f.goals or goal in f.goals]
 
 
-def _c(*pairs: tuple[str, str]) -> tuple[Choice, ...]:
-    return tuple(Choice(value, key) for value, key in pairs)
+HOURS = ("lt3", "3_7", "8_15", "gt15")
 
-
-# --------------------------------------------------------------------------
-# The bank
-#
-# Order matters: each answer narrows the ones after it. "Tell me about
-# yourself" comes first on purpose — an open question is a gentler opening
-# than a dropdown, and its text is also the raw material for the bio.
-# --------------------------------------------------------------------------
-def _is_studying(answers: dict) -> bool:
-    return answers.get("education_status") in {"SCHOOL", "COLLEGE", "UNIVERSITY"}
-
-
-def _is_post_school(answers: dict) -> bool:
-    return answers.get("education_status") in {"COLLEGE", "UNIVERSITY", "GRADUATE"}
-
-
-def _knows_target(answers: dict) -> bool:
-    return answers.get("knows_profession") == "YES"
-
-
+#: In the order they are asked. Each goal's path is the two shared questions
+#: plus exactly three of the rest.
 QUESTIONS: tuple[Question, ...] = (
     Question(
-        id="about",
-        kind=TEXT,
-        label_key="intake.q.about",
-        hint_key="intake.q.aboutHint",
-        placeholder_key="intake.q.aboutPlaceholder",
-        required=False,
-    ),
-    Question(
-        id="education_status",
-        kind=SINGLE,
-        label_key="intake.q.educationStatus",
-        choices=_c(
-            ("SCHOOL", "intake.opt.school"),
-            ("COLLEGE", "intake.opt.college"),
-            ("UNIVERSITY", "intake.opt.university"),
-            ("GRADUATE", "intake.opt.graduate"),
-            ("NONE", "intake.opt.notStudying"),
+        id="status",
+        required=True,
+        fields=(
+            Field(
+                "status",
+                SINGLE,
+                ("school", "college", "university", "graduate", "working", "not_studying"),
+            ),
+            Field(
+                "study_year",
+                SINGLE,
+                ("1", "2", "3", "4+"),
+                shown_if=("status", ("university",)),
+            ),
         ),
     ),
     Question(
-        id="institution",
-        depends_on="education_status",
-        kind=TEXT,
-        label_key="intake.q.institution",
-        placeholder_key="intake.q.institutionPlaceholder",
-        required=False,
-        applies=_is_studying,
-    ),
-    Question(
-        id="field_of_study",
-        depends_on="education_status",
-        kind=TEXT,
-        label_key="intake.q.fieldOfStudy",
-        placeholder_key="intake.q.fieldPlaceholder",
-        required=False,
-        applies=_is_post_school,
-    ),
-    Question(
-        id="goals",
-        kind=MULTI,
-        label_key="intake.q.goals",
-        hint_key="intake.q.goalsHint",
-        choices=_c(
-            ("CHOOSE_CAREER", "intake.opt.chooseCareer"),
-            ("LEARN_NEW", "intake.opt.learnNew"),
-            ("IMPROVE", "intake.opt.improve"),
-            ("INTERNSHIP", "intake.opt.internship"),
-            ("FIND_JOB", "intake.opt.findJob"),
-            ("CHANGE_CAREER", "intake.opt.changeCareer"),
-            ("BUILD_CV", "intake.opt.buildCv"),
-            ("EXPERIENCE", "intake.opt.gainExperience"),
+        id="primary_goal",
+        required=True,
+        hint=True,
+        fields=(
+            Field(
+                "primary_goal",
+                SINGLE,
+                (GOAL_LANGUAGE, GOAL_SKILL, GOAL_JOB, GOAL_EXPLORE),
+            ),
         ),
     ),
     Question(
-        id="interests",
-        kind=MULTI,
-        label_key="intake.q.interests",
-        hint_key="intake.q.interestsHint",
-        # Values are SkillCategory slugs, so an answer maps straight onto the
-        # taxonomy the recommender already reads.
-        choices=_c(
-            ("technology", "intake.opt.technology"),
-            ("programming", "intake.opt.programming"),
-            ("data", "intake.opt.data"),
-            ("cybersecurity", "intake.opt.cybersecurity"),
-            ("design", "intake.opt.design"),
-            ("business", "intake.opt.business"),
-            ("marketing", "intake.opt.marketing"),
-            ("finance", "intake.opt.finance"),
-            ("languages", "intake.opt.languages"),
-            ("civic", "intake.opt.civic"),
+        id="target_language",
+        goals=(GOAL_LANGUAGE,),
+        fields=(
+            Field("target_language", SINGLE, ("en", "ru", "ko", "de", "tr", "other")),
+            Field("target_language_other", TEXT, shown_if=("target_language", ("other",))),
+            Field(
+                "target_language_level",
+                SINGLE,
+                SPOKEN_LEVELS,
+                shown_unless=("target_language", ()),
+            ),
         ),
     ),
     Question(
-        id="knows_profession",
-        kind=SINGLE,
-        label_key="intake.q.knowsProfession",
-        choices=_c(
-            ("YES", "intake.opt.knowsYes"),
-            ("NO", "intake.opt.knowsNo"),
+        id="language_purpose",
+        goals=(GOAL_LANGUAGE,),
+        fields=(
+            Field(
+                "language_purpose",
+                SINGLE,
+                ("certificate", "study_abroad", "work", "everyday"),
+            ),
         ),
     ),
     Question(
-        id="target_profession",
-        depends_on="knows_profession",
-        kind=SINGLE,
-        label_key="intake.q.targetProfession",
-        hint_key="intake.q.targetProfessionHint",
-        # Choices are filled from the professions table at serialisation time.
-        applies=_knows_target,
-        required=False,
+        id="skill_area",
+        goals=(GOAL_SKILL,),
+        fields=(
+            Field(
+                "skill_area",
+                SINGLE,
+                (
+                    "office_tools",
+                    "programming",
+                    "design",
+                    "marketing_smm",
+                    "finance_accounting",
+                    "sales_communication",
+                    "other",
+                ),
+            ),
+            Field("skill_area_other", TEXT, shown_if=("skill_area", ("other",))),
+        ),
     ),
-    # Which ones, not just how many: a vacancy asks for English, never for "two
-    # languages", so the count alone could not recommend anything. The client
-    # shows the count; the list is what matching reads.
+    Question(
+        id="skill_start_level",
+        goals=(GOAL_SKILL,),
+        fields=(Field("skill_start_level", SINGLE, ("zero", "basics", "deeper")),),
+    ),
+    Question(
+        id="tasks",
+        goals=(GOAL_JOB, GOAL_EXPLORE),
+        hint=True,
+        one_of=("target_role", "task_preferences"),
+        fields=(
+            Field("task_preferences", MULTI, TASKS, max_choices=3),
+            # "I already know what I want" — only for somebody after a job.
+            Field("target_role", PROFESSION, goals=(GOAL_JOB,)),
+        ),
+    ),
     Question(
         id="languages",
-        kind=LANGUAGES,
-        label_key="intake.q.languages",
-        hint_key="intake.q.languagesHint",
-        choices=_c(
-            *((code, f"spokenLanguages.name.{code}") for code in LANGUAGE_SKILL_SLUGS)
-        ),
+        goals=(GOAL_JOB, GOAL_EXPLORE),
+        fields=(Field("languages", LANGUAGES, tuple(LANGUAGE_SKILL_SLUGS)),),
     ),
     Question(
-        id="skills",
-        kind=SKILLS,
-        label_key="intake.q.skills",
-        hint_key="intake.q.skillsHint",
-        required=False,
-    ),
-    Question(
-        id="experience_kinds",
-        kind=MULTI,
-        label_key="intake.q.experience",
-        hint_key="intake.q.experienceHint",
-        required=False,
-        choices=_c(
-            ("JOB", "intake.opt.job"),
-            ("INTERNSHIP", "intake.opt.internshipExp"),
-            ("PROJECT", "intake.opt.project"),
-            ("FREELANCE", "intake.opt.freelance"),
-            ("VOLUNTEER", "intake.opt.volunteer"),
-            ("HACKATHON", "intake.opt.hackathon"),
-            ("COMPETITION", "intake.opt.competition"),
-            ("CERTIFICATE", "intake.opt.certificate"),
-            ("NONE", "intake.opt.noExperience"),
+        id="workplace",
+        goals=(GOAL_JOB,),
+        fields=(
+            Field("city", REGION),
+            Field(
+                "can_commute_tashkent",
+                SINGLE,
+                ("yes", "no"),
+                shown_unless=("city", (TASHKENT,)),
+            ),
+            Field("work_types", MULTI, WORK_TYPES),
         ),
     ),
     Question(
         id="hours_per_week",
-        kind=SINGLE,
-        label_key="intake.q.hours",
-        hint_key="intake.q.hoursHint",
-        choices=_c(
-            ("LT_3", "intake.opt.hoursLt3"),
-            ("3_7", "intake.opt.hours3to7"),
-            ("8_15", "intake.opt.hours8to15"),
-            ("GT_15", "intake.opt.hoursGt15"),
-        ),
+        goals=(GOAL_LANGUAGE, GOAL_SKILL, GOAL_EXPLORE),
+        hint=True,
+        fields=(Field("hours_per_week", SINGLE, HOURS),),
     ),
 )
 
 BY_ID = {question.id: question for question in QUESTIONS}
 
+#: Every path is this long, so the count is right before the goal is known.
+PATH_LENGTH = 5
 
-# --------------------------------------------------------------------------
-# Progress
-# --------------------------------------------------------------------------
+
 @dataclass
 class InterviewState:
     answers: dict[str, Any] = field(default_factory=dict)
 
-    def applicable(self) -> list[Question]:
-        """Questions that apply given what is known right now."""
-        return [q for q in QUESTIONS if q.is_applicable(self.answers)]
+    @property
+    def goal(self) -> str:
+        return (self.answers.get("primary_goal") or {}).get("primary_goal", "")
 
-    def projected(self) -> list[Question]:
-        """Questions that still *might* be asked.
+    def path(self) -> list[Question]:
+        """The questions this person is asked, as far as that is decided."""
+        return [q for q in QUESTIONS if not q.goals or self.goal in q.goals]
 
-        A branch whose gate is unanswered counts as undecided and stays in.
-        Excluding it would make the total grow the moment the gate is answered
-        — the interview would open at "0 of 8" and become "2 of 10", so the
-        progress bar would visibly move backwards.
+    def is_answered(self, question: Question) -> bool:
+        """Answered, or skipped, in a way that is still valid.
+
+        Checked again rather than remembered: changing the goal can leave an
+        answer that made sense on the old path and not on the new one.
         """
-        out = []
-        for question in QUESTIONS:
-            if question.applies is None:
-                out.append(question)
-            elif question.depends_on and question.depends_on not in self.answers:
-                out.append(question)
-            elif question.is_applicable(self.answers):
-                out.append(question)
-        return out
+        answer = self.answers.get(question.id)
+        if answer is None:
+            return False
+        if answer == {}:
+            return not question.required
+        try:
+            validate_answer(question, answer, goal=self.goal)
+        except ValueError:
+            return False
+        return True
 
     def next_question(self) -> Question | None:
-        for question in self.applicable():
-            if question.id not in self.answers:
-                return question
-        return None
+        return next((q for q in self.path() if not self.is_answered(q)), None)
 
     def progress(self) -> tuple[int, int]:
-        """Answered / total. The total may shrink as branches close, never grow."""
-        projected = self.projected()
-        answered = sum(1 for q in projected if q.id in self.answers)
-        return answered, len(projected)
+        return sum(1 for q in self.path() if self.is_answered(q)), PATH_LENGTH
 
     def is_complete(self) -> bool:
-        return self.next_question() is None
+        return bool(self.goal) and self.next_question() is None
+
+    def values(self) -> dict[str, Any]:
+        """Every field answered on this path, flat. Other branches are left out."""
+        out: dict[str, Any] = {}
+        for question in self.path():
+            if self.is_answered(question) and self.answers[question.id]:
+                out |= validate_answer(
+                    question, self.answers[question.id], goal=self.goal
+                )
+        return out
 
 
-def validate_answer(question: Question, value: Any) -> Any:
-    """Coerce and check one answer. Raises ValueError with a stable code."""
-    if question.kind == TEXT:
-        text = "" if value is None else str(value).strip()
-        if question.required and not text:
+def validate_answer(question: Question, value: Any, *, goal: str = "") -> dict:
+    """The answer with only its own valid fields, or ValueError with a code."""
+    if not isinstance(value, dict):
+        raise ValueError("expected_object")
+
+    fields = question.fields_for(goal)
+    if question.one_of:
+        chosen = next((name for name in question.one_of if value.get(name)), None)
+        fields = [f for f in fields if f.id == chosen]
+        if not fields:
             raise ValueError("answer_required")
-        return text[:2000]
 
-    if question.kind == SINGLE:
-        if value in (None, ""):
-            if question.required:
+    cleaned: dict[str, Any] = {}
+    for item in fields:
+        if not item.is_shown(cleaned):
+            continue
+        given = _clean(item, value.get(item.id))
+        if given in (None, "", [], {}):
+            if item.required:
                 raise ValueError("answer_required")
-            return ""
-        allowed = {choice.value for choice in question.choices}
-        # target_profession's choices come from the database, so an empty
-        # `choices` tuple means "anything the caller sends", checked later.
-        if allowed and str(value) not in allowed:
+            continue
+        cleaned[item.id] = given
+    return cleaned
+
+
+def _clean(item: Field, value: Any) -> Any:
+    if value in (None, "", [], {}):
+        return None
+
+    if item.kind == TEXT:
+        return " ".join(str(value).split())[:TEXT_LIMIT]
+
+    if item.kind == SINGLE:
+        if value not in item.choices:
             raise ValueError("invalid_choice")
-        return str(value)
+        return value
 
-    if question.kind == MULTI:
+    if item.kind == MULTI:
         if not isinstance(value, list):
             raise ValueError("expected_list")
-        allowed = {choice.value for choice in question.choices}
-        cleaned = [str(item) for item in value if str(item) in allowed]
-        if question.required and not cleaned:
+        if any(code not in item.choices for code in value):
+            raise ValueError("invalid_choice")
+        picked = [code for code in item.choices if code in value]
+        if item.max_choices and len(picked) > item.max_choices:
+            raise ValueError("too_many_choices")
+        return picked
+
+    if item.kind == LANGUAGES:
+        if not isinstance(value, dict):
+            raise ValueError("expected_object")
+        if any(
+            code not in item.choices or level not in SPOKEN_LEVELS
+            for code, level in value.items()
+        ):
+            raise ValueError("invalid_choice")
+        if any(code not in value for code in LANGUAGE_ROWS):
             raise ValueError("answer_required")
-        if question.max_choices:
-            cleaned = cleaned[: question.max_choices]
-        return cleaned
+        return {code: value[code] for code in item.choices if code in value}
 
-    if question.kind == SKILLS:
-        if not isinstance(value, list):
-            raise ValueError("expected_list")
-        cleaned = []
-        for item in value:
-            if not isinstance(item, dict) or not item.get("skill"):
-                continue
-            try:
-                level = int(item.get("level", 40))
-            except (TypeError, ValueError):
-                level = 40
-            cleaned.append(
-                {"skill": str(item["skill"]), "level": max(0, min(100, level))}
-            )
-        return cleaned[:30]
-
-    if question.kind == LANGUAGES:
-        if not isinstance(value, list):
-            raise ValueError("expected_list")
-        allowed = {choice.value for choice in question.choices}
-        spoken: dict[str, str] = {}
-        for item in value:
-            if not isinstance(item, dict):
-                raise ValueError("invalid_choice")
-            code, level = str(item.get("code")), str(item.get("level"))
-            if code not in allowed or level not in LANGUAGE_LEVEL_SCORES:
-                raise ValueError("invalid_choice")
-            spoken[code] = level
-        if question.required and not spoken:
-            raise ValueError("answer_required")
-        return [{"code": code, "level": level} for code, level in spoken.items()]
-
-    if question.kind == SCALE:
-        try:
-            return max(0, min(100, int(value)))
-        except (TypeError, ValueError):
-            raise ValueError("expected_number")
-
-    raise ValueError("unknown_question_kind")
+    # PROFESSION and REGION come from the database; the service checks them.
+    return str(value)
 
 
-def question_payload(question: Question, *, profession_choices=None) -> dict:
-    """Serialise one question for the client.
+def question_payload(question: Question, goal: str = "", *, options=None) -> dict:
+    """One question for the client. `options` fills the database-backed fields."""
+    options = options or {}
+    return {
+        "id": question.id,
+        "required": question.required,
+        "hint": question.hint,
+        "one_of": list(question.one_of),
+        "fields": [
+            {
+                "id": item.id,
+                "kind": item.kind,
+                "required": item.required,
+                "max_choices": item.max_choices,
+                "shown_if": _condition(item.shown_if),
+                "shown_unless": _condition(item.shown_unless),
+                "choices": options.get(item.kind)
+                or [{"value": code} for code in item.choices],
+            }
+            for item in question.fields_for(goal)
+        ],
+    }
 
-    Profession choices are injected rather than hardcoded so the interview
-    always offers exactly what the taxonomy currently holds.
-    """
-    payload = asdict(question)
-    payload.pop("applies", None)
-    payload["choices"] = [asdict(choice) for choice in question.choices]
 
-    if question.id == "target_profession" and profession_choices:
-        payload["choices"] = [
-            {"value": str(profession.id), "label_key": "", "label": profession.name}
-            for profession in profession_choices
-        ]
-    return payload
+def _condition(rule) -> dict | None:
+    return {"field": rule[0], "values": list(rule[1])} if rule else None
